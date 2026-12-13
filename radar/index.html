@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>媽媽外掛｜酷澎標錯價雷達</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+/* 樣式取自「鐵定好用」(claude.ai/artifact/QjAK6J3b3WLkwcJVGEPwSb) 的 CSS 變數與卡片規格 */
+:root{
+  --rose:#c98185;--rose-deep:#a45b61;--rose-soft:#e8c5c4;--rose-wash:#f4e0dc;
+  --tea:#e8d5c4;--tea-deep:#c4a882;--tea-dark:#8a6e54;
+  --cream:#f6efe7;--cream-2:#fbf6f0;--paper:#fff9f3;
+  --ink:#3a2a26;--ink-soft:#6b534c;--line:rgba(58,42,38,.12);
+  --shadow:0 18px 40px rgba(90,50,45,.1);--radius:1.6rem;
+  --font-serif:"Noto Serif TC","Source Han Serif TC","Songti TC",serif;
+  --font-sans:"Noto Sans TC","Source Han Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --pad:clamp(1.25rem,4vw,2.5rem);
+  --oc-accent:#c0767c;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;overflow-x:hidden;font-family:var(--font-sans);font-size:1rem;line-height:1.75;color:var(--ink);letter-spacing:.02em;
+  background:radial-gradient(1200px 600px at 10% -10%,#f3ddd8 0%,transparent 55%),radial-gradient(900px 500px at 110% 20%,#eadcc8 0%,transparent 50%),var(--cream)}
+img{max-width:100%;border:0}
+a{color:var(--rose-deep);text-decoration-thickness:1px;text-underline-offset:.2em}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 2*var(--pad)));margin-inline:auto}
+.topbar{padding:1.1rem 0 0}
+/* 與「返回首頁」同款：白底、玫瑰深色字與細框、全圓角、粗體 */
+.pk-back{display:inline-flex;align-items:center;gap:.3rem;padding:.55rem 1.1rem;border-radius:999px;background:#fff;color:var(--rose-deep);border:1px solid var(--rose-deep);font-size:.9rem;font-weight:700;text-decoration:none;letter-spacing:.04em}
+.pk-back:hover{background:var(--rose-wash)}
+.section{padding:2.6rem 0 3rem}
+.section-head{margin-bottom:1.6rem}
+.kicker{display:inline-block;margin:0 0 .4rem;color:var(--rose-deep);font-size:.78rem;font-weight:600;letter-spacing:.18em}
+.section-head h1,.section-head h2{margin:0;font-family:var(--font-serif);font-weight:700;font-size:clamp(2.2rem,8vw,4.6rem);line-height:1.1;letter-spacing:.04em}
+.section-head p.lead{margin:.7rem 0 0;max-width:36em;color:var(--ink-soft);text-wrap:pretty}
+.meta{margin:.9rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.8rem;color:var(--ink-soft)}
+.meta b{color:var(--ink);font-weight:600}
+.pending-tag{display:inline-block;margin-left:.4rem;padding:.05rem .5rem;border-radius:999px;background:var(--tea);color:var(--ink);font-size:.7rem;font-weight:600;letter-spacing:.06em;vertical-align:middle}
+.notice{margin:0 0 1.2rem;padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;font-size:.82rem;line-height:1.7;color:var(--ink-soft)}
+#radar-sec{background:linear-gradient(180deg,transparent,var(--rose-wash) 14%,var(--rose-wash) 90%,transparent)}
+/* 視圖切換（比照選單膠囊） */
+.views{display:flex;gap:.35rem;padding:.4rem .45rem;margin:0 0 1.4rem;background:rgba(255,249,243,.9);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);width:fit-content;max-width:100%}
+.views button,.tab{border:0;background:none;font-size:.86rem;font-weight:500;color:var(--ink-soft);padding:.6rem 1rem;border-radius:999px;white-space:nowrap}
+.views button.on,.tab.on{color:var(--ink);background:var(--rose-wash)}
+.tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem;padding:0}
+.tab{background:var(--paper);border:1px solid var(--line);padding:.28rem .9rem;font-size:.86rem}
+.tab.on{background:var(--rose-wash);color:var(--ink);font-weight:600}
+/* 卡片：與「限時團購」的 .oc 相同規格 */
+.oc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+@media(min-width:760px){.oc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}}
+@media(min-width:1040px){.oc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.oc{position:relative;display:flex;flex-direction:column;background:var(--paper);border-radius:20px;box-shadow:0 12px 30px rgba(90,50,45,.1);overflow:hidden}
+.oc-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#faf7f0}
+.oc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+.oc-tag{position:absolute;z-index:2;top:.55rem;left:.55rem;padding:.12rem .55rem;border-radius:999px;background:var(--oc-accent);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;line-height:1.5}
+.oc-tag.hot{background:#c8383b}
+.oc-tag.quiet{background:#a99f9b}
+.oc-body{display:flex;flex:1;flex-direction:column;padding:.9rem .9rem 1rem}
+.oc-brand{font-size:.7rem;font-weight:700;letter-spacing:.22em;color:var(--rose-deep);line-height:1.75}
+.oc-name{margin:.1rem 0 .35rem;font-family:var(--font-serif);font-size:.86rem;font-weight:700;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.oc-price{font-size:1.15rem;font-weight:700;color:var(--rose-deep);line-height:1.3}
+.oc-ref{font-size:.74rem;color:var(--ink-soft);line-height:1.5;margin-top:.1rem}
+.oc-ref s{opacity:.8}
+.oc-chips{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0 0;padding:0;list-style:none}
+.oc-chips li{padding:.08rem .55rem;border-radius:999px;background:#fff9f3;border:1px solid var(--line);font-size:.72rem;color:var(--ink-soft)}
+.oc-chips li.hot{border-color:#c8383b;color:#c8383b}
+.oc-foot{display:flex;flex-direction:column;margin-top:auto;padding-top:.7rem}
+.oc-buy{display:flex;align-items:center;justify-content:center;min-height:40px;padding:.45rem .6rem;border-radius:999px;background:#c0767c;color:#fff;font-size:.88rem;font-weight:700;letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 14px rgba(164,91,97,.22)}
+.oc-buy:hover{filter:brightness(.97)}
+/* 優惠精選：沒有商品圖時用條紋底（與團購卡的圖片佔位同款） */
+.oc-photo.nopic{background:repeating-linear-gradient(-18deg,rgba(201,129,133,.08) 0 12px,rgba(232,213,196,.35) 12px 24px),var(--tea);display:grid;place-items:end center;aspect-ratio:auto;min-height:4.6rem;padding-bottom:.5rem}
+.oc-photo.nopic>span:not(.oc-tag){position:relative;font-size:.74rem;color:var(--ink-soft);padding:.3rem .6rem;text-align:center;line-height:1.5}
+.more{display:flex;align-items:center;justify-content:center;margin:1.6rem auto 0;min-height:40px;padding:.45rem 1.6rem;border:1.5px dashed #c0767c;border-radius:999px;background:none;color:#c0767c;font-weight:700;font-size:.88rem;letter-spacing:.06em}
+.empty{color:var(--ink-soft);text-align:center;padding:2.2rem 0}
+footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-soft);border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap topbar"><a class="pk-back" href="https://claude.ai/artifact/QjAK6J3b3WLkwcJVGEPwSb">← 回到鐵定好用</a></div>
+
+<main>
+<section class="section" id="radar-sec">
+ <div class="wrap">
+  <div class="section-head">
+    <span class="kicker">媽媽外掛</span>
+    <h1>酷澎標錯價雷達</h1>
+    <p class="lead">每小時掃描酷澎的母嬰親子、居家清潔、廚房用品，把突然大降價的商品排在最前面。</p>
+    <p class="meta"><span>最後更新 <b id="upd">—</b>（台灣時間）</span><span>本輪掃描 <b id="scn">0</b> 件，降價 <b id="cnt">0</b> 件</span><span>疑似標錯價 <b id="flg">0</b> 件</span></p>
+  </div>
+  <div class="views" id="views"><button class="on" data-v="radar">降價雷達</button><button data-v="picks">酷澎優惠精選</button></div>
+  <p class="notice">價格以商品頁為準。標錯價常常幾分鐘就被修正或賣完，看到喜歡的請以結帳頁價格為主。<span id="acc"></span></p>
+
+  <div id="v-radar">
+    <div class="tabs" id="tabs"></div>
+    <div class="oc-grid" id="grid"></div>
+    <button class="more" id="more" hidden>顯示更多</button>
+  </div>
+
+  <div id="v-picks" hidden>
+    <div class="section-head" style="margin-bottom:1.2rem">
+      <span class="kicker">ChineseAN 清單</span>
+      <h2 style="font-size:clamp(1.8rem,6vw,3rem)">酷澎優惠精選</h2>
+      <p class="lead">依 ChineseAN 提供的優惠清單整理，分類與折扣幅度照清單標示。商品名稱與目前價格尚未收錄的，請以商品頁為準。</p>
+    </div>
+    <div class="tabs" id="ptabs"></div>
+    <div class="oc-grid" id="pgrid"></div>
+  </div>
+
+  <footer>
+    「疑似標錯價」＝比這個商品自己過去 14 天記錄的中位價低 40% 以上；「酷澎標示折扣」是酷澎頁面上的原價折扣，原價可能偏高，僅供參考。<br>
+    本頁連結皆為分潤連結，透過連結購買我可能獲得少許回饋，不會讓你多付錢。價格以商品頁為準。
+  </footer>
+ </div>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D=window.RADAR||{products:[],picks:{items:[]}};
+const $=id=>document.getElementById(id);
+const fmt=n=>"$"+Number(n).toLocaleString("zh-TW");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fmtTime(s){if(!s)return"—";return new Date(s).toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}
+$("upd").textContent=fmtTime(D.updated);$("cnt").textContent=D.count||0;$("scn").textContent=D.scanned||D.count||0;$("flg").textContent=D.flagged||0;
+$("acc").textContent=(D.historyRuns||0)<3?" 雷達剛開始運作，價格歷史還在累積，目前先依「酷澎標示折扣」排序（資料累積中）。":"";
+
+let cat="全部",shown=40,view="radar",pcat="全部";
+const PINS=["尿布","保久乳","寶寶米餅"];
+const CATS=["全部"].concat(PINS,["母嬰親子","居家清潔","廚房用品"]);
+function tabsHtml(list,cur){return list.map(c=>'<button class="tab'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")}
+$("tabs").innerHTML=tabsHtml(CATS,cat);
+$("tabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;cat=c;shown=40;$("tabs").innerHTML=tabsHtml(CATS,cat);render()};
+$("more").onclick=()=>{shown+=40;render()};
+$("views").onclick=e=>{const v=e.target.dataset.v;if(!v)return;view=v;
+  document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $("v-radar").hidden=v!=="radar";$("v-picks").hidden=v!=="picks"};
+
+function card(p){
+  const ref=p.suspect&&p.median?'近期中位價 <s>'+fmt(p.median)+'</s>':(p.refPrice?'酷澎原價 <s>'+fmt(p.refPrice)+'</s>':'');
+  const chips=[];
+  if(p.suspect)chips.push('<li class="hot">比近期低 '+p.dropPct+'%</li>');
+  if(p.coupangDiscount)chips.push('<li>酷澎標示折扣 '+p.coupangDiscount+'%</li>');
+  if(p.flash)chips.push('<li>限時特價</li>');
+  const tag=p.suspect?'<span class="oc-tag hot">疑似標錯價</span>':(p.status==="資料累積中"?'<span class="oc-tag quiet">資料累積中</span>':'<span class="oc-tag">酷澎降價</span>');
+  return '<article class="oc"><div class="oc-photo">'+tag+'<img loading="lazy" src="'+esc(p.image)+'" alt=""></div><div class="oc-body">'+
+   '<div class="oc-brand">'+esc(p.category)+'</div><div class="oc-name">'+esc(p.title)+'</div>'+
+   '<div class="oc-price">'+fmt(p.price)+'</div><div class="oc-ref">'+ref+'</div><ul class="oc-chips">'+chips.join("")+'</ul>'+
+   '<div class="oc-foot"><a class="oc-buy" href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener">去看看</a></div></div></article>';
+}
+function render(){
+  const list=(D.products||[]).filter(p=>cat==="全部"||(PINS.includes(cat)?p.pin===cat:p.category===cat));
+  $("grid").innerHTML=list.length?list.slice(0,shown).map(card).join(""):'<div class="empty">'+(PINS.includes(cat)?'目前沒有「'+esc(cat)+'」的降價商品，下一輪再來看看。':'目前沒有降價商品，下一輪再來看看。')+'</div>';
+  $("more").hidden=list.length<=shown;
+}
+render();
+
+/* 酷澎優惠精選 */
+const PI=(D.picks&&D.picks.items)||[];
+const PC=["全部"].concat(PINS,[...new Set(PI.map(x=>x.category))]);
+function pcard(p){
+  const photo=p.image?'<div class="oc-photo"><span class="oc-tag">折扣幅度 '+esc(p.discountLabel)+'</span><img loading="lazy" src="'+esc(p.image)+'" alt=""></div>'
+    :'<div class="oc-photo nopic"><span class="oc-tag">折扣幅度 '+esc(p.discountLabel)+'</span><span>商品圖請看商品頁</span></div>';
+  return '<article class="oc">'+photo+'<div class="oc-body"><div class="oc-brand">'+esc(p.category)+'</div>'+
+   '<div class="oc-name">'+(p.title?esc(p.title):'商品名稱請看商品頁')+'</div>'+
+   (p.price?'<div class="oc-price">'+fmt(p.price)+'</div>':'<div class="oc-ref">目前價格以商品頁為準</div>')+
+   '<div class="oc-foot"><a class="oc-buy" href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener">去看看</a></div></div></article>';
+}
+function prender(){
+  const list=PI.filter(x=>pcat==="全部"||(PINS.includes(pcat)?x.pin===pcat:x.category===pcat));
+  if(!list.length&&PINS.includes(pcat)){$("pgrid").innerHTML='<div class="empty">目前清單中沒有「'+esc(pcat)+'」的商品。</div>';return}
+  $("pgrid").innerHTML=list.length?list.map(pcard).join(""):'<div class="empty">目前沒有清單商品。</div>';
+}
+$("ptabs").innerHTML=tabsHtml(PC,pcat);
+$("ptabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;pcat=c;$("ptabs").innerHTML=tabsHtml(PC,pcat);prender()};
+prender();
+</script>
+</body>
+</html>
