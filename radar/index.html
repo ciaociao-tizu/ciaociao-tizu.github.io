@@ -43,9 +43,8 @@ button{font-family:inherit;cursor:pointer}
 .notice{margin:0 0 1.2rem;padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;font-size:.82rem;line-height:1.7;color:var(--ink-soft)}
 #radar-sec{background:linear-gradient(180deg,transparent,var(--rose-wash) 14%,var(--rose-wash) 90%,transparent)}
 /* 視圖切換（比照選單膠囊） */
-.views{display:flex;gap:.35rem;padding:.4rem .45rem;margin:0 0 1.4rem;background:rgba(255,249,243,.9);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);width:fit-content;max-width:100%}
-.views button,.tab{border:0;background:none;font-size:.86rem;font-weight:500;color:var(--ink-soft);padding:.6rem 1rem;border-radius:999px;white-space:nowrap}
-.views button.on,.tab.on{color:var(--ink);background:var(--rose-wash)}
+.tab{border:0;background:none;font-size:.86rem;font-weight:500;color:var(--ink-soft);padding:.6rem 1rem;border-radius:999px;white-space:nowrap}
+.tab.on{color:var(--ink);background:var(--rose-wash)}
 .tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem;padding:0}
 .tab{background:var(--paper);border:1px solid var(--line);padding:.28rem .9rem;font-size:.86rem}
 .tab.on{background:var(--rose-wash);color:var(--ink);font-weight:600}
@@ -73,7 +72,7 @@ button{font-family:inherit;cursor:pointer}
 .oc-foot{display:flex;flex-direction:column;margin-top:auto;padding-top:.7rem}
 .oc-buy{display:flex;align-items:center;justify-content:center;min-height:40px;padding:.45rem .6rem;border-radius:999px;background:#c0767c;color:#fff;font-size:.88rem;font-weight:700;letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 14px rgba(164,91,97,.22)}
 .oc-buy:hover{filter:brightness(.97)}
-/* 優惠精選：沒有商品圖時用條紋底（與團購卡的圖片佔位同款） */
+/* 沒有商品圖時用條紋底（與團購卡的圖片佔位同款） */
 .oc-photo.nopic{background:repeating-linear-gradient(-18deg,rgba(201,129,133,.08) 0 12px,rgba(232,213,196,.35) 12px 24px),var(--tea);display:grid;place-items:end center;aspect-ratio:auto;min-height:4.6rem;padding-bottom:.5rem}
 .oc-photo.nopic>span:not(.oc-tag){position:relative;font-size:.74rem;color:var(--ink-soft);padding:.3rem .6rem;text-align:center;line-height:1.5}
 .more{display:flex;align-items:center;justify-content:center;margin:1.6rem auto 0;min-height:40px;padding:.45rem 1.6rem;border:1.5px dashed #c0767c;border-radius:999px;background:none;color:#c0767c;font-weight:700;font-size:.88rem;letter-spacing:.06em}
@@ -102,25 +101,15 @@ footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-so
     <p class="lead">每小時掃描酷澎的母嬰親子、居家清潔、廚房用品，把突然大降價的商品排在最前面。</p>
     <p class="meta"><span>最後更新 <b id="upd">—</b>（台灣時間）</span><span>本輪掃描 <b id="scn">0</b> 件，降價 <b id="cnt">0</b> 件</span><span>疑似標錯價 <b id="flg">0</b> 件</span></p>
   </div>
-  <div class="views" id="views"><button class="on" data-v="radar">降價雷達</button><button data-v="picks">酷澎優惠精選</button></div>
   <p class="notice">價格以商品頁為準。標錯價常常幾分鐘就被修正或賣完，看到喜歡的請以結帳頁價格為主。<span id="acc"></span></p>
 
+  <div class="section-head" style="margin-bottom:1rem"><h2 style="font-size:clamp(1.8rem,6vw,3rem)">降價雷達</h2></div>
   <div class="search" role="search"><svg class="s-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜尋商品名稱或分類，例如：保久乳、尿布" aria-label="搜尋商品"><button class="s-clear" id="qclr" type="button" aria-label="清除搜尋" hidden>×</button></div>
   <p class="s-count" id="qcount" hidden></p>
   <div id="v-radar">
     <div class="tabs" id="tabs"></div>
     <div class="oc-grid" id="grid"></div>
     <button class="more" id="more" hidden>顯示更多</button>
-  </div>
-
-  <div id="v-picks" hidden>
-    <div class="section-head" style="margin-bottom:1.2rem">
-      <span class="kicker">ChineseAN 清單</span>
-      <h2 style="font-size:clamp(1.8rem,6vw,3rem)">酷澎優惠精選</h2>
-      <p class="lead">依 ChineseAN 提供的優惠清單整理，分類與折扣幅度照清單標示。商品名稱與目前價格尚未收錄的，請以商品頁為準。</p>
-    </div>
-    <div class="tabs" id="ptabs"></div>
-    <div class="oc-grid" id="pgrid"></div>
   </div>
 
   <footer>
@@ -133,7 +122,7 @@ footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-so
 
 <script src="data.js"></script>
 <script>
-const D=window.RADAR||{products:[],picks:{items:[]}};
+const D=window.RADAR||{products:[]};
 const $=id=>document.getElementById(id);
 const fmt=n=>"$"+Number(n).toLocaleString("zh-TW");
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -141,19 +130,18 @@ function fmtTime(s){if(!s)return"—";return new Date(s).toLocaleString("zh-TW",
 $("upd").textContent=fmtTime(D.updated);$("cnt").textContent=D.count||0;$("scn").textContent=D.scanned||D.count||0;$("flg").textContent=D.flagged||0;
 $("acc").textContent=(D.historyRuns||0)<3?" 雷達剛開始運作，價格歷史還在累積，目前先依「酷澎標示折扣」排序（資料累積中）。":"";
 
-let RC=0,PCN=0;
-let cat="全部",shown=40,view="radar",pcat="全部",qs=[];
+let RC=0;
+let cat="全部",shown=40,qs=[];
 function hay(p){return ((p.title||"")+" "+(p.category||"")+" "+(p.pin||"")).toLowerCase()}
 function hit(p){return qs.every(t=>hay(p).includes(t))}
 const PINS=["尿布","保久乳","寶寶米餅"];
-const CATS=["全部"].concat(PINS,["母嬰親子","居家清潔","廚房用品"]);
+const BASECATS=["母嬰親子","居家清潔","廚房用品"];
+const _cnt={};(D.products||[]).forEach(p=>{if(p.category&&!BASECATS.includes(p.category))_cnt[p.category]=(_cnt[p.category]||0)+1});
+const CATS=["全部"].concat(PINS,BASECATS,Object.keys(_cnt).sort((a,b)=>_cnt[b]-_cnt[a]));
 function tabsHtml(list,cur){return list.map(c=>'<button class="tab'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")}
 $("tabs").innerHTML=tabsHtml(CATS,cat);
 $("tabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;cat=c;shown=40;$("tabs").innerHTML=tabsHtml(CATS,cat);render()};
 $("more").onclick=()=>{shown+=40;render()};
-$("views").onclick=e=>{const v=e.target.dataset.v;if(!v)return;view=v;
-  document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  $("v-radar").hidden=v!=="radar";$("v-picks").hidden=v!=="picks"};
 
 function imgFail(i){
   if(!i.dataset.t&&/657x657q90trim/.test(i.src)){i.dataset.t=1;i.src=i.src.replace("657x657q90trim","320x320ex");return}
@@ -171,8 +159,8 @@ function card(p){
   if(p.flash)chips.push('<li>限時特價</li>');
   const tag=p.suspect?'<span class="oc-tag hot">疑似標錯價</span>':(p.status==="資料累積中"?'<span class="oc-tag quiet">資料累積中</span>':'<span class="oc-tag">酷澎降價</span>');
   return '<article class="oc">'+photo(p.image,tag)+'<div class="oc-body">'+
-   '<div class="oc-brand">'+esc(p.category)+'</div><div class="oc-name">'+esc(p.title)+'</div>'+
-   '<div class="oc-price">'+fmt(p.price)+'</div>'+unitLine(p.unit)+'<div class="oc-ref">'+ref+'</div><ul class="oc-chips">'+chips.join("")+'</ul>'+
+   '<div class="oc-brand">'+esc(p.category)+'</div><div class="oc-name">'+(p.title?esc(p.title):'商品名稱請看商品頁')+'</div>'+
+   (p.price?'<div class="oc-price">'+fmt(p.price)+'</div>':'<div class="oc-ref">價格請看商品頁</div>')+unitLine(p.unit)+'<div class="oc-ref">'+ref+'</div><ul class="oc-chips">'+chips.join("")+'</ul>'+
    '<div class="oc-foot"><a class="oc-buy" href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener">去看看</a></div></div></article>';
 }
 function render(){
@@ -183,30 +171,9 @@ function render(){
 }
 render();
 
-/* 酷澎優惠精選 */
-const PI=(D.picks&&D.picks.items)||[];
-const PC=["全部"].concat(PINS,[...new Set(PI.map(x=>x.category))]);
-function pcard(p){
-  const tag='<span class="oc-tag">折扣幅度 '+esc(p.discountLabel)+'</span>';
-  return '<article class="oc">'+photo(p.image,tag)+'<div class="oc-body"><div class="oc-brand">'+esc(p.category)+'</div>'+
-   '<div class="oc-name">'+(p.title?esc(p.title):'商品名稱請看商品頁')+'</div>'+
-   (p.price?'<div class="oc-price">'+fmt(p.price)+'</div>'+unitLine(p.unit)+'<div class="oc-ref">'+(p.refPrice?'酷澎原價 <s>'+fmt(p.refPrice)+'</s> · ':'')+(p.priceAt?fmtTime(p.priceAt)+' 價格':'')+'</div>':'<div class="oc-ref">目前價格以商品頁為準</div>')+
-   '<div class="oc-foot"><a class="oc-buy" href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener">去看看</a></div></div></article>';
-}
-function prender(){
-  const list=PI.filter(x=>pcat==="全部"||(PINS.includes(pcat)?x.pin===pcat:x.category===pcat)).filter(hit);
-  PCN=list.length;
-  if(!list.length&&qs.length){$("pgrid").innerHTML='<div class="empty">找不到符合「'+esc(qs.join(" "))+'」的商品，換個關鍵字試試。</div>';return}
-  if(!list.length&&PINS.includes(pcat)){$("pgrid").innerHTML='<div class="empty">目前清單中沒有「'+esc(pcat)+'」的商品。</div>';return}
-  $("pgrid").innerHTML=list.length?list.map(pcard).join(""):'<div class="empty">目前沒有清單商品。</div>';
-}
-$("ptabs").innerHTML=tabsHtml(PC,pcat);
-$("ptabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;pcat=c;$("ptabs").innerHTML=tabsHtml(PC,pcat);prender()};
-prender();
-function updCount(){const n=view==="radar"?RC:PCN;const c=$("qcount");c.hidden=!qs.length;c.textContent=qs.length?"找到 "+n+" 件":""}
-$("q").addEventListener("input",()=>{const v=$("q").value.trim().toLowerCase();qs=v?v.split(/\s+/):[];$("qclr").hidden=!v;shown=40;render();prender();updCount()});
+function updCount(){const c=$("qcount");c.hidden=!qs.length;c.textContent=qs.length?"找到 "+RC+" 件":""}
+$("q").addEventListener("input",()=>{const v=$("q").value.trim().toLowerCase();qs=v?v.split(/\s+/):[];$("qclr").hidden=!v;shown=40;render();updCount()});
 $("qclr").onclick=()=>{$("q").value="";$("q").dispatchEvent(new Event("input"));$("q").focus()};
-$("views").addEventListener("click",updCount);
 </script>
 </body>
 </html>
