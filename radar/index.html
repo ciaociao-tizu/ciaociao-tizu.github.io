@@ -136,8 +136,9 @@ function hay(p){return ((p.title||"")+" "+(p.category||"")+" "+(p.pin||"")).toLo
 function hit(p){return qs.every(t=>hay(p).includes(t))}
 const PINS=["尿布","保久乳","寶寶米餅"];
 const BASECATS=["母嬰親子","居家清潔","廚房用品"];
-const _cnt={};(D.products||[]).forEach(p=>{if(p.category&&!BASECATS.includes(p.category))_cnt[p.category]=(_cnt[p.category]||0)+1});
-const CATS=["全部"].concat(PINS,BASECATS,Object.keys(_cnt).sort((a,b)=>_cnt[b]-_cnt[a]));
+const FOOD="食品飲料";
+const isFood=p=>!BASECATS.includes(p.category);   // 母嬰親子／居家清潔／廚房用品以外（即飲茶飲、飲用水、泡麵…）全部歸成「食品飲料」
+const CATS=["全部"].concat(PINS,BASECATS,(D.products||[]).some(isFood)?[FOOD]:[]);
 function tabsHtml(list,cur){return list.map(c=>'<button class="tab'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")}
 $("tabs").innerHTML=tabsHtml(CATS,cat);
 $("tabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;cat=c;shown=40;$("tabs").innerHTML=tabsHtml(CATS,cat);render()};
@@ -164,7 +165,7 @@ function card(p){
    '<div class="oc-foot"><a class="oc-buy" href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener">去看看</a></div></div></article>';
 }
 function render(){
-  const list=(D.products||[]).filter(p=>cat==="全部"||(PINS.includes(cat)?p.pin===cat:p.category===cat)).filter(hit);
+  const list=(D.products||[]).filter(p=>cat==="全部"||(PINS.includes(cat)?p.pin===cat:cat===FOOD?isFood(p):p.category===cat)).filter(hit);
   RC=list.length;
   $("grid").innerHTML=list.length?list.slice(0,shown).map(card).join(""):'<div class="empty">'+(qs.length?'找不到符合「'+esc(qs.join(" "))+'」的商品，換個關鍵字試試。':PINS.includes(cat)?'目前沒有「'+esc(cat)+'」的降價商品，下一輪再來看看。':'目前沒有降價商品，下一輪再來看看。')+'</div>';
   $("more").hidden=list.length<=shown;
