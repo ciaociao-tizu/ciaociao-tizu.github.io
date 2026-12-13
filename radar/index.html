@@ -150,7 +150,7 @@ function imgFail(i){
 function photo(img,tag){
   return img?'<div class="oc-photo">'+tag+'<img loading="lazy" src="'+esc(img)+'" alt="" onerror="imgFail(this)"></div>'
     :'<div class="oc-photo nopic">'+tag+'<span>商品圖請看商品頁</span></div>'}
-function unitLine(u){return u?'<div class="oc-unit">'+esc(u.label)+' <b>$'+u.value.toFixed(1)+'</b></div>':''}
+function unitLine(u){return u?'<div class="oc-unit">'+esc(u.label)+' <b>$'+u.value.toFixed(u.decimals||1)+'</b></div>':''}
 function card(p){
   const ref=p.suspect&&p.median?'近期中位價 <s>'+fmt(p.median)+'</s>':(p.refPrice?'酷澎原價 <s>'+fmt(p.refPrice)+'</s>':'');
   const chips=[];
