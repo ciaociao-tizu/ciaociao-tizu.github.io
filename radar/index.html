@@ -145,9 +145,9 @@ let cat="全部",shown=40,qs=[];
 function hay(p){return ((p.title||"")+" "+(p.category||"")+" "+(p.pin||"")).toLowerCase()}
 function hit(p){return qs.every(t=>hay(p).includes(t))}
 const PINS=["尿布","保久乳","寶寶米餅"];
-const BASECATS=["母嬰親子","居家清潔","廚房用品"];
+const BASECATS=["母嬰親子","居家清潔","廚房用品","生理用品"];
 const FOOD="食品飲料";
-const isFood=p=>!BASECATS.includes(p.category);   // 母嬰親子／居家清潔／廚房用品以外（即飲茶飲、飲用水、泡麵…）全部歸成「食品飲料」
+const isFood=p=>!BASECATS.includes(p.category);   // 母嬰親子／居家清潔／廚房用品／生理用品以外（即飲茶飲、飲用水、泡麵…）全部歸成「食品飲料」
 const CATS=["全部"].concat(PINS,BASECATS,(D.products||[]).some(isFood)?[FOOD]:[]);
 function tabsHtml(list,cur){return list.map(c=>'<button class="tab'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")}
 $("tabs").innerHTML=tabsHtml(CATS,cat);
