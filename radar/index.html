@@ -149,9 +149,9 @@ const BASECATS=["母嬰親子","居家清潔","廚房用品","生理用品","TOM
 const FOOD="食品飲料";
 const isFood=p=>!BASECATS.includes(p.category);   // 母嬰親子／居家清潔／廚房用品／生理用品／TOMICA車車以外（即飲茶飲、飲用水、泡麵…）全部歸成「食品飲料」
 // 子分類按鈕（Ciao 2026-12-14）：放在所屬分類按鈕後面，用商品名稱判斷
-const SUBS={"衛生紙・濕紙巾":{parent:"",re:/衛生紙|面紙|抽取式|捲筒紙|濕紙巾|濕巾/,not:/廚房|垃圾袋|清潔濕巾|地板|除塵|拖把|除菌濕巾/},"TOMICA車車":{parent:"",re:/TOMICA|多美|玩具車|小汽車|合金車|模型車/i,not:/湯匙|餐具|碗|杯|水壺|衣|襪|書包|背包|便當/},"廚房紙巾":{parent:"廚房用品",re:/廚房紙巾|廚房用紙|廚房紙/,not:/濕/}};
+const SUBS={"衛生紙・廚房紙巾・濕紙巾":{parent:"",re:/衛生紙|面紙|抽取式|捲筒紙|濕紙巾|濕巾|廚房紙巾|廚房用紙|廚房紙/,not:/垃圾袋|清潔濕巾|地板|除塵|拖把|除菌濕巾|廚房.*濕巾/},"TOMICA車車":{parent:"",re:/TOMICA|多美|玩具車|小汽車|合金車|模型車/i,not:/湯匙|餐具|碗|杯|水壺|衣|襪|書包|背包|便當/}};
 const isSub=(p,c)=>{const t=p.title||"",s=SUBS[c];return p.category===c||(s.re.test(t)&&!(s.not&&s.not.test(t)))};
-const CATS=["全部"].concat(PINS,["衛生紙・濕紙巾"],[].concat(...BASECATS.map(b=>[b].concat(Object.keys(SUBS).filter(k=>SUBS[k].parent===b)))),(D.products||[]).some(isFood)?[FOOD]:[]);
+const CATS=["全部"].concat(PINS,["衛生紙・廚房紙巾・濕紙巾"],[].concat(...BASECATS.map(b=>[b].concat(Object.keys(SUBS).filter(k=>SUBS[k].parent===b)))),(D.products||[]).some(isFood)?[FOOD]:[]);
 function tabsHtml(list,cur){return list.map(c=>'<button class="tab'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")}
 $("tabs").innerHTML=tabsHtml(CATS,cat);
 $("tabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;cat=c;shown=40;$("tabs").innerHTML=tabsHtml(CATS,cat);render()};
