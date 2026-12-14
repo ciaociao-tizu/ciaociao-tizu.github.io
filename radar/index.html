@@ -148,7 +148,10 @@ const PINS=["尿布","保久乳","寶寶米餅"];
 const BASECATS=["母嬰親子","居家清潔","廚房用品","生理用品"];
 const FOOD="食品飲料";
 const isFood=p=>!BASECATS.includes(p.category);   // 母嬰親子／居家清潔／廚房用品／生理用品以外（即飲茶飲、飲用水、泡麵…）全部歸成「食品飲料」
-const CATS=["全部"].concat(PINS,BASECATS,(D.products||[]).some(isFood)?[FOOD]:[]);
+// 子分類按鈕（Ciao 2026-12-14）：放在所屬分類按鈕後面，用商品名稱判斷
+const SUBS={"衛生紙":{parent:"居家清潔",re:/衛生紙|面紙|抽取式|捲筒紙/,not:/濕/},"廚房紙巾":{parent:"廚房用品",re:/廚房紙巾|廚房用紙|廚房紙/,not:/濕/}};
+const isSub=(p,c)=>{const t=p.title||"",s=SUBS[c];return s.re.test(t)&&!s.not.test(t)};
+const CATS=["全部"].concat(PINS,[].concat(...BASECATS.map(b=>[b].concat(Object.keys(SUBS).filter(k=>SUBS[k].parent===b)))),(D.products||[]).some(isFood)?[FOOD]:[]);
 function tabsHtml(list,cur){return list.map(c=>'<button class="tab'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")}
 $("tabs").innerHTML=tabsHtml(CATS,cat);
 $("tabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;cat=c;shown=40;$("tabs").innerHTML=tabsHtml(CATS,cat);render()};
@@ -174,10 +177,13 @@ function card(p){
    (p.price?'<div class="oc-price">'+fmt(p.price)+'</div>':'<div class="oc-ref">價格請看商品頁</div>')+unitLine(p.unit)+'<div class="oc-ref">'+ref+'</div><ul class="oc-chips">'+chips.join("")+'</ul>'+
    '<div class="oc-foot"><a class="oc-buy" href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener">去看看</a></div></div></article>';
 }
+function offPct(p){return Math.max(p.coupangDiscount||0,p.suspect?(p.dropPct||0):0)}
 function render(){
-  const list=(D.products||[]).filter(p=>cat==="全部"||(PINS.includes(cat)?p.pin===cat:cat===FOOD?isFood(p):p.category===cat)).filter(hit);
+  const list=(D.products||[]).filter(p=>cat==="全部"||(PINS.includes(cat)?p.pin===cat:SUBS[cat]?isSub(p,cat):cat===FOOD?isFood(p):p.category===cat)).filter(hit);
+  // 「全部」不分分類，依優惠幅度由大到小（Ciao 2026-12-14）：疑似標錯價用「比近期低」與酷澎折扣取大者，其餘用酷澎標示折扣；同幅度維持原順序
+  if(cat==="全部")list.sort((a,b)=>offPct(b)-offPct(a));
   RC=list.length;
-  $("grid").innerHTML=list.length?list.slice(0,shown).map(card).join(""):'<div class="empty">'+(qs.length?'找不到符合「'+esc(qs.join(" "))+'」的商品，換個關鍵字試試。':PINS.includes(cat)?'目前沒有「'+esc(cat)+'」的降價商品，下一輪再來看看。':'目前沒有降價商品，下一輪再來看看。')+'</div>';
+  $("grid").innerHTML=list.length?list.slice(0,shown).map(card).join(""):'<div class="empty">'+(qs.length?'找不到符合「'+esc(qs.join(" "))+'」的商品，換個關鍵字試試。':(PINS.includes(cat)||SUBS[cat])?'目前沒有「'+esc(cat)+'」的降價商品，下一輪再來看看。':'目前沒有降價商品，下一輪再來看看。')+'</div>';
   $("more").hidden=list.length<=shown;
 }
 render();
