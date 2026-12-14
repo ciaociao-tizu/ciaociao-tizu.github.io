@@ -88,7 +88,7 @@ footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-so
 .s-count{margin:-.4rem 0 1rem;font-size:.8rem;color:var(--ink-soft)}
 [hidden]{display:none!important}
 
-/* 內建瀏覽器（LINE／IG／FB）出口提示 */
+/* LINE 出口提示 */
 .ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(58,42,38,.45)}
 .ov[hidden]{display:none}
 .ov-card{width:100%;max-width:22rem;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(90,50,45,.18);padding:1.4rem 1.3rem 1.2rem;text-align:center}
@@ -186,32 +186,15 @@ function updCount(){const c=$("qcount");c.hidden=!qs.length;c.textContent=qs.len
 $("q").addEventListener("input",()=>{const v=$("q").value.trim().toLowerCase();qs=v?v.split(/\s+/):[];$("qclr").hidden=!v;shown=40;render();updCount()});
 $("qclr").onclick=()=>{$("q").value="";$("q").dispatchEvent(new Event("input"));$("q").focus()};
 
-/* ---- 內建瀏覽器處理：LINE 用 openExternalBrowser 跳到外部瀏覽器；IG／FB 顯示提示 ---- */
+/* ---- LINE 內建瀏覽器：用 openExternalBrowser 跳到外部瀏覽器；其他瀏覽器照原本行為 ---- */
 const UA=navigator.userAgent||"";
 const IN_LINE=/\bLine\//i.test(UA);
-const IN_IG=/Instagram|Barcelona/i.test(UA);
-const IN_FB=/FBAN|FBAV|FB_IAB|FBIOS/i.test(UA);
-const IS_ANDROID=/Android/i.test(UA);
 const ALLOWED=new Set((D.products||[]).map(p=>p.link));   // 只接受本頁商品卡上的分潤連結（不是開放轉址）
 function okAff(u){return typeof u==="string"&&ALLOWED.has(u)}
-function appName(){return IN_IG?(/Barcelona/i.test(UA)?"Threads":"IG"):"Facebook"}
-function intentFor(u){const x=new URL(u);return "intent://"+x.host+x.pathname+x.search+"#Intent;scheme=https;package=com.android.chrome;end"}
-function overlay(title,msg,btns){
-  let o=$("ov");if(!o){o=document.createElement("div");o.id="ov";o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o)}
-  o.innerHTML='<div class="ov-card"><h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p></div>';
-  const card=o.firstChild;btns.forEach(b=>{const e=document.createElement("button");e.type="button";e.className="ov-btn "+(b.cls||"");e.textContent=b.t;e.onclick=b.fn;card.appendChild(e)});
-  o.hidden=false}
-function closeOv(){const o=$("ov");if(o)o.hidden=true}
-function goNow(u){window.location.href=u}
-function inAppTap(link){
-  if(IN_LINE){   // LINE：開同一頁並帶 openExternalBrowser=1，LINE 會改用外部瀏覽器開啟
-    window.location.href=location.origin+location.pathname+"?openExternalBrowser=1&go="+encodeURIComponent(link);return}
-  const proceed=()=>{closeOv();window.open(link,"_blank","noopener")||goNow(link)};
-  const tip=()=>overlay(appName()+" 內建瀏覽器可能打不開酷澎","請點右上角 ⋯ →「在外部瀏覽器開啟」，再點一次商品的「去看看」。",[{t:"還是直接前往",fn:proceed},{t:"先不要",cls:"plain",fn:closeOv}]);
-  if(IS_ANDROID){goNow(intentFor(link));setTimeout(()=>{if(!document.hidden)tip()},1600);return}
-  tip()}
+function inAppTap(link){   // LINE：開同一頁並帶 openExternalBrowser=1，LINE 會改用外部瀏覽器開啟
+  window.location.href=location.origin+location.pathname+"?openExternalBrowser=1&go="+encodeURIComponent(link)}
 document.addEventListener("click",e=>{
-  const a=e.target.closest&&e.target.closest("a.oc-buy");if(!a||!(IN_LINE||IN_IG||IN_FB))return;
+  const a=e.target.closest&&e.target.closest("a.oc-buy");if(!a||!IN_LINE)return;
   const link=a.getAttribute("href");if(!okAff(link))return;
   e.preventDefault();inAppTap(link)});
 /* 從 LINE 轉到外部瀏覽器後：?go=分潤連結 → 自動前往（先驗證是 Ciao 的分潤連結，避免被拿來轉址到別的網站） */
