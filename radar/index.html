@@ -191,6 +191,12 @@ const UA=navigator.userAgent||"";
 const IN_LINE=/\bLine\//i.test(UA);
 const ALLOWED=new Set((D.products||[]).map(p=>p.link));   // 只接受本頁商品卡上的分潤連結（不是開放轉址）
 function okAff(u){return typeof u==="string"&&ALLOWED.has(u)}
+function overlay(title,msg,btns){
+  let o=$("ov");if(!o){o=document.createElement("div");o.id="ov";o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o)}
+  o.innerHTML='<div class="ov-card"><h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p></div>';
+  const card=o.firstChild;btns.forEach(b=>{const e=document.createElement("button");e.type="button";e.className="ov-btn "+(b.cls||"");e.textContent=b.t;e.onclick=b.fn;card.appendChild(e)});
+  o.hidden=false}
+function closeOv(){const o=$("ov");if(o)o.hidden=true}
 function inAppTap(link){   // LINE：開同一頁並帶 openExternalBrowser=1，LINE 會改用外部瀏覽器開啟
   window.location.href=location.origin+location.pathname+"?openExternalBrowser=1&go="+encodeURIComponent(link)}
 document.addEventListener("click",e=>{
