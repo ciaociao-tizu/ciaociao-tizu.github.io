@@ -197,6 +197,7 @@ function overlay(title,msg,btns){
   const card=o.firstChild;btns.forEach(b=>{const e=document.createElement("button");e.type="button";e.className="ov-btn "+(b.cls||"");e.textContent=b.t;e.onclick=b.fn;card.appendChild(e)});
   o.hidden=false}
 function closeOv(){const o=$("ov");if(o)o.hidden=true}
+function goNow(u){window.location.href=u}
 function inAppTap(link){   // LINE：開同一頁並帶 openExternalBrowser=1，LINE 會改用外部瀏覽器開啟
   window.location.href=location.origin+location.pathname+"?openExternalBrowser=1&go="+encodeURIComponent(link)}
 document.addEventListener("click",e=>{
