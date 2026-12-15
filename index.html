@@ -3244,7 +3244,6 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
       '<div class="nt-ig-row"><input id="nt-ig-input" name="ig" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="@ 你的 IG 帳號" maxlength="31">' +
       '<button type="submit" class="nt-send">送出</button></div>' +
       '<p class="nt-msg" data-nt-msg aria-live="polite"></p>' +
-      '<a class="nt-dm" data-nt-dm href="' + esc(dm) + '" target="_blank" rel="noopener noreferrer" hidden>到 IG 私訊喬</a>' +
       "</form></div>";
     document.body.appendChild(ntEl);
     document.documentElement.classList.add("rm-lock");
@@ -3264,40 +3263,26 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
     document.documentElement.classList.remove("rm-lock");
     if (ntReturn && ntReturn.focus) { try { ntReturn.focus(); } catch (e) {} }
   }
+  /* 開團通知：送到 Google 表單「鐵定好用｜開團通知登記」，名單在 Google 試算表「鐵定好用 開團通知名單」 */
+  var NT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdObZliIMHFjep2yJuGOQotnCf9fIbGYWM0P5CY1xJESaVV2Q/formResponse";
   function submitNotify(u, form) {
     var input = form.querySelector("input");
     var msg = form.querySelector("[data-nt-msg]");
-    var dm = form.querySelector("[data-nt-dm]");
     var btn = form.querySelector(".nt-send");
     var ig = input.value.trim().replace(/^@+/, "");
-    dm.hidden = true;
     if (!/^[A-Za-z0-9._]{1,30}$/.test(ig)) { msg.textContent = "請輸入正確的 IG 帳號（英文、數字、底線或句點）"; return; }
     var short = String(u.name || "").split("｜")[0];
-    function fallback() {
-      msg.textContent = "這裡沒辦法直接登記，請點下面到 IG 私訊喬「想要 " + fmtDates(u.dates) + " " + short + " 開團通知」，喬開團時會通知你 🌸";
-      dm.hidden = false;
-      btn.removeAttribute("disabled");
-    }
-    if (!window.claude || !window.claude.use) { fallback(); return; }
     btn.setAttribute("disabled", "");
     msg.textContent = "送出中…";
-    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
-      var db = r[0], user = r[1];
-      if (!db || !user) throw new Error("no-db");
-      return Promise.resolve(user.id()).then(function (uid) {
-        if (!uid) throw new Error("no-id");
-        var ref = db.doc("notify/" + uid);
-        return ref.get().then(function (snap) {
-          var items = {};
-          var old = snap.exists ? (snap.data() || {}).items || {} : {};
-          Object.keys(old).forEach(function (k) { items[k] = old[k]; });
-          items[upId(u)] = { ig: ig, name: u.name, dates: u.dates, at: new Date().toISOString() };
-          return ref.set({ items: items });
-        });
-      });
-    }).then(function () {
+    var body = new URLSearchParams();
+    body.append("entry.926792897", "@" + ig);
+    body.append("entry.1912936879", fmtDates(u.dates) + " " + (u.name || ""));
+    fetch(NT_FORM, { method: "POST", mode: "no-cors", body: body }).then(function () {
       form.innerHTML = '<p class="nt-thanks">謝謝你！已記下 @' + esc(ig) + "，" + esc(short) + " 開團時喬會私訊你 💌</p>";
-    }).catch(fallback);
+    }).catch(function () {
+      msg.textContent = "送出失敗，請檢查網路後再按一次送出";
+      btn.removeAttribute("disabled");
+    });
   }
 
   function addBtn(list, text) {
