@@ -217,6 +217,35 @@ label.btn {
   text-wrap: pretty;
 }
 
+/* 限時團購標題：參考 jocelynno.com「07 SELECTIONS / 現正開團中」（Ciao 2026-12-16） */
+.section-head.is-selection { text-align: center; }
+.section-head.is-selection .kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  width: 100%;
+  margin: 0 0 0.55rem;
+  color: #b0a49b;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+}
+.section-head.is-selection .kicker::before,
+.section-head.is-selection .kicker::after {
+  content: "";
+  flex: 1 1 auto;
+  max-width: 5.6rem;
+  height: 1px;
+  background: #d3c7bc;
+}
+.section-head.is-selection h2 {
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.section-head.is-selection p.lead { margin-left: auto; margin-right: auto; }
+
 .sample-tag,
 .pending-tag {
   display: inline-block;
@@ -2563,7 +2592,7 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
     var p = "sections." + key;
     var s = SITE.sections[key];
     return (
-      '<header class="section-head">' +
+      '<header class="section-head' + (key === "ongoing" ? " is-selection" : "") + '">' +
       (s.kicker || editMode ? '<p class="kicker" data-edit="' + p + '.kicker">' + esc(s.kicker || "") + "</p>" : "") +
       '<h2 data-edit="' + p + '.title">' + esc(s.title) + "</h2>" +
       (s.lead || editMode ? '<p class="lead" data-edit="' + p + '.lead" data-multiline>' + leadHtml(s) + "</p>" : "") +
