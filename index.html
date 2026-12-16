@@ -1345,6 +1345,17 @@ a.oc-reels { text-decoration: none; }
 .raffle-btn { display: flex; align-items: center; justify-content: center; margin: .75rem 0 0; min-height: 44px; border-radius: .75rem; background: #2f7d4a; color: #fff; font-size: .95rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
 .raffle-btn:hover, .raffle-btn:focus-visible { background: #276a3e; color: #fff; }
 
+/* 即將開團下方：專屬優惠通知區 */
+.ch-note { margin: 1.1rem 0 0; text-align: center; }
+.ch-note-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: .45rem 1.15rem; border-radius: 999px; background: #fff; border: 1.5px solid var(--rose); color: var(--rose-deep); font-weight: 700; text-decoration: none; }
+.ch-note-small { margin: .45rem 0 0; font-size: .76rem; color: var(--ink-soft); line-height: 1.5; }
+
+/* 可愛化：圓潤、柔和，保留聖誕斜紋（Ciao 2026-12-16） */
+.raffle { border-radius: 1.45rem; }
+.raffle-btn { border-radius: 999px; }
+.raffle-prize { border-radius: 1.05rem; }
+.raffle-kicker { border-radius: 999px; }
+
 /* 喬見好物：品名一行，通路小膠囊推到最右邊 */
 .pk .pk-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.45rem; margin: 0.05rem 0 0.25rem; }
 .pk .pk-title-row .pk-name { flex: 1 1 auto; min-width: 0; margin: 0; }
@@ -3140,10 +3151,10 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
       '<p class="raffle-kicker">團購抽獎</p>' +
       '<h2>十二月團購抽獎</h2>' +
       '<p class="raffle-sub">任一團皆可抽禮物</p>' +
-      '<p class="raffle-prize">獎品是<b>輕奢無痕內褲兩套</b><br>一套五件，共十件</p>' +
-      '<p class="raffle-gate">加入社群，才有抽獎資格</p>' +
+      '<p class="raffle-prize">獎品是<b>輕奢無痕內褲兩套</b>，一套三件</p>' +
+      '<p class="raffle-gate">加入社群曬單，才有抽獎資格</p>' +
       '<p class="raffle-note">開團通知和媽媽交流，都在「從0開始當媽咪」。</p>' +
-      '<a class="raffle-btn" href="https://line.me/ti/g2/wjCwcM9wdpSuYmY7MOhMsAbm6t28XOrY-lRT3A" target="_blank" rel="noopener noreferrer">加入群組參加抽獎</a>' +
+      '<a class="raffle-btn" href="https://line.me/ti/g2/wjCwcM9wdpSuYmY7MOhMsAbm6t28XOrY-lRT3A" target="_blank" rel="noopener noreferrer">加入群組曬單參加抽獎</a>' +
       '</div></section>';
   }
 
@@ -3477,6 +3488,10 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
         );
       }).join("") +
       "</ol>" +
+      '<div class="ch-note">' +
+      '<a class="ch-note-link" href="https://www.instagram.com/channel/AbbU9nDHRINjgv7d/" target="_blank" rel="noopener noreferrer">加入專屬優惠通知區</a>' +
+      '<p class="ch-note-small">此通知區平常不閒聊，只會發送團購通知</p>' +
+      "</div>" +
       addBtn("upcoming", "＋ 新增檔期") +
       "</div></section>" +
       '<section class="section" id="goods"><div class="wrap">' + head("goods") +
