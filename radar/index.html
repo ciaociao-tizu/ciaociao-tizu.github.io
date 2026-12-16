@@ -43,25 +43,20 @@ button{font-family:inherit;cursor:pointer}
 .wk{margin:0 0 1.2rem;padding:.9rem 1rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;font-size:.84rem;line-height:1.7;color:var(--ink-soft)}
 .wk[hidden]{display:none}
 .wk h2{margin:0 0 .5rem;font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--ink);letter-spacing:.04em}
-.wk-cards{display:grid;grid-template-columns:1fr;gap:.55rem;align-items:start}
-.wk-item{background:#fff;border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
-.wk-item[hidden]{display:none}
-.wk-item summary{list-style:none;cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.65rem;min-height:3.6rem;padding:.55rem .85rem;text-align:left;color:var(--ink);font-weight:600;font-size:.95rem;line-height:1.35}
-.wk-item summary::-webkit-details-marker{display:none}
-.wk-item summary::after{content:"▾";font-size:.7rem;color:var(--rose-deep);transition:transform .15s}
-.wk-item[open] summary::after{transform:rotate(180deg)}
-.wk-body{padding:.1rem .7rem .7rem;border-top:1px dashed var(--line);font-size:.8rem}
+.wk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;align-items:stretch}
+.wk-item{display:contents}
+.wk-item[hidden],.wk-sum[hidden],.wk-body[hidden]{display:none}
+.wk-sum{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:6.4rem;padding:.55rem .3rem 1.15rem;border:1px solid var(--line);border-radius:.9rem;background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.82rem;line-height:1.3;text-align:center;cursor:pointer}
+.wk-sum::after{content:"▾";position:absolute;left:50%;bottom:.28rem;transform:translateX(-50%);font-size:.7rem;color:var(--rose-deep);transition:transform .15s}
+.wk-sum[aria-expanded="true"]{background:var(--rose-wash);box-shadow:0 0 0 2px var(--rose-soft)}
+.wk-sum[aria-expanded="true"]::after{transform:translateX(-50%) rotate(180deg)}
+.wk-body{margin:.55rem 0 0;padding:.65rem .85rem .75rem;border:1px solid var(--line);border-radius:.9rem;background:#fff;font-size:.8rem;line-height:1.7;color:var(--ink-soft)}
 .wk-ico{display:block;width:42px;height:42px;margin:0;flex:0 0 42px}
 .wk-ico svg{display:block;width:100%;height:100%}
-.wk-date{display:block;margin:.45rem 0 0;font-size:.76rem;color:var(--rose-deep)}
+.wk-date{display:block;margin:0 0 .2rem;font-size:.76rem;color:var(--rose-deep)}
 .wk ul{margin:.2rem 0 0;padding-left:1.1rem}
-@media(max-width:380px){.wk-item summary{font-size:.8rem;padding:.55rem .25rem}}
-/* 展開後：標題在上排、內容放在下方框內，三張統一（Ciao 2026-12-16） */
-.wk-item[open]{grid-column:1/-1}
-.wk-item[open] summary{flex-direction:row;justify-content:center;gap:.5rem;min-height:0;padding:.55rem .7rem;border-bottom:1px dashed var(--line)}
-.wk-item[open] .wk-ico{width:32px;height:32px;margin:0}
-.wk-item[open] .wk-body{margin:.6rem .7rem .7rem;padding:.55rem .8rem .65rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper)}
-.wk-item[open] .wk-date{margin-top:0}
+@media(max-width:380px){.wk-sum{font-size:.74rem;padding:.5rem .2rem 1.1rem}}
+.wk-item{border-radius:1.15rem}
 .wk-alarm{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;margin:.5rem 0 0;min-height:34px;padding:.3rem .85rem;border:1.5px dashed #c0767c;border-radius:999px;background:none;color:#c0767c;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-decoration:none}
 .notice{margin:0 0 1.2rem;padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;font-size:.82rem;line-height:1.7;color:var(--ink-soft)}
 #radar-sec{background:linear-gradient(180deg,transparent,var(--rose-wash) 14%,var(--rose-wash) 90%,transparent)}
@@ -153,23 +148,17 @@ body{padding-bottom:8.4rem}
   <section class="wk" id="weekly" aria-label="本週優惠">
     <h2>本週優惠</h2>
     <div class="wk-cards">
-    <details class="wk-item" data-from="2026-12-14" data-to="2026-12-16">
-      <summary><span class="wk-ico" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M15 17c-4-1-6-6-3-8 3-2 7 2 8 7" fill="none" stroke="#a45b61" stroke-width="2.4" stroke-linecap="round"/><path d="M29 16c1-5 5-9 8-7 3 2 1 7-3 8" fill="none" stroke="#a45b61" stroke-width="2.4" stroke-linecap="round"/><rect x="8" y="16" width="32" height="7" rx="2" fill="#c98185"/><rect x="10" y="23" width="28" height="18" rx="2.5" fill="#e8c5c4"/><rect x="21.5" y="16" width="5" height="25" fill="#a45b61"/><circle cx="36" cy="36" r="8" fill="#fff9f3" stroke="#a45b61" stroke-width="1.6"/><path d="M36 32.2l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z" fill="#c98185"/></svg></span>新客首購優惠</summary>
-      <div class="wk-body"><span class="wk-date">12/14–12/16</span>
+    <button data-from="2026-12-14" data-to="2026-12-16" type="button" class="wk-sum" data-wk="1" aria-controls="wk-panel-1" aria-expanded="false"><span class="wk-ico" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M15 17c-4-1-6-6-3-8 3-2 7 2 8 7" fill="none" stroke="#a45b61" stroke-width="2.4" stroke-linecap="round"/><path d="M29 16c1-5 5-9 8-7 3 2 1 7-3 8" fill="none" stroke="#a45b61" stroke-width="2.4" stroke-linecap="round"/><rect x="8" y="16" width="32" height="7" rx="2" fill="#c98185"/><rect x="10" y="23" width="28" height="18" rx="2.5" fill="#e8c5c4"/><rect x="21.5" y="16" width="5" height="25" fill="#a45b61"/><circle cx="36" cy="36" r="8" fill="#fff9f3" stroke="#a45b61" stroke-width="1.6"/><path d="M36 32.2l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z" fill="#c98185"/></svg></span>新客首購優惠</button>
+    <button data-from="2026-12-14" data-to="2026-12-17" type="button" class="wk-sum" data-wk="2" aria-controls="wk-panel-2" aria-expanded="false"><span class="wk-ico" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="22" fill="#4a3a52"/><path d="M35 9a8 8 0 1 0 5 13 9.5 9.5 0 1 1-5-13z" fill="#f3d27a"/><circle cx="12" cy="12" r="1.1" fill="#fff6dc"/><circle cx="18" cy="7.5" r=".8" fill="#fff6dc"/><text x="23" y="31" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#fff">88</text><text x="35.5" y="37" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight="700" font-size="8" fill="#f3d27a">折</text></svg></span>夜貓88折</button>
+    <button data-from="2026-12-16" data-to="" type="button" class="wk-sum" data-wk="3" aria-controls="wk-panel-3" aria-expanded="false"><span class="wk-ico" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-8 24 24)"><path d="M4 13a2 2 0 0 1 2-2h36a2 2 0 0 1 2 2v7a4 4 0 0 0 0 8v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a4 4 0 0 0 0-8z" fill="#c0767c"/><path d="M31 12v24" stroke="#fff9f3" stroke-width="1.4" stroke-dasharray="2.2 2.2"/><text x="17.5" y="30" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#fff">9</text><text x="26" y="29.5" text-anchor="middle" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-weight="700" font-size="8.5" fill="#fbe3c8">折</text><text x="37.5" y="27.5" text-anchor="middle" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-weight="700" font-size="8" fill="#fff9f3">券</text></g></svg></span>每日9折券</button>
+    </div>
+    <div class="wk-body" id="wk-panel-1" data-from="2026-12-14" data-to="2026-12-16" hidden><span class="wk-date">12/14–12/16</span>
       <ul><li>指定新客首購優惠持續進行中</li><li>新客專區百款商品首購價 6 折起</li><li>符合資格的新客，指定期間單筆滿 NT$499 折 NT$150</li></ul></div>
-    </details>
-    <details class="wk-item" data-from="2026-12-14" data-to="2026-12-17">
-      <summary><span class="wk-ico" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="22" fill="#4a3a52"/><path d="M35 9a8 8 0 1 0 5 13 9.5 9.5 0 1 1-5-13z" fill="#f3d27a"/><circle cx="12" cy="12" r="1.1" fill="#fff6dc"/><circle cx="18" cy="7.5" r=".8" fill="#fff6dc"/><text x="23" y="31" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#fff">88</text><text x="35.5" y="37" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight="700" font-size="8" fill="#f3d27a">折</text></svg></span>夜貓88折</summary>
-      <div class="wk-body"><span class="wk-date">12/14–12/17，每晚 20:00–21:59</span>
+    <div class="wk-body" id="wk-panel-2" data-from="2026-12-14" data-to="2026-12-17" hidden><span class="wk-date">12/14–12/17，每晚 20:00–21:59</span>
       <ul><li>指定活動單筆滿 NT$1,000 享 88 折</li><li>最高折 NT$388</li></ul></div>
-    </details>
-    <details class="wk-item" data-from="2026-12-16" data-to="">
-      <summary><span class="wk-ico" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-8 24 24)"><path d="M4 13a2 2 0 0 1 2-2h36a2 2 0 0 1 2 2v7a4 4 0 0 0 0 8v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a4 4 0 0 0 0-8z" fill="#c0767c"/><path d="M31 12v24" stroke="#fff9f3" stroke-width="1.4" stroke-dasharray="2.2 2.2"/><text x="17.5" y="30" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#fff">9</text><text x="26" y="29.5" text-anchor="middle" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-weight="700" font-size="8.5" fill="#fbe3c8">折</text><text x="37.5" y="27.5" text-anchor="middle" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-weight="700" font-size="8" fill="#fff9f3">券</text></g></svg></span>每日9折券</summary>
-      <div class="wk-body"><span class="wk-date">12/18 起，每日 10:00</span>
+    <div class="wk-body" id="wk-panel-3" data-from="2026-12-16" data-to="" hidden><span class="wk-date">12/18 起，每日 10:00</span>
       <ul><li>指定 9 折優惠券</li><li>單筆滿 NT$888，最高折 NT$120</li><li>每天上午十點準時開搶，別錯過</li></ul>
       <a class="wk-alarm" href="coupang-daily-9off.ics" download="coupang-daily-9off.ics">⏰ 設定鬧鐘提醒</a></div>
-    </details>
-    </div>
   </section>
   <script>
   (function(){
@@ -177,17 +166,30 @@ body{padding-bottom:8.4rem}
     var t=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Taipei"}));
     var today=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
     var shown=0;
-    box.querySelectorAll(".wk-item").forEach(function(el){
-      var f=el.getAttribute("data-from"), to=el.getAttribute("data-to");
+    var buttons=box.querySelectorAll(".wk-sum");
+    buttons.forEach(function(btn){
+      var f=btn.getAttribute("data-from"), to=btn.getAttribute("data-to");
       var on=(!f||today>=f)&&(!to||today<=to);
-      el.hidden=!on; if(on) shown++;
+      btn.hidden=!on;
+      var panel=document.getElementById(btn.getAttribute("aria-controls"));
+      if(panel && !on) panel.hidden=true;
+      if(on) shown++;
     });
     box.hidden=!shown;
-    // 一次只展開一張，展開的那張橫向佔滿整排
-    var items=box.querySelectorAll(".wk-item");
-    items.forEach(function(el){
-      el.addEventListener("toggle",function(){
-        if(el.open) items.forEach(function(o){ if(o!==el) o.open=false; });
+    buttons.forEach(function(btn){
+      btn.addEventListener("click",function(){
+        if(btn.hidden) return;
+        var open=btn.getAttribute("aria-expanded")!=="true";
+        buttons.forEach(function(b){
+          b.setAttribute("aria-expanded","false");
+          var p=document.getElementById(b.getAttribute("aria-controls"));
+          if(p) p.hidden=true;
+        });
+        if(open){
+          btn.setAttribute("aria-expanded","true");
+          var panel=document.getElementById(btn.getAttribute("aria-controls"));
+          if(panel) panel.hidden=false;
+        }
       });
     });
   })();
@@ -222,7 +224,7 @@ body{padding-bottom:8.4rem}
 </section>
 </main>
 
-<script src="data.js?v=202612161509"></script>
+<script src="data.js?v=202612161523"></script>
 <script>
 const D=window.RADAR||{products:[]};
 const $=id=>document.getElementById(id);
