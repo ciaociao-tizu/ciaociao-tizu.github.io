@@ -43,15 +43,15 @@ button{font-family:inherit;cursor:pointer}
 .wk{margin:0 0 1.2rem;padding:.9rem 1rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;font-size:.84rem;line-height:1.7;color:var(--ink-soft)}
 .wk[hidden]{display:none}
 .wk h2{margin:0 0 .5rem;font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--ink);letter-spacing:.04em}
-.wk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;align-items:start}
+.wk-cards{display:grid;grid-template-columns:1fr;gap:.55rem;align-items:start}
 .wk-item{background:#fff;border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
 .wk-item[hidden]{display:none}
-.wk-item summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:4.4rem;padding:.6rem .4rem;text-align:center;color:var(--ink);font-weight:600;font-size:.86rem;line-height:1.35}
+.wk-item summary{list-style:none;cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.65rem;min-height:3.6rem;padding:.55rem .85rem;text-align:left;color:var(--ink);font-weight:600;font-size:.95rem;line-height:1.35}
 .wk-item summary::-webkit-details-marker{display:none}
 .wk-item summary::after{content:"▾";font-size:.7rem;color:var(--rose-deep);transition:transform .15s}
 .wk-item[open] summary::after{transform:rotate(180deg)}
 .wk-body{padding:.1rem .7rem .7rem;border-top:1px dashed var(--line);font-size:.8rem}
-.wk-ico{display:block;width:46px;height:46px;margin:0 auto .1rem}
+.wk-ico{display:block;width:42px;height:42px;margin:0;flex:0 0 42px}
 .wk-ico svg{display:block;width:100%;height:100%}
 .wk-date{display:block;margin:.45rem 0 0;font-size:.76rem;color:var(--rose-deep)}
 .wk ul{margin:.2rem 0 0;padding-left:1.1rem}
@@ -113,11 +113,18 @@ footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-so
 
 /* 底部固定「加入 LINE 社群」（Ciao 2026-12-16） */
 body{padding-bottom:8.4rem}
-.line-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.45rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
+.line-cta{position:static;left:auto;right:auto;bottom:auto;z-index:auto;padding:.45rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
 .line-cta .wrap{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:.4rem;max-width:26rem;margin:0 auto;padding:.55rem .7rem .6rem;background:#fffdfb;border:1px solid var(--rose-soft);border-radius:1rem;box-shadow:0 -6px 20px rgba(90,50,45,.12)}
 .line-cta p{margin:0;width:100%;box-sizing:border-box;padding:.4rem .55rem;border:1.5px dashed var(--rose-soft);border-radius:.7rem;background:var(--paper);font-size:.8rem;line-height:1.45;color:var(--ink);text-align:center;font-weight:600}
 .line-cta a{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;max-width:26rem;min-height:46px;border-radius:999px;background:#06c755;color:#fff;font-size:1rem;font-weight:700;letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 16px rgba(6,199,85,.32)}
 .line-cta a svg{width:22px;height:22px;display:block}
+
+.line-cta .line-cta-copy{width:100%;box-sizing:border-box;padding:.45rem .6rem;border:1.5px dashed var(--rose-soft);border-radius:.9rem;background:var(--paper);text-align:center}
+.line-cta .line-cta-copy p{margin:0;padding:0;border:0;background:none;font-size:.74rem;line-height:1.45;font-weight:600}
+.line-cta .line-cta-copy p+p{margin-top:.28rem}
+.line-cta .line-cta-name{font-family:var(--font-serif,serif);font-size:.92rem!important;font-weight:700!important}
+.wk-item{border-radius:1.15rem}
+.wk-item[open] .wk-body{border-radius:1rem}
 /* LINE 出口提示 */
 .ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(58,42,38,.45)}
 .ov[hidden]{display:none}
@@ -200,8 +207,15 @@ body{padding-bottom:8.4rem}
   </footer>
 <div class="line-cta" role="region" aria-label="加入 LINE 社群">
   <div class="wrap">
-    <p>加入我們的媽咪社群，一起聊天 💬<br>育兒大小事、好物分享，都歡迎來聊聊～</p>
-    <a href="https://line.me/ti/g2/wjCwcM9wdpSuYmY7MOhMsAbm6t28XOrY-lRT3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.8-3.4 7.9-5.8C21.3 14.5 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></svg>加入 LINE 社群</a>
+    <div class="line-cta-copy">
+      <p class="line-cta-name">「從0開始當媽咪」</p>
+      <p>社群內常會有專屬的秘密優惠、記事本購物金抽獎活動、幫忙湊單的服務…記事本最前面還有產前骨盆運動跟產後修復運動，歡迎跟練❤️</p>
+      <p>社群只限定媽咪加入<br>如果你是爸爸請分享給老婆，派媽咪來加入喲❤️</p>
+      <p>⚠️入群密碼輸入你的IG帳號（如果跟line帳號一樣，可在字母中間加入符號）</p>
+      <p>⚠️入群後請把名字改成：綽號/地區/寶寶生日年月（或預產期）</p>
+      <p>我們社群見☺️</p>
+    </div>
+    <a href="https://ciaociao.pse.is/8dkk66" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.8-3.4 7.9-5.8C21.3 14.5 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></svg>加入媽咪社群一起聊天</a>
   </div>
 </div>
  </div>
