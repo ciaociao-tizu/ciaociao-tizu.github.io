@@ -1302,6 +1302,20 @@ a.oc-reels { text-decoration: none; }
 .social-btn:focus-visible { outline: none; }
 .social-btn:focus-visible .social-ico { box-shadow: 0 0 0 3px var(--rose-wash); }
 
+/* 首屏社群 logo 正下方：十二月團購抽獎（參考 jocelynno.com 抽獎卡，Ciao 2026-12-16） */
+.raffle { margin: 1.15rem auto 0; max-width: 26rem; background: #fffdfb; border: 1px solid var(--rose-soft); border-radius: 1.05rem; overflow: hidden; text-align: center; box-shadow: 0 8px 20px rgba(90,50,45,.06); }
+.raffle-stripe { height: 8px; background: repeating-linear-gradient(-45deg, #c45c62 0 8px, #f7efe8 8px 14px, #3f7d55 14px 22px, #f7efe8 22px 28px); }
+.raffle-body { padding: .85rem 1rem 1rem; }
+.raffle-kicker { display: inline-block; margin: 0 0 .35rem; padding: .12rem .7rem; border-radius: 999px; background: var(--rose-wash); color: var(--rose-deep); font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+.raffle h2 { margin: 0; font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.25; color: var(--ink); letter-spacing: .04em; }
+.raffle-sub { margin: .28rem 0 0; color: var(--ink); font-size: .95rem; font-weight: 700; }
+.raffle-prize { margin: .7rem 0 0; padding: .55rem .7rem; border: 1.5px dashed var(--rose-soft); border-radius: .75rem; background: var(--paper); color: var(--ink); font-size: .9rem; line-height: 1.5; }
+.raffle-prize b { color: var(--rose-deep); font-weight: 700; }
+.raffle-gate { margin: .65rem 0 0; color: var(--rose-deep); font-size: .92rem; font-weight: 700; }
+.raffle-note { margin: .2rem 0 0; color: var(--ink-soft); font-size: .78rem; line-height: 1.5; }
+.raffle-btn { display: flex; align-items: center; justify-content: center; margin: .75rem 0 0; min-height: 44px; border-radius: .75rem; background: #2f7d4a; color: #fff; font-size: .95rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+.raffle-btn:hover, .raffle-btn:focus-visible { background: #276a3e; color: #fff; }
+
 /* 喬見好物：品名一行，通路小膠囊推到最右邊 */
 .pk .pk-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.45rem; margin: 0.05rem 0 0.25rem; }
 .pk .pk-title-row .pk-name { flex: 1 1 auto; min-width: 0; margin: 0; }
@@ -2589,6 +2603,7 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
       (h.intro || editMode ? '<p class="hero-intro" data-edit="hero.intro" data-multiline>' + esc(h.intro || "") + "</p>" : "") +
       (h.hideTags ? "" : '<ul class="tags">' + tags + "</ul>") +
       socialHtml() +
+      raffleHtml() +
       "</div></div></section>"
     );
   }
@@ -3088,6 +3103,20 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
       setStatus(failed ? "有 " + failed + " 個檔案沒上傳成功（影片需 20MB 以內）" : "上傳好了 ✓", failed ? "err" : "ok", null, 4000);
     });
   });
+
+  function raffleHtml() {
+    return '<section class="raffle" aria-label="十二月團購抽獎">' +
+      '<div class="raffle-stripe" aria-hidden="true"></div>' +
+      '<div class="raffle-body">' +
+      '<p class="raffle-kicker">團購抽獎</p>' +
+      '<h2>十二月團購抽獎</h2>' +
+      '<p class="raffle-sub">任一團皆可抽禮物</p>' +
+      '<p class="raffle-prize">獎品是<b>輕奢無痕內褲兩套</b><br>一套五件，共十件</p>' +
+      '<p class="raffle-gate">加入社群，才有抽獎資格</p>' +
+      '<p class="raffle-note">開團通知和媽媽交流，都在「從0開始當媽咪」。</p>' +
+      '<a class="raffle-btn" href="https://line.me/ti/g2/wjCwcM9wdpSuYmY7MOhMsAbm6t28XOrY-lRT3A" target="_blank" rel="noopener noreferrer">加入群組參加抽獎</a>' +
+      '</div></section>';
+  }
 
   /* 首屏介紹下方：社群按鈕 */
   function socialHtml() {
