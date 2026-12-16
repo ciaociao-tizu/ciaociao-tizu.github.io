@@ -1340,9 +1340,15 @@ a.oc-reels { text-decoration: none; }
 .raffle-sub { margin: .28rem 0 0; color: var(--ink); font-size: .95rem; font-weight: 700; }
 .raffle-prize { margin: .7rem 0 0; padding: .55rem .7rem; border: 1.5px dashed var(--rose-soft); border-radius: .75rem; background: var(--paper); color: var(--ink); font-size: .9rem; line-height: 1.5; }
 .raffle-prize b { color: var(--rose-deep); font-weight: 700; }
-.raffle-photos{display:flex;justify-content:center;margin:0 0 .5rem}
-.raffle-photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:.8rem;background:#fff}
-.raffle-photos img.raffle-stack{width:min(100%,15.5rem);aspect-ratio:auto;object-fit:contain;margin:0 auto;background:transparent;border-radius:0}
+.raffle-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.75rem 0 0}
+.raffle-tile{position:relative;display:block;width:100%;padding:.28rem;border:0;border-radius:.85rem;background:#fffdfb;box-shadow:0 8px 22px rgba(90,50,45,.08);cursor:pointer}
+.raffle-tile img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:.65rem;background:#fffdfb}
+.raffle-tile[aria-expanded="true"]{background:var(--rose-wash);box-shadow:0 0 0 2px var(--rose-soft),0 8px 22px rgba(90,50,45,.08)}
+.raffle-tile .tile-chev{position:absolute;right:.35rem;top:.2rem;color:var(--ink-soft);font-size:.62rem;line-height:1;transition:transform .2s}
+.raffle-tile[aria-expanded="true"] .tile-chev{transform:rotate(180deg)}
+.raffle-panel{margin:.55rem 0 0;padding:.7rem .7rem .8rem;border:1.5px dashed var(--rose-soft);border-radius:1.05rem;background:var(--paper);color:var(--ink);font-size:.9rem;line-height:1.5}
+.raffle-panel[hidden]{display:none}
+.raffle-panel p{margin:0}
 .raffle-prize p{margin:0}
 .raffle-winners{margin:.12rem 0 0;font-size:.95rem;font-weight:700}
 .raffle-color{margin:.1rem 0 0;color:var(--rose-deep);font-size:.72rem;font-weight:600}
@@ -3170,10 +3176,17 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
       '<p class="raffle-kicker">團購抽獎</p>' +
       '<h2>十二月團購抽獎</h2>' +
       '<p class="raffle-sub">任一團皆可抽禮物</p>' +
-      '<div class="raffle-prize"><div class="raffle-photos"><img class="raffle-stack" src="img/prize-underwear-stack.png" alt="輕奢無痕內褲，灰色、米色、棕色疊在一起，顏色隨機"></div><p>抽<b>輕奢無痕內褲（三件）</b></p><p class="raffle-winners">抽兩名得獎者</p><p class="raffle-color">顏色隨機</p></div>' +
+      '<div class="raffle-photos">' +
+      '<button type="button" class="raffle-tile" data-raffle-tile aria-expanded="false" aria-controls="raffle-panel"><img src="img/prize-tile-gray.jpg" alt="輕奢無痕內褲 灰色，點一下看抽獎說明"><span class="tile-chev" aria-hidden="true">▾</span></button>' +
+      '<button type="button" class="raffle-tile" data-raffle-tile aria-expanded="false" aria-controls="raffle-panel"><img src="img/prize-tile-beige.jpg" alt="輕奢無痕內褲 米色，點一下看抽獎說明"><span class="tile-chev" aria-hidden="true">▾</span></button>' +
+      '<button type="button" class="raffle-tile" data-raffle-tile aria-expanded="false" aria-controls="raffle-panel"><img src="img/prize-tile-brown.jpg" alt="輕奢無痕內褲 棕色，點一下看抽獎說明"><span class="tile-chev" aria-hidden="true">▾</span></button>' +
+      '</div>' +
+      '<div class="raffle-panel" id="raffle-panel" hidden>' +
+      '<p>抽<b>輕奢無痕內褲（三件）</b></p><p class="raffle-winners">抽兩名得獎者</p><p class="raffle-color">顏色隨機</p>' +
       '<p class="raffle-gate">加入社群曬單，才有抽獎資格</p>' +
       '<p class="raffle-note">開團通知和媽媽交流，都在「從0開始當媽咪」。</p>' +
       '<a class="raffle-btn" href="https://line.me/ti/g2/wjCwcM9wdpSuYmY7MOhMsAbm6t28XOrY-lRT3A" target="_blank" rel="noopener noreferrer">加入群組曬單參加抽獎</a>' +
+      '</div>' +
       '</div></section>';
   }
 
@@ -4289,6 +4302,21 @@ body.is-editing .up-media { outline: 2px dashed var(--tea-dark); outline-offset:
     });
   }
 })();
+</script>
+<script>
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest("[data-raffle-tile]");
+  if (!btn) return;
+  var panel = document.getElementById("raffle-panel");
+  if (!panel) return;
+  var open = btn.getAttribute("aria-expanded") !== "true";
+  document.querySelectorAll("[data-raffle-tile]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  panel.hidden = true;
+  if (open) {
+    btn.setAttribute("aria-expanded", "true");
+    panel.hidden = false;
+  }
+});
 </script>
 </body>
 </html>
