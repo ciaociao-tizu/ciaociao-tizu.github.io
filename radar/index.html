@@ -173,7 +173,7 @@ footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-so
   </div>
 
   <footer>
-    「疑似標錯價」＝比這個商品自己過去 14 天記錄的中位價低 40% 以上；「酷澎標示折扣」是酷澎頁面上的原價折扣，原價可能偏高，僅供參考。<br>
+    「疑似標錯價」＝比這個商品自己過去 14 天記錄的中位價低 40% 以上。<br>
     價格以商品頁為準。
   </footer>
  </div>
@@ -188,7 +188,7 @@ const fmt=n=>"$"+Number(n).toLocaleString("zh-TW");
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fmtTime(s){if(!s)return"—";return new Date(s).toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}
 $("upd").textContent=fmtTime(D.updated);$("cnt").textContent=D.count||0;$("scn").textContent=D.scanned||D.count||0;$("flg").textContent=D.flagged||0;
-$("acc").textContent=(D.historyRuns||0)<3?" 雷達剛開始運作，價格歷史還在累積，目前先依「酷澎標示折扣」排序（資料累積中）。":"";
+$("acc").textContent=(D.historyRuns||0)<3?" 雷達剛開始運作，價格歷史還在累積（資料累積中）。":"";
 
 let RC=0;
 let cat="全部",shown=40,qs=[];
@@ -219,7 +219,6 @@ function card(p){
   const ref=p.suspect&&p.median?'近期中位價 <s>'+fmt(p.median)+'</s>':(p.refPrice?'酷澎原價 <s>'+fmt(p.refPrice)+'</s>':'');
   const chips=[];
   if(p.suspect)chips.push('<li class="hot">比近期低 '+p.dropPct+'%</li>');
-  if(p.coupangDiscount)chips.push('<li>酷澎標示折扣 '+p.coupangDiscount+'%</li>');
   if(p.flash)chips.push('<li>限時特價</li>');
   const tag=p.suspect?'<span class="oc-tag hot">疑似標錯價</span>':(p.status==="資料累積中"?'<span class="oc-tag quiet">資料累積中</span>':'<span class="oc-tag">酷澎降價</span>');
   return '<article class="oc">'+photo(p.image,tag)+'<div class="oc-body">'+
@@ -227,11 +226,11 @@ function card(p){
    (p.price?'<div class="oc-price">'+fmt(p.price)+'</div>':'<div class="oc-ref">價格請看商品頁</div>')+unitLine(p.unit)+'<div class="oc-ref">'+ref+'</div><ul class="oc-chips">'+chips.join("")+'</ul>'+
    '<div class="oc-foot"><a class="oc-buy" href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener">去看看</a></div></div></article>';
 }
-function offPct(p){return Math.max(p.coupangDiscount||0,p.suspect?(p.dropPct||0):0)}
+function offPct(p){return p.dropPct==null?-1:p.dropPct}   // 只看雷達自己算的「比近期低」；還沒有歷史的排最後
 function render(){
   const list=(D.products||[]).filter(p=>cat==="全部"||(PINS.includes(cat)?p.pin===cat:SUBS[cat]?isSub(p,cat):cat===FOOD?isFood(p):p.category===cat)).filter(hit);
-  // 「全部」不分分類，依優惠幅度由大到小（Ciao 2026-12-14）：疑似標錯價用「比近期低」與酷澎折扣取大者，其餘用酷澎標示折扣；同幅度維持原順序
-  if(cat==="全部")list.sort((a,b)=>offPct(b)-offPct(a));
+  // 所有分類都依「比近期低」百分比由大到小（Ciao 2026-12-16）；同幅度維持原順序
+  list.sort((a,b)=>offPct(b)-offPct(a));
   RC=list.length;
   $("grid").innerHTML=list.length?list.slice(0,shown).map(card).join(""):'<div class="empty">'+(qs.length?'找不到符合「'+esc(qs.join(" "))+'」的商品，換個關鍵字試試。':(PINS.includes(cat)||SUBS[cat])?'目前沒有「'+esc(cat)+'」的降價商品，下一輪再來看看。':'目前沒有降價商品，下一輪再來看看。')+'</div>';
   $("more").hidden=list.length<=shown;
