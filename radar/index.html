@@ -43,11 +43,17 @@ button{font-family:inherit;cursor:pointer}
 .wk{margin:0 0 1.2rem;padding:.9rem 1rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;font-size:.84rem;line-height:1.7;color:var(--ink-soft)}
 .wk[hidden]{display:none}
 .wk h2{margin:0 0 .5rem;font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--ink);letter-spacing:.04em}
-.wk-item{padding:.55rem 0;border-top:1px dashed var(--line)}
+.wk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;align-items:start}
+.wk-item{background:#fff;border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
 .wk-item[hidden]{display:none}
-.wk-item b{color:var(--ink);font-weight:600}
-.wk-date{display:inline-block;margin-left:.35rem;font-size:.76rem;color:var(--rose-deep)}
+.wk-item summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:4.4rem;padding:.6rem .4rem;text-align:center;color:var(--ink);font-weight:600;font-size:.86rem;line-height:1.35}
+.wk-item summary::-webkit-details-marker{display:none}
+.wk-item summary::after{content:"▾";font-size:.7rem;color:var(--rose-deep);transition:transform .15s}
+.wk-item[open] summary::after{transform:rotate(180deg)}
+.wk-body{padding:.1rem .7rem .7rem;border-top:1px dashed var(--line);font-size:.8rem}
+.wk-date{display:block;margin:.45rem 0 0;font-size:.76rem;color:var(--rose-deep)}
 .wk ul{margin:.2rem 0 0;padding-left:1.1rem}
+@media(max-width:380px){.wk-item summary{font-size:.8rem;padding:.55rem .25rem}}
 .notice{margin:0 0 1.2rem;padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;font-size:.82rem;line-height:1.7;color:var(--ink-soft)}
 #radar-sec{background:linear-gradient(180deg,transparent,var(--rose-wash) 14%,var(--rose-wash) 90%,transparent)}
 /* 視圖切換（比照選單膠囊） */
@@ -123,17 +129,22 @@ footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-so
 
   <section class="wk" id="weekly" aria-label="本週優惠">
     <h2>本週優惠</h2>
-    <div class="wk-item" data-from="2026-12-14" data-to="2026-12-16">
-      <b>新客首購優惠</b><span class="wk-date">12/14–12/16</span>
-      <ul><li>新客專區百款商品首購價 6 折起</li><li>符合資格的新客，指定期間單筆滿 NT$499 折 NT$150</li></ul>
-    </div>
-    <div class="wk-item" data-from="2026-12-14" data-to="2026-12-17">
-      <b>夜貓 88 折</b><span class="wk-date">12/14–12/17，每晚 20:00–21:59</span>
-      <ul><li>指定活動單筆滿 NT$1,000 享 88 折，最高折 NT$388</li></ul>
-    </div>
-    <div class="wk-item" data-from="2026-12-16" data-to="">
-      <b>每日 9 折券</b><span class="wk-date">12/18 起，每日 10:00</span>
-      <ul><li>指定 9 折優惠券，單筆滿 NT$888，最高折 NT$120</li></ul>
+    <div class="wk-cards">
+    <details class="wk-item" data-from="2026-12-14" data-to="2026-12-16">
+      <summary>新客首購優惠</summary>
+      <div class="wk-body"><span class="wk-date">12/14–12/16</span>
+      <ul><li>指定新客首購優惠持續進行中</li><li>新客專區百款商品首購價 6 折起</li><li>符合資格的新客，指定期間單筆滿 NT$499 折 NT$150</li></ul></div>
+    </details>
+    <details class="wk-item" data-from="2026-12-14" data-to="2026-12-17">
+      <summary>夜貓88折</summary>
+      <div class="wk-body"><span class="wk-date">12/14–12/17，每晚 20:00–21:59</span>
+      <ul><li>指定活動單筆滿 NT$1,000 享 88 折</li><li>最高折 NT$388</li></ul></div>
+    </details>
+    <details class="wk-item" data-from="2026-12-16" data-to="">
+      <summary>每日9折券</summary>
+      <div class="wk-body"><span class="wk-date">12/18 起，每日 10:00</span>
+      <ul><li>指定 9 折優惠券</li><li>單筆滿 NT$888，最高折 NT$120</li><li>建議提醒粉絲留意每天的領券時間！</li></ul></div>
+    </details>
     </div>
   </section>
   <script>
