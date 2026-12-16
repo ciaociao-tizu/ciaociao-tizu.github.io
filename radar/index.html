@@ -56,10 +56,11 @@ button{font-family:inherit;cursor:pointer}
 .wk-date{display:block;margin:.45rem 0 0;font-size:.76rem;color:var(--rose-deep)}
 .wk ul{margin:.2rem 0 0;padding-left:1.1rem}
 @media(max-width:380px){.wk-item summary{font-size:.8rem;padding:.55rem .25rem}}
-/* 展開後橫向滿版：左邊圖示和標題，右邊日期與內容（Ciao 2026-12-16） */
-.wk-item[open]{grid-column:1/-1;display:grid;grid-template-columns:minmax(5.2rem,30%) 1fr;align-items:stretch}
-.wk-item[open] summary{flex-direction:column;padding:.7rem .45rem;border-right:1px dashed var(--line)}
-.wk-item[open] .wk-body{border-top:0;padding:.6rem .75rem;display:flex;flex-direction:column;justify-content:center}
+/* 展開後：標題在上排、內容放在下方框內，三張統一（Ciao 2026-12-16） */
+.wk-item[open]{grid-column:1/-1}
+.wk-item[open] summary{flex-direction:row;justify-content:center;gap:.5rem;min-height:0;padding:.55rem .7rem;border-bottom:1px dashed var(--line)}
+.wk-item[open] .wk-ico{width:32px;height:32px;margin:0}
+.wk-item[open] .wk-body{margin:.6rem .7rem .7rem;padding:.55rem .8rem .65rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper)}
 .wk-item[open] .wk-date{margin-top:0}
 .wk-alarm{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;margin:.5rem 0 0;min-height:34px;padding:.3rem .85rem;border:1.5px dashed #c0767c;border-radius:999px;background:none;color:#c0767c;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-decoration:none}
 .notice{margin:0 0 1.2rem;padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;font-size:.82rem;line-height:1.7;color:var(--ink-soft)}
