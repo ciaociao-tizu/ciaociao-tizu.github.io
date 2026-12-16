@@ -110,6 +110,13 @@ footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-so
 .s-count{margin:-.4rem 0 1rem;font-size:.8rem;color:var(--ink-soft)}
 [hidden]{display:none!important}
 
+/* 底部固定「加入 LINE 社群」（Ciao 2026-12-16） */
+body{padding-bottom:7.2rem}
+.line-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.55rem 0 calc(.65rem + env(safe-area-inset-bottom));background:rgba(255,251,247,.96);border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(90,50,45,.12);backdrop-filter:blur(6px)}
+.line-cta .wrap{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.line-cta p{margin:0;font-size:.8rem;line-height:1.45;color:var(--ink);text-align:center;font-weight:600}
+.line-cta a{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;max-width:26rem;min-height:46px;border-radius:999px;background:#06c755;color:#fff;font-size:1rem;font-weight:700;letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 16px rgba(6,199,85,.32)}
+.line-cta a svg{width:22px;height:22px;display:block}
 /* LINE 出口提示 */
 .ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(58,42,38,.45)}
 .ov[hidden]{display:none}
@@ -190,6 +197,12 @@ footer{padding:1.6rem 0 3rem;font-size:.78rem;line-height:1.8;color:var(--ink-so
     「疑似標錯價」＝比這個商品自己過去 14 天記錄的中位價低 40% 以上。<br>
     價格以商品頁為準。
   </footer>
+<div class="line-cta" role="region" aria-label="加入 LINE 社群">
+  <div class="wrap">
+    <p>每天大降價、標錯價第一時間公布！<br>團購開團通知和社群專屬優惠也別錯過 🔥</p>
+    <a href="https://line.me/ti/g2/wjCwcM9wdpSuYmY7MOhMsAbm6t28XOrY-lRT3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.8-3.4 7.9-5.8C21.3 14.5 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></svg>加入 LINE 社群</a>
+  </div>
+</div>
  </div>
 </section>
 </main>
