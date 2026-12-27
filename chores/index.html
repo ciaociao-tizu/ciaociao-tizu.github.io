@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261228-0005">
+<meta name="site-version" content="20261228-0015">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261228-0005";
+  var V = "20261228-0015";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -318,6 +318,12 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 .acts { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
 .x { background: none; border: 0; color: var(--mute); font-size: 0.8rem; padding: 0.3rem; }
 .x.warn { color: var(--rose-deep); font-weight: 700; }
+.x.ed { color: var(--rose-deep); font-weight: 700; }
+.task .t1 .x { flex: none; }
+.erow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.einline { display: flex; align-items: center; gap: 0.5rem; }
+.einline .input { width: 5.5rem; }
+.ehint { color: var(--mute); font-size: 0.8rem; margin: -0.3rem 0 0.6rem; }
 .empty { text-align: center; color: var(--ink-soft); padding: 2rem 1rem; background: var(--cream); border-radius: 1.1rem; border: 1px dashed var(--rose-soft); }
 .fab { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20; box-shadow: 0 10px 24px rgba(164,91,97,0.35); }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
@@ -474,6 +480,24 @@ textarea.input { min-height: 5rem; resize: vertical; }
       <button class="btn full" id="addCustom">放進待認領池</button>
     </div>
     <p class="err" id="sheetErr"></p>
+  </div></div>
+</div>
+
+<div id="esheet" class="hide">
+  <div class="sheet-bg" data-eclose></div>
+  <div class="sheet" role="dialog" aria-label="編輯家事"><div class="wrap">
+    <div class="bar" style="margin-top:0"><h2>編輯家事</h2><button class="linkbtn" data-eclose>關閉</button></div>
+    <label class="field"><span>家事名稱</span><input class="input" id="eTitle" maxlength="60"></label>
+    <label class="field"><span>區域</span><select class="input" id="eArea"></select></label>
+    <label class="field"><span>多久做一次</span><select class="input" id="eRepeat">
+      <option value="0">只做一次</option><option value="1">每天</option><option value="2">每 2 天</option><option value="3">每 3 天</option>
+      <option value="7">每 7 天（每週）</option><option value="14">每 14 天</option><option value="30">每 30 天（每月）</option><option value="c">自訂天數</option></select></label>
+    <div class="field" id="eDaysRow"><span>自訂：每幾天一次</span><div class="einline">每 <input class="input" id="eDays" type="number" min="1" max="365" inputmode="numeric"> 天</div></div>
+    <div class="field" id="eStartRow"><span>什麼時候開始</span><div class="einline"><input class="input" id="eStart" type="number" min="0" max="365" inputmode="numeric"> 天後（填 0 = 今天）</div></div>
+    <label class="field"><span>細項（一行一個，可不填）</span><textarea class="input" id="eSteps" rows="5"></textarea></label>
+    <p class="ehint">細項文字沒改的，已打勾的會保留。</p>
+    <button class="btn full" id="eSave">儲存修改</button>
+    <p class="err" id="eErr"></p>
   </div></div>
 </div>
 
@@ -666,7 +690,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261228-0005"></script>
+<script src="config.js?v=20261228-0015"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -785,6 +809,12 @@ const local = {
       }
       case "chores_step": { const t = T(a.p_id); if (t && t.steps[a.p_index]) t.steps[a.p_index].done = a.p_done; break; }
       case "chores_delete": f.tasks = f.tasks.filter((t) => t.id !== a.p_id); break;
+      case "chores_edit": { const t = T(a.p_id), e = a.p_task; if (!t || t.status === "done") break;
+        const oldSteps = t.steps || [];
+        Object.assign(t, { title: e.title, area: e.area, repeat: e.repeat, repeat_days: e.repeat === "none" ? null : e.repeat_days,
+          steps: e.steps.map((x) => ({ text: x.text, done: !!(oldSteps.find((o) => o.text === x.text) || {}).done })),
+          due_on: e.repeat === "none" ? null : e.start_in != null ? addDays(e.start_in) : t.due_on || todayStr() });
+        break; }
       case "chores_thank": f.thanks.push({ id: this.uid(), from_role: a.p_role, to_role: a.p_role === "mom" ? "dad" : "mom", message: a.p_message, task_title: a.p_task_title, created_at: now }); break;
     }
     this.save(d); return r;
@@ -925,7 +955,7 @@ function taskHtml(t) {
     if (t.done_by !== me.role) acts = '<button class="btn small ghost" data-thank="' + esc(t.title) + '">謝謝' + ROLE[t.done_by] + "</button>";
   }
   return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + '"><div class="t1"><h3>' + esc(t.title) + "</h3>" +
-    (t.status !== "done" ? '<button class="x" data-del="' + esc(t.id) + '">刪除</button>' : "") + "</div>" + meta + state +
+    (t.status !== "done" ? '<button class="x ed" data-edit="' + esc(t.id) + '">編輯</button><button class="x" data-del="' + esc(t.id) + '">刪除</button>' : "") + "</div>" + meta + state +
     (t.status === "open" ? (t.steps && t.steps.length ? '<p class="sc">' + t.steps.length + " 個細項</p>" : "") : stepsHtml(t, t.status === "claimed" && mine)) +
     (acts ? '<div class="acts">' + acts + "</div>" : "") + "</article>";
 }
@@ -999,6 +1029,7 @@ $("vBoard").addEventListener("click", (e) => {
   else if (d.done) act("chores_complete", { p_role: me.role, p_id: d.done }, "辛苦了！");
   else if (d.release) act("chores_release", { p_id: d.release }, "已放回待認領池");
   else if (d.take) act("chores_takeover", { p_role: me.role, p_id: d.take }, "你接手了，謝謝你 cover");
+  else if (d.edit) openEdit(d.edit);
   else if (d.del) {
     if (el.classList.contains("warn")) act("chores_delete", { p_id: d.del }, "已刪除");
     else { el.classList.add("warn"); el.textContent = "確定刪除？"; setTimeout(() => { el.classList.remove("warn"); el.textContent = "刪除"; }, 3000); }
@@ -1104,6 +1135,53 @@ document.querySelectorAll("[data-os]").forEach((b) => b.addEventListener("click"
   document.querySelectorAll("[data-os]").forEach((x) => x.classList.toggle("on", x === b));
   $("osIos").classList.toggle("hide", b.dataset.os !== "ios"); $("osAndroid").classList.toggle("hide", b.dataset.os !== "android");
 }));
+
+/* 編輯家事 */
+let editId = null;
+function eSync() {
+  const v = $("eRepeat").value;
+  $("eDaysRow").classList.toggle("hide", v !== "c");
+  const t = data.tasks.find((x) => x.id === editId);
+  $("eStartRow").classList.toggle("hide", v === "0" || !t || t.status !== "open");
+}
+function openEdit(id) {
+  const t = data.tasks.find((x) => x.id === id); if (!t || t.status === "done") return;
+  editId = id;
+  const areas = AREAS.includes(t.area) ? AREAS : AREAS.concat([t.area]);
+  $("eArea").innerHTML = areas.map((a) => "<option" + (a === t.area ? " selected" : "") + ">" + esc(a) + "</option>").join("");
+  $("eTitle").value = t.title;
+  const days = t.repeat_days || { daily: 1, weekly: 7, monthly: 30 }[t.repeat] || 0;
+  const opt = [...$("eRepeat").options].some((o) => o.value === String(days));
+  $("eRepeat").value = opt ? String(days) : "c";
+  $("eDays").value = opt ? "" : days;
+  const diff = t.due_on ? Math.round((new Date(t.due_on + "T00:00") - new Date(todayStr() + "T00:00")) / 864e5) : 0;
+  $("eStart").value = Math.max(0, diff);
+  $("eSteps").value = (t.steps || []).map((x) => x.text).join("\n");
+  $("eErr").textContent = ""; eSync(); $("esheet").classList.remove("hide");
+  document.querySelector("#esheet .sheet").scrollTop = 0;
+}
+$("eRepeat").addEventListener("change", eSync);
+$("esheet").addEventListener("click", (e) => { if (e.target.closest("[data-eclose]")) $("esheet").classList.add("hide"); });
+$("eSave").addEventListener("click", async () => {
+  const t = data.tasks.find((x) => x.id === editId); if (!t) return;
+  const title = $("eTitle").value.trim();
+  if (!title) { $("eErr").textContent = "請寫家事名稱。"; return; }
+  const rv = $("eRepeat").value;
+  const days = rv === "c" ? parseInt($("eDays").value, 10) : +rv;
+  if (rv === "c" && !(days >= 1 && days <= 365)) { $("eErr").textContent = "自訂天數請填 1 到 365。"; return; }
+  const steps = $("eSteps").value.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 12).map((x) => ({ text: x.slice(0, 40) }));
+  const task = { title, area: $("eArea").value, steps,
+    repeat: !days ? "none" : days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom", repeat_days: days || null };
+  if (days && t.status === "open") task.start_in = Math.min(365, Math.max(0, parseInt($("eStart").value, 10) || 0));
+  $("esheet").classList.add("hide");
+  busy = true;
+  try { await api("chores_edit", { p_code: me.code, p_id: t.id, p_task: task }); toast("已儲存修改"); }
+  catch (err) {
+    if (/Could not find the function/.test(err.message)) toast("要先在 Supabase 執行資料庫更新，才能編輯");
+    else toast(errText(err));
+  }
+  busy = false; await refresh();
+});
 
 /* 加入範本：資料庫還沒更新「每 N 天」時，先用最接近的週期加入 */
 async function addTemplates(picked) {
