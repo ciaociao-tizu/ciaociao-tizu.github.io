@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261227-2325">
+<meta name="site-version" content="20261227-2335">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261227-2325";
+  var V = "20261227-2335";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -1334,17 +1334,17 @@ a.oc-reels { text-decoration: none; }
 }
 @media (min-width: 760px) { .mg-thumb { width: 12.5rem; } }
 
-/* 媽媽外掛：卡片左側爸媽麻糬大頭（左圖右文） */
-.tool-card.has-faces { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 1rem; }
-.tool-card.has-faces .tc-faces { margin-top: 1.6rem; }
-.tc-faces { display: flex; align-items: center; }
-.tc-faces img { width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 3px solid #fff9f3; box-shadow: 0 6px 14px rgba(90, 50, 45, 0.15); }
+/* 媽媽外掛：爸媽麻糬大頭（跟其他卡片一樣：手機在上、電腦在右） */
+.tool-card.has-faces { grid-template-columns: 1fr; }
+.tc-faces { display: flex; align-items: center; order: -1; justify-self: start; }
+.tc-faces img { width: 4.2rem; height: 4.2rem; border-radius: 50%; border: 3px solid #fff9f3; box-shadow: 0 6px 14px rgba(90, 50, 45, 0.15); }
 .tc-faces img + img { margin-left: -1rem; }
 @media (min-width: 760px) {
-  .tool-card.has-faces { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1.6rem; }
-  .tool-card.has-faces .tc-faces { margin-top: 0; }
-  .tc-faces img { width: 6rem; height: 6rem; border-width: 4px; }
-  .tc-faces img + img { margin-left: -1.6rem; }
+  .tool-card.has-faces { grid-template-columns: 1.2fr 0.8fr; align-items: center; }
+  .tc-faces { order: 2; justify-self: center; }
+  .tc-faces img { width: 7rem; height: 7rem; border-width: 4px; }
+  .tc-faces img + img { margin-left: -1.8rem; }
+}
 }
 
 /* 首屏介紹下方：社群按鈕（圓形白底細框，下方小灰字） */
