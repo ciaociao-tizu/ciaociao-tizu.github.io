@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>家事合作任務板｜鐵定好用</title>
+<meta name="description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
+<meta name="theme-color" content="#8a6e54">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="家事任務板">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 與鐵定好用同一套色彩：拿鐵棕首屏、粉膚底、奶油白卡片、豆沙紅強調 */
+:root {
+  --latte: #8a6e54; --latte-deep: #6f5641; --latte-soft: #c4a882;
+  --skin: #f4e0dc; --skin-2: #f8ebe6; --cream: #fff9f3; --cream-2: #fbf6f0;
+  --rose: #c98185; --rose-deep: #a45b61; --rose-soft: #e8c5c4;
+  --ink: #3a2a26; --ink-soft: #6b534c; --mute: #9a8f8b;
+  --line: rgba(58, 42, 38, 0.12);
+  --shadow: 0 12px 30px rgba(90, 50, 45, 0.09);
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--skin); color: var(--ink); font: 16px/1.7 var(--sans); letter-spacing: 0.02em; overflow-x: clip; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--rose-deep); }
+.wrap { width: min(720px, 100% - 2rem); margin-inline: auto; }
+.hide { display: none !important; }
+:focus-visible { outline: 3px solid var(--rose-soft); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* 共用元件 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.9rem; padding: 0.55rem 1.3rem; border-radius: 999px; border: 0; background: var(--rose-deep); color: #fffaf6; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; box-shadow: 0 6px 14px rgba(164, 91, 97, 0.22); }
+.btn:hover { background: var(--rose); }
+.btn.ghost { background: #fff; color: var(--rose-deep); border: 1.5px solid var(--rose-deep); box-shadow: none; }
+.btn.small { min-height: 2.4rem; padding: 0.35rem 0.95rem; font-size: 0.9rem; }
+.btn.full { width: 100%; }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+.card { background: var(--cream); border: 1px solid var(--line); border-radius: 1.3rem; box-shadow: var(--shadow); padding: 1.2rem; }
+.kicker { margin: 0 0 0.3rem; color: var(--rose-deep); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; line-height: 1.3; }
+h2 { font-size: clamp(1.4rem, 5vw, 1.8rem); }
+.muted { color: var(--ink-soft); }
+.field { display: block; margin: 0.9rem 0; }
+.field span { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 0.3rem; }
+.input { width: 100%; min-height: 2.9rem; padding: 0.55rem 0.9rem; border-radius: 0.9rem; border: 1.5px solid var(--line); background: #fff; font-size: 16px; }
+.input:focus { border-color: var(--rose); outline: none; }
+.err { color: var(--rose-deep); font-size: 0.9rem; font-weight: 700; margin: 0.4rem 0 0; min-height: 1.2em; }
+.pill { display: inline-block; padding: 0.05rem 0.6rem; border-radius: 999px; background: var(--skin-2); color: var(--latte-deep); font-size: 0.75rem; font-weight: 700; }
+.demo-bar { background: var(--latte-deep); color: #fff3e6; font-size: 0.82rem; text-align: center; padding: 0.4rem 1rem; }
+.toast { position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 0.9rem; z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.toast.on { opacity: 1; }
+
+/* 麻糬圓臉頭像 */
+.mochi { width: 3rem; height: 3rem; flex: none; }
+.mochi.big { width: 5.5rem; height: 5.5rem; }
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo-bar hide">試用模式：資料只存在這支手機，還不會和另一半同步</div>
+
+<!-- ═══ 首頁 ═══ -->
+<style>
+.hero { background: var(--latte); color: #fff6ec; padding: calc(1.6rem + env(safe-area-inset-top)) 0 2.4rem; border-radius: 0 0 2rem 2rem; }
+.hero .back { color: #f3e3d2; font-size: 0.85rem; text-decoration: none; }
+.hero-top { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.4rem; }
+.hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 900; letter-spacing: 0.04em; }
+.hero p.lead { margin: 1rem 0 1.4rem; color: #f6e8da; font-size: 1.02rem; }
+.hero .kicker { color: #f3d2c8; }
+.hero-cta { display: grid; gap: 0.7rem; grid-template-columns: 1fr 1fr; }
+.hero-cta .btn.ghost { background: transparent; color: #fff6ec; border-color: #f3e3d2; }
+.pains { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+.pain { background: var(--cream); border-radius: 1.1rem; border: 1px solid var(--line); padding: 0.85rem 1rem; }
+.pain b { display: block; font-family: var(--serif); font-size: 1.02rem; }
+.pain p { margin: 0.2rem 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+.capsule { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.55rem; padding: 0.25rem 0.8rem; border-radius: 999px; background: var(--skin-2); border: 1px solid var(--rose-soft); color: var(--rose-deep); font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+.how { counter-reset: s; display: grid; gap: 0.6rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.how li { position: relative; padding-left: 2.2rem; color: var(--ink-soft); }
+.how li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0.05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--rose-deep); color: #fff; font-size: 0.85rem; font-weight: 700; display: grid; place-items: center; }
+.how li b { color: var(--ink); }
+.sec { margin: 1.8rem auto; }
+details.guide { background: var(--cream); border: 1px solid var(--line); border-radius: 1.1rem; padding: 0.2rem 1rem; margin-top: 0.7rem; }
+details.guide summary { cursor: pointer; padding: 0.75rem 0; font-weight: 700; list-style: none; }
+details.guide summary::after { content: " ▾"; color: var(--rose); }
+details.guide[open] summary::after { content: " ▴"; }
+.code-ref { font-family: ui-monospace, Menlo, monospace; font-weight: 700; letter-spacing: 0.12em; color: var(--rose-deep); }
+footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding: 2rem 0 3rem; }
+</style>
+<main id="vHome" class="hide">
+  <header class="hero"><div class="wrap">
+    <a class="back" href="../">← 回到鐵定好用</a>
+    <div class="hero-top">
+      <svg class="mochi big" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>
+      <div><p class="kicker">媽媽外掛</p><h1>家事合作任務板</h1></div>
+    </div>
+    <p class="lead">總是為了家事而吵架，家事不是為了追求公平，而是互相 cover。可以派遣任務給爸爸，也能讓爸爸自己看、自己撿來做，媽媽不用再交代，也能看到爸爸的付出，互相感謝彼此的幫忙。</p>
+    <div class="hero-cta">
+      <button class="btn" data-go="create">建立我家</button>
+      <button class="btn ghost" data-go="join">用代碼加入</button>
+    </div>
+  </div></header>
+
+  <section class="wrap sec">
+    <p class="kicker">是不是很熟悉</p>
+    <h2>家事吵的不是事，是累</h2>
+    <div class="pains">
+      <div class="pain"><b>洗碗掃地倒垃圾，每天都要有人做</b><p>永遠做不完，做完也沒人發現。</p>
+        <a class="capsule" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener">🫧 淨淨大掃除好幫手 →</a></div>
+      <div class="pain"><b>「你要我做什麼就說啊」</b><p>家事清單都在媽媽腦袋裡，講了又像在念。</p></div>
+      <div class="pain"><b>做完沒人看見，委屈越積越多</b><p>其實雙方都有付出，只是彼此沒看到。</p></div>
+      <div class="pain"><b>算來算去誰做比較多</b><p>越算越吵。我們需要的不是公平，是有人接住。</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <p class="kicker">怎麼用</p>
+    <h2>三步驟，不用下載、不用登入</h2>
+    <ol class="how">
+      <li><b>建立我家</b>：填 email，拿到一組 16 碼家庭代碼。</li>
+      <li><b>另一半用代碼加入</b>：選「媽媽」或「爸爸」，兩人看到同一塊任務板。</li>
+      <li><b>自己撿來做</b>：從待認領池認領、勾細項、按「我完成了」，再到成果頁說聲謝謝。</li>
+    </ol>
+    <details class="guide"><summary>加入手機主畫面，像 App 一樣打開</summary>
+      <p><b>iPhone（Safari）</b>：按下方「分享」圖示 → 往下滑選「加入主畫面」→ 按「新增」。</p>
+      <p><b>Android（Chrome）</b>：按右上角「⋮」→「加到主畫面」或「安裝應用程式」→ 按「新增」。</p>
+    </details>
+    <details class="guide"><summary>想用 Muse App 版本？</summary>
+      <ol>
+        <li>下載 Muse App 並註冊，註冊時填推薦代碼 <span class="code-ref">RW7L0K</span>。</li>
+        <li>打開<a href="https://muse.ai/s/jia-ting-jia-shi-gong-bu-lan-xoe71yfkxwpsxi/jTsIfwaByVxOJ2mRzqfsd_naJRzPiqaqh347Auyuw68" target="_blank" rel="noopener">家事任務板 Muse 範本</a>。</li>
+        <li>照畫面指示建立自己家的任務板，再邀請另一半加入。</li>
+      </ol>
+      <p class="muted">不想下載 App 的話，直接用這個網頁版就可以。</p>
+    </details>
+  </section>
+  <footer class="foot">鐵定好用・媽媽外掛</footer>
+</main>
+
+<!-- ═══ 建立 / 加入 ═══ -->
+<style>
+.flow { padding: calc(1.2rem + env(safe-area-inset-top)) 0 3rem; }
+.flow .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.linkbtn { background: none; border: 0; color: var(--rose-deep); font-weight: 700; padding: 0.4rem 0; }
+.codebox { margin: 1rem 0; padding: 1rem; border-radius: 1rem; background: #fff; border: 1.5px dashed var(--rose); text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: clamp(1.3rem, 6.5vw, 1.8rem); font-weight: 700; letter-spacing: 0.12em; color: var(--ink); word-break: break-all; }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.row > .btn { flex: 1 1 9rem; }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+.role { display: grid; justify-items: center; gap: 0.3rem; padding: 1rem 0.5rem; border-radius: 1.1rem; border: 2px solid var(--line); background: #fff; font-weight: 700; font-size: 1.05rem; }
+.role:hover, .role.on { border-color: var(--rose); background: var(--skin-2); }
+.note { font-size: 0.85rem; color: var(--ink-soft); background: var(--skin-2); border-radius: 0.8rem; padding: 0.6rem 0.8rem; margin: 0.8rem 0 0; }
+</style>
+<main id="vCreate" class="flow hide"><div class="wrap">
+  <div class="top"><button class="linkbtn" data-go="home">← 返回</button></div>
+  <div class="card" id="createForm">
+    <p class="kicker">建立我家</p>
+    <h2>先拿一組家庭代碼</h2>
+    <p class="muted">一個 email 只能建立一個家。我們不會寄信，email 只用來確認你沒有重複建立，而且只存加密後的雜湊值。</p>
+    <label class="field"><span>你的 email</span><input class="input" id="cEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+    <button class="btn full" id="cSubmit">建立我家</button>
+    <p class="err" id="cErr"></p>
+  </div>
+  <div class="card hide" id="createDone">
+    <p class="kicker">建立完成</p>
+    <h2>這是你家的 16 碼代碼</h2>
+    <div class="codebox" id="cCode"></div>
+    <div class="row">
+      <button class="btn" id="cCopy">一鍵複製</button>
+      <a class="btn ghost" id="cMail" href="#">寄給自己</a>
+    </div>
+    <p class="note">請務必先複製或寄給自己保存。代碼只會顯示這一次，我們沒有存原始代碼，弄丟了就找不回來。另一半要用這組代碼加入。</p>
+    <h3 style="margin-top:1.4rem">你是？</h3>
+    <div class="roles">
+      <button class="role" data-role="mom"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>媽媽</button>
+      <button class="role" data-role="dad"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiDad"/></svg>爸爸</button>
+    </div>
+  </div>
+</div></main>
+
+<main id="vJoin" class="flow hide"><div class="wrap">
+  <div class="top"><button class="linkbtn" data-go="home">← 返回</button></div>
+  <div class="card">
+    <p class="kicker">用代碼加入</p>
+    <h2>輸入另一半給你的代碼</h2>
+    <label class="field"><span>16 碼家庭代碼</span><input class="input" id="jCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：ABCD EFGH JKLM NPQR" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:0.08em"></label>
+    <h3 style="margin-top:0.6rem">你是？</h3>
+    <div class="roles">
+      <button class="role" data-jrole="mom"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>媽媽</button>
+      <button class="role" data-jrole="dad"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiDad"/></svg>爸爸</button>
+    </div>
+    <button class="btn full" id="jSubmit" style="margin-top:1rem">加入</button>
+    <p class="err" id="jErr"></p>
+  </div>
+</div></main>
+
+<!-- ═══ 任務板 ═══ -->
+<style>
+.bhead { background: var(--latte); color: #fff6ec; padding: calc(0.9rem + env(safe-area-inset-top)) 0 0; position: sticky; top: 0; z-index: 10; }
+.bhead .inner { display: flex; align-items: center; gap: 0.7rem; }
+.bhead h1 { font-size: 1.2rem; }
+.bhead .who { font-size: 0.82rem; color: #f3dccb; }
+.bhead .sync { margin-left: auto; font-size: 0.75rem; color: #f3dccb; }
+.tabs { display: flex; gap: 0.2rem; overflow-x: auto; margin-top: 0.7rem; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; background: none; border: 0; color: #f3dccb; padding: 0.6rem 0.85rem; font-weight: 700; font-size: 0.92rem; border-bottom: 3px solid transparent; }
+.tab.on { color: #fff; border-bottom-color: var(--rose-soft); }
+.tab .n { display: inline-block; min-width: 1.3rem; margin-left: 0.2rem; padding: 0 0.35rem; border-radius: 999px; background: rgba(255,255,255,0.2); font-size: 0.75rem; }
+.board { padding: 1rem 0 calc(6rem + env(safe-area-inset-bottom)); }
+.areas { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.4rem; scrollbar-width: none; }
+.areas::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 1.5px solid var(--line); background: var(--cream); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+.chip.on { background: var(--rose-deep); border-color: var(--rose-deep); color: #fff; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0.8rem 0; flex-wrap: wrap; }
+.bar p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+.list { display: grid; gap: 0.75rem; }
+.task { background: var(--cream); border: 1px solid var(--line); border-radius: 1.1rem; padding: 0.9rem 1rem; box-shadow: 0 6px 16px rgba(90,50,45,0.05); }
+.task.mine { border-color: var(--rose-soft); box-shadow: 0 0 0 2px var(--skin-2), 0 6px 16px rgba(90,50,45,0.05); }
+.task .t1 { display: flex; align-items: flex-start; gap: 0.6rem; }
+.task h3 { font-size: 1.05rem; flex: 1; }
+.task .meta { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.3rem; }
+.task .state { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.4rem; display: flex; align-items: center; gap: 0.35rem; }
+.task .state svg { width: 1.5rem; height: 1.5rem; }
+.steps { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.25rem; }
+.steps label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; min-height: 2rem; }
+.steps input { width: 1.15rem; height: 1.15rem; accent-color: var(--rose-deep); }
+.steps .ro { color: var(--ink-soft); }
+.steps .ro.done { text-decoration: line-through; color: var(--mute); }
+.acts { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+.x { background: none; border: 0; color: var(--mute); font-size: 0.8rem; padding: 0.3rem; }
+.x.warn { color: var(--rose-deep); font-weight: 700; }
+.empty { text-align: center; color: var(--ink-soft); padding: 2rem 1rem; background: var(--cream); border-radius: 1.1rem; border: 1px dashed var(--rose-soft); }
+.fab { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20; box-shadow: 0 10px 24px rgba(164,91,97,0.35); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.stat { background: var(--cream); border: 1px solid var(--line); border-radius: 1.1rem; padding: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
+.stat b { font-family: var(--serif); font-size: 1.6rem; line-height: 1; }
+.stat span { font-size: 0.8rem; color: var(--ink-soft); }
+.msg { background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: 0.7rem 0.9rem; display: flex; gap: 0.6rem; }
+.msg p { margin: 0; }
+.msg small { color: var(--mute); }
+.msg svg { width: 2.2rem; height: 2.2rem; flex: none; }
+.h3row { display: flex; align-items: baseline; justify-content: space-between; margin: 1.4rem 0 0.6rem; }
+textarea.input { min-height: 5rem; resize: vertical; }
+.jj { background: var(--cream); border-radius: 1.3rem; border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow); }
+.jj img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--skin-2); }
+.jj .in { padding: 1rem 1.1rem 1.2rem; }
+.set { display: grid; gap: 0.8rem; }
+</style>
+<div id="vBoard" class="hide">
+  <header class="bhead"><div class="wrap">
+    <div class="inner">
+      <svg class="mochi" id="meAvatar" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>
+      <div><h1>家事合作任務板</h1><div class="who" id="meLabel"></div></div>
+      <div class="sync" id="syncLabel"></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="pool">待認領<span class="n" id="nPool">0</span></button>
+      <button class="tab" data-tab="doing">進行中<span class="n" id="nDoing">0</span></button>
+      <button class="tab" data-tab="done">成果</button>
+      <button class="tab" data-tab="jj">淨淨專區</button>
+      <button class="tab" data-tab="set">設定</button>
+    </nav>
+  </div></header>
+
+  <main class="wrap board">
+    <section id="tPool">
+      <div class="areas" id="areaChips"></div>
+      <div class="bar"><p id="poolHint"></p><button class="btn small" id="claimAll">一鍵認領這些</button></div>
+      <div class="list" id="poolList"></div>
+    </section>
+    <section id="tDoing" class="hide">
+      <div class="bar"><p>我認領的在上面，對方的在下面。對方忙不過來時可以按「接手」。</p></div>
+      <div class="list" id="doingList"></div>
+    </section>
+    <section id="tDone" class="hide">
+      <p class="kicker">這週的成果</p>
+      <h2 id="weekTitle">這週一起完成了 0 件</h2>
+      <div class="stats" style="margin-top:0.8rem">
+        <div class="stat"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg><div><b id="sMom">0</b><br><span>媽媽完成</span></div></div>
+        <div class="stat"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiDad"/></svg><div><b id="sDad">0</b><br><span>爸爸完成</span></div></div>
+      </div>
+      <div class="h3row"><h3>感謝留言板</h3></div>
+      <div class="card">
+        <label class="field" style="margin-top:0"><span id="thankTo">寫給另一半</span><textarea class="input" id="thankMsg" maxlength="200" placeholder="謝謝你今天洗碗，我可以早點陪孩子睡覺。"></textarea></label>
+        <button class="btn full" id="thankSend">送出感謝</button>
+      </div>
+      <div class="list" id="thankList" style="margin-top:0.8rem"></div>
+      <div class="h3row"><h3>最近完成</h3></div>
+      <div class="list" id="doneList"></div>
+    </section>
+    <section id="tJj" class="hide">
+      <div class="jj">
+        <img src="../img/d48bddf442885bf7d57e44aea94b2cb8.jpg" alt="淨淨大掃除好幫手" loading="lazy">
+        <div class="in">
+          <p class="kicker">淨淨專區</p>
+          <h2>淨淨｜大掃除好幫手</h2>
+          <p class="muted">洗碗、掃地、浴室、廚房油汙，用對工具家事快一半，誰認領都輕鬆。團購期間 12/28–1/4。</p>
+          <a class="btn full" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener">去看淨淨團購</a>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <p class="kicker">大掃除清單</p>
+        <h3>過年前大掃除，一鍵放進待認領池</h3>
+        <p class="muted" id="bigCleanInfo"></p>
+        <button class="btn full" id="addBigClean">一鍵加入大掃除清單</button>
+      </div>
+    </section>
+    <section id="tSet" class="hide">
+      <div class="set">
+        <div class="card">
+          <p class="kicker">家庭代碼</p>
+          <div class="codebox" id="sCode"></div>
+          <div class="row"><button class="btn" id="sCopy">一鍵複製</button><a class="btn ghost" id="sMail" href="#">寄給自己</a></div>
+          <button class="btn ghost full" id="sInvite" style="margin-top:0.6rem">複製邀請訊息給另一半</button>
+        </div>
+        <div class="card">
+          <p class="kicker">我的身分</p>
+          <div class="roles" style="margin-top:0.3rem">
+            <button class="role" data-srole="mom"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>媽媽</button>
+            <button class="role" data-srole="dad"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiDad"/></svg>爸爸</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="kicker">更多</p>
+          <div class="row"><button class="btn ghost" data-go="home">看介紹與教學</button><a class="btn ghost" href="../">回到鐵定好用</a></div>
+          <button class="x" id="leave" style="margin-top:0.8rem">讓這支手機離開這個家</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <button class="btn fab" id="openAdd">＋ 新增家事</button>
+</div>
+
+<!-- ═══ 新增家事（底部抽屜） ═══ -->
+<style>
+.sheet-bg { position: fixed; inset: 0; background: rgba(58,42,38,0.4); z-index: 30; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; background: var(--skin); border-radius: 1.5rem 1.5rem 0 0; max-height: 88vh; overflow-y: auto; padding: 1.1rem 0 calc(1.2rem + env(safe-area-inset-bottom)); }
+.seg { display: flex; gap: 0.3rem; background: var(--cream); border-radius: 999px; padding: 0.25rem; border: 1px solid var(--line); }
+.seg button { flex: 1; border: 0; background: none; border-radius: 999px; padding: 0.45rem; font-weight: 700; font-size: 0.9rem; color: var(--ink-soft); }
+.seg button.on { background: var(--rose-deep); color: #fff; }
+.presets { display: grid; gap: 0.4rem; margin-top: 0.6rem; }
+.presets label { display: flex; align-items: center; gap: 0.6rem; background: var(--cream); border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.55rem 0.8rem; }
+.presets input { width: 1.15rem; height: 1.15rem; accent-color: var(--rose-deep); }
+.presets small { color: var(--mute); margin-left: auto; white-space: nowrap; }
+</style>
+<div id="sheet" class="hide">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-label="新增家事"><div class="wrap">
+    <div class="bar" style="margin-top:0"><h2>新增家事</h2><button class="linkbtn" data-close>關閉</button></div>
+    <div class="seg"><button class="on" data-mode="quick">常見家事</button><button data-mode="custom">自己寫</button></div>
+    <div id="mQuick">
+      <div class="presets" id="presetList"></div>
+      <button class="btn full" id="addPresets" style="margin-top:0.9rem">加入勾選的家事</button>
+    </div>
+    <div id="mCustom" class="hide">
+      <label class="field"><span>家事名稱</span><input class="input" id="nTitle" maxlength="60" placeholder="例：洗碗"></label>
+      <label class="field"><span>區域</span><select class="input" id="nArea"></select></label>
+      <label class="field"><span>多久做一次</span><select class="input" id="nRepeat"><option value="none">只做一次</option><option value="daily">每天</option><option value="weekly">每週</option><option value="monthly">每月</option></select></label>
+      <label class="field"><span>細項（一行一個，可不填）</span><textarea class="input" id="nSteps" placeholder="收碗盤&#10;洗碗&#10;擦流理台"></textarea></label>
+      <button class="btn full" id="addCustom">放進待認領池</button>
+    </div>
+    <p class="err" id="sheetErr"></p>
+  </div></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- 麻糬圓臉（原創圖形） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="mg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#f6e6dc"/></radialGradient>
+    <symbol id="mochiMom" viewBox="0 0 100 100">
+      <circle cx="50" cy="20" r="11" fill="#6f5641"/>
+      <ellipse cx="50" cy="58" rx="40" ry="35" fill="url(#mg)" stroke="#e3c9bd" stroke-width="2"/>
+      <path d="M14 52 Q22 26 50 25 Q78 26 86 52 Q76 38 50 37 Q24 38 14 52Z" fill="#6f5641"/>
+      <ellipse cx="29" cy="66" rx="7" ry="4.5" fill="#f2b8b5"/><ellipse cx="71" cy="66" rx="7" ry="4.5" fill="#f2b8b5"/>
+      <circle cx="37" cy="57" r="3.4" fill="#3a2a26"/><circle cx="63" cy="57" r="3.4" fill="#3a2a26"/>
+      <path d="M44 67 Q50 72 56 67" fill="none" stroke="#a45b61" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mochiDad" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="56" rx="40" ry="36" fill="url(#mg)" stroke="#e3c9bd" stroke-width="2"/>
+      <path d="M16 46 Q24 20 50 20 Q76 20 84 46 Q72 31 58 33 Q54 27 48 31 Q30 30 16 46Z" fill="#4e3d31"/>
+      <path d="M31 49 L43 48 M57 48 L69 49" stroke="#4e3d31" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="29" cy="65" rx="6.5" ry="4" fill="#efc0b4"/><ellipse cx="71" cy="65" rx="6.5" ry="4" fill="#efc0b4"/>
+      <circle cx="37" cy="56" r="3.4" fill="#3a2a26"/><circle cx="63" cy="56" r="3.4" fill="#3a2a26"/>
+      <path d="M43 67 Q50 71 57 67" fill="none" stroke="#8a6e54" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="config.js"></script>
+<script>
+{
+const AREAS = ["廚房", "客廳", "餐桌", "臥室", "浴廁", "陽台洗衣", "玄關", "兒童房", "採買補貨", "垃圾回收"];
+const REPEAT = { none: "", daily: "每天", weekly: "每週", monthly: "每月" };
+const ROLE = { mom: "媽媽", dad: "爸爸" };
+const PRESETS = [
+  { title: "洗碗", area: "廚房", repeat: "daily", steps: ["收碗盤", "洗碗", "擦流理台"] },
+  { title: "倒垃圾", area: "垃圾回收", repeat: "daily", steps: ["收各房間垃圾", "分類回收", "拿去倒"] },
+  { title: "掃地拖地", area: "客廳", repeat: "weekly", steps: ["收地上玩具", "掃地或吸地", "拖地"] },
+  { title: "洗衣晾衣", area: "陽台洗衣", repeat: "daily", steps: ["分深淺色", "丟洗衣機", "晾衣服"] },
+  { title: "收衣摺衣", area: "陽台洗衣", repeat: "daily", steps: ["收衣服", "摺好", "放回各自衣櫃"] },
+  { title: "擦餐桌", area: "餐桌", repeat: "daily", steps: [] },
+  { title: "刷浴室", area: "浴廁", repeat: "weekly", steps: ["刷馬桶", "刷地板", "擦鏡子"] },
+  { title: "換床單", area: "臥室", repeat: "monthly", steps: ["拆床單枕套", "洗曬", "鋪新床單"] },
+  { title: "整理玄關鞋子", area: "玄關", repeat: "weekly", steps: [] },
+  { title: "收玩具", area: "兒童房", repeat: "daily", steps: ["分類收進箱子", "書放回書架"] },
+  { title: "補衛生紙和清潔用品", area: "採買補貨", repeat: "weekly", steps: ["看哪些快用完", "下單或去買"] },
+  { title: "準備孩子明天的書包", area: "兒童房", repeat: "daily", steps: ["聯絡簿簽名", "水壺", "換洗衣物"] }
+];
+const BIG_CLEAN = [
+  { title: "擦窗戶和紗窗", area: "客廳", steps: ["拆紗窗沖洗", "擦玻璃", "擦窗軌"] },
+  { title: "清抽油煙機", area: "廚房", steps: ["拆濾網浸泡", "擦外殼", "裝回去"] },
+  { title: "清冰箱", area: "廚房", steps: ["丟過期食物", "擦層板", "分類放回"] },
+  { title: "洗冷氣濾網", area: "臥室", steps: ["拆濾網", "沖洗曬乾", "裝回去"] },
+  { title: "浴室除霉", area: "浴廁", steps: ["噴除霉劑", "刷矽利康縫", "沖乾淨通風"] },
+  { title: "衣櫃換季整理", area: "臥室", steps: ["拿出不穿的衣服", "捐贈或回收", "換季收納"] },
+  { title: "整理鞋櫃", area: "玄關", steps: ["丟舊鞋", "擦鞋櫃", "除臭"] },
+  { title: "燈具和風扇除塵", area: "客廳", steps: [] },
+  { title: "清陽台排水孔", area: "陽台洗衣", steps: [] },
+  { title: "玩具清洗消毒", area: "兒童房", steps: ["分類", "清洗", "曬乾收好"] },
+  { title: "丟掉不用的東西", area: "客廳", steps: ["每人選 10 樣", "分類丟或送"] },
+  { title: "擦門把和開關", area: "玄關", steps: [] }
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const normCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const prettyCode = (c) => normCode(c).replace(/(.{4})(?=.)/g, "$1 ");
+const ERR = {
+  bad_email: "email 格式好像不對，再檢查一下。",
+  email_exists: "這個 email 已經建立過一個家了。請用當初的代碼加入；代碼不見的話，換一個 email 重新建立。",
+  bad_code: "找不到這組代碼，請確認是 16 碼、沒有打錯。",
+  too_many: "任務太多了，先完成或刪掉一些再加。",
+  network: "連線不穩，請稍後再試。"
+};
+const errText = (e) => ERR[e && e.message] || ERR.network;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+/* ── 資料後端：有設定就用 Supabase，沒有就是試用模式（只存在這支手機） ── */
+const CFG = window.CHORES_CONFIG || {};
+const REMOTE = !!(CFG.supabaseUrl && CFG.supabaseKey);
+
+async function rpc(fn, args) {
+  const headers = { "Content-Type": "application/json", apikey: CFG.supabaseKey };
+  if (!/^sb_/.test(CFG.supabaseKey)) headers.Authorization = "Bearer " + CFG.supabaseKey;
+  let res;
+  try {
+    res = await fetch(CFG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/" + fn, { method: "POST", headers, body: JSON.stringify(args) });
+  } catch (e) { throw new Error("network"); }
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((body && body.message) || "network");
+  return body;
+}
+
+const local = {
+  db() { return store.get("chores.demo", { families: {} }); },
+  save(d) { store.set("chores.demo", d); },
+  fam(d, code) { const f = d.families[normCode(code)]; if (!f) throw new Error("bad_code"); return f; },
+  uid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); },
+  async call(fn, a) {
+    const d = this.db(), now = new Date().toISOString();
+    if (fn === "chores_create_family") {
+      const em = String(a.p_email || "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) throw new Error("bad_email");
+      if (Object.values(d.families).some((f) => f.email === em)) throw new Error("email_exists");
+      const al = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = "";
+      const b = new Uint8Array(16); crypto.getRandomValues(b); b.forEach((x) => (c += al[x % 32]));
+      d.families[c] = { email: em, tasks: [], thanks: [] }; this.save(d); return c;
+    }
+    const f = this.fam(d, a.p_code);
+    const T = (id) => f.tasks.find((t) => t.id === id);
+    let r = true;
+    switch (fn) {
+      case "chores_join": break;
+      case "chores_list": return { tasks: f.tasks, thanks: f.thanks.slice().reverse() };
+      case "chores_add":
+        a.p_tasks.forEach((t) => f.tasks.push({ id: this.uid(), title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", status: "open", claimed_by: null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }));
+        r = a.p_tasks.length; break;
+      case "chores_claim": r = 0; a.p_ids.forEach((id) => { const t = T(id); if (t && t.status === "open") { t.status = "claimed"; t.claimed_by = a.p_role; r++; } }); break;
+      case "chores_takeover": { const t = T(a.p_id); if (t && t.status !== "done") { t.status = "claimed"; t.claimed_by = a.p_role; } break; }
+      case "chores_release": { const t = T(a.p_id); if (t && t.status === "claimed") { t.status = "open"; t.claimed_by = null; } break; }
+      case "chores_complete": {
+        const t = T(a.p_id); if (!t || t.status === "done") { r = false; break; }
+        t.status = "done"; t.done_by = a.p_role; t.done_at = now; t.claimed_by = t.claimed_by || a.p_role;
+        if (t.repeat !== "none") f.tasks.push({ ...t, id: this.uid(), status: "open", claimed_by: null, done_by: null, done_at: null, created_at: now, steps: t.steps.map((s) => ({ text: s.text, done: false })) });
+        break;
+      }
+      case "chores_step": { const t = T(a.p_id); if (t && t.steps[a.p_index]) t.steps[a.p_index].done = a.p_done; break; }
+      case "chores_delete": f.tasks = f.tasks.filter((t) => t.id !== a.p_id); break;
+      case "chores_thank": f.thanks.push({ id: this.uid(), from_role: a.p_role, to_role: a.p_role === "mom" ? "dad" : "mom", message: a.p_message, task_title: a.p_task_title, created_at: now }); break;
+    }
+    this.save(d); return r;
+  }
+};
+const api = (fn, args) => (REMOTE ? rpc(fn, args) : local.call(fn, args));
+
+/* ── 狀態 ── */
+let me = store.get("chores.me", null); // { code, role }
+let data = { tasks: [], thanks: [] };
+let tab = "pool", area = "全部", pendingRole = null, createdCode = "";
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2200); }
+async function copy(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); toast(okMsg || "已複製"); }
+  catch (e) { prompt("請長按複製", text); }
+}
+function mailHref(code, to) {
+  const subject = "我家的家事合作任務板代碼";
+  const body = "家庭代碼：" + prettyCode(code) + "\n\n打開任務板：" + location.origin + location.pathname + "\n另一半選「用代碼加入」，輸入這組代碼就能一起用。\n請好好保存這封信，代碼弄丟就找不回來。";
+  return "mailto:" + encodeURIComponent(to || "") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+
+/* ── 畫面切換 ── */
+const VIEWS = ["vHome", "vCreate", "vJoin", "vBoard"];
+function show(v) {
+  VIEWS.forEach((id) => $(id).classList.toggle("hide", id !== v));
+  window.scrollTo(0, 0);
+  if (v === "vBoard") { renderMe(); refresh(); }
+}
+function go(name) {
+  if (name === "home") show("vHome");
+  if (name === "create") { $("createForm").classList.remove("hide"); $("createDone").classList.add("hide"); $("cErr").textContent = ""; show("vCreate"); }
+  if (name === "join") { $("jErr").textContent = ""; show("vJoin"); }
+  if (name === "board") show("vBoard");
+}
+document.addEventListener("click", (e) => {
+  const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.dataset.go); }
+});
+
+/* ── 建立 ── */
+$("cSubmit").addEventListener("click", async () => {
+  const btn = $("cSubmit"); btn.disabled = true; $("cErr").textContent = "";
+  try {
+    const email = $("cEmail").value;
+    createdCode = await api("chores_create_family", { p_email: email });
+    $("cCode").textContent = prettyCode(createdCode);
+    $("cMail").href = mailHref(createdCode, email.trim());
+    $("createForm").classList.add("hide"); $("createDone").classList.remove("hide");
+  } catch (err) { $("cErr").textContent = errText(err); }
+  btn.disabled = false;
+});
+$("cCopy").addEventListener("click", () => copy(prettyCode(createdCode), "代碼已複製，記得貼到備忘錄保存"));
+document.querySelectorAll("[data-role]").forEach((b) => b.addEventListener("click", () => {
+  me = { code: createdCode, role: b.dataset.role }; store.set("chores.me", me); go("board");
+  toast("歡迎！先從「＋ 新增家事」放幾件家事進來吧");
+}));
+
+/* ── 加入 ── */
+document.querySelectorAll("[data-jrole]").forEach((b) => b.addEventListener("click", () => {
+  pendingRole = b.dataset.jrole;
+  document.querySelectorAll("[data-jrole]").forEach((x) => x.classList.toggle("on", x === b));
+}));
+$("jSubmit").addEventListener("click", async () => {
+  const code = normCode($("jCode").value);
+  if (code.length !== 16) { $("jErr").textContent = "代碼是 16 碼，請再確認一次。"; return; }
+  if (!pendingRole) { $("jErr").textContent = "請先選你是媽媽還是爸爸。"; return; }
+  const btn = $("jSubmit"); btn.disabled = true; $("jErr").textContent = "";
+  try { await api("chores_join", { p_code: code }); me = { code, role: pendingRole }; store.set("chores.me", me); go("board"); }
+  catch (err) { $("jErr").textContent = errText(err); }
+  btn.disabled = false;
+});
+
+/* ── 任務板 ── */
+function renderMe() {
+  if (!me) return;
+  $("meAvatar").innerHTML = '<use href="#' + (me.role === "mom" ? "mochiMom" : "mochiDad") + '"/>';
+  $("meLabel").textContent = "我是" + ROLE[me.role];
+  $("sCode").textContent = prettyCode(me.code);
+  $("sMail").href = mailHref(me.code, "");
+  $("thankTo").textContent = "寫給" + ROLE[other()];
+  document.querySelectorAll("[data-srole]").forEach((x) => x.classList.toggle("on", x.dataset.srole === me.role));
+}
+const other = () => (me && me.role === "mom" ? "dad" : "mom");
+
+let busy = false, lastSync = 0;
+async function refresh(quiet) {
+  if (!me || busy) return;
+  try {
+    data = await api("chores_list", { p_code: me.code });
+    lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
+    render();
+  } catch (err) {
+    if (err.message === "bad_code") { store.del("chores.me"); me = null; toast("這組代碼已失效，請重新加入"); go("home"); return; }
+    if (!quiet) toast(errText(err));
+    $("syncLabel").textContent = "離線中";
+  }
+}
+async function act(fn, args, okMsg) {
+  busy = true;
+  try { await api(fn, Object.assign({ p_code: me.code }, args)); if (okMsg) toast(okMsg); }
+  catch (err) { toast(errText(err)); }
+  busy = false; await refresh();
+}
+
+function areaChips() {
+  const open = data.tasks.filter((t) => t.status === "open");
+  const list = ["全部"].concat(AREAS.filter((a) => open.some((t) => t.area === a)));
+  if (!list.includes(area)) area = "全部";
+  $("areaChips").innerHTML = list.map((a) => '<button class="chip' + (a === area ? " on" : "") + '" data-area="' + esc(a) + '">' + esc(a) + "</button>").join("");
+}
+function stepsHtml(t, editable) {
+  if (!t.steps || !t.steps.length) return "";
+  return '<ul class="steps">' + t.steps.map((s, i) => editable
+    ? '<li><label><input type="checkbox" data-step="' + esc(t.id) + '" data-i="' + i + '"' + (s.done ? " checked" : "") + ">" + esc(s.text) + "</label></li>"
+    : '<li class="ro' + (s.done ? " done" : "") + '">・' + esc(s.text) + "</li>").join("") + "</ul>";
+}
+function taskHtml(t) {
+  const mine = t.claimed_by === me.role;
+  const meta = '<div class="meta"><span class="pill">' + esc(t.area) + "</span>" + (REPEAT[t.repeat] ? '<span class="pill">🔁 ' + REPEAT[t.repeat] + "</span>" : "") + "</div>";
+  const av = (r) => '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + (r === "mom" ? "mochiMom" : "mochiDad") + '"/></svg>';
+  let state = "", acts = "";
+  if (t.status === "open") {
+    acts = '<button class="btn small" data-claim="' + esc(t.id) + '">我來認領</button>';
+  } else if (t.status === "claimed" && mine) {
+    state = '<div class="state">' + av(me.role) + "我認領了，做完記得按完成</div>";
+    acts = '<button class="btn small" data-done="' + esc(t.id) + '">我完成了</button><button class="btn small ghost" data-release="' + esc(t.id) + '">放回待認領</button>';
+  } else if (t.status === "claimed") {
+    state = '<div class="state">' + av(t.claimed_by) + ROLE[t.claimed_by] + "認領中</div>";
+    acts = '<button class="btn small ghost" data-take="' + esc(t.id) + '">我來接手</button>';
+  } else {
+    state = '<div class="state">' + av(t.done_by) + ROLE[t.done_by] + "完成・" + esc(when(t.done_at)) + "</div>";
+    if (t.done_by !== me.role) acts = '<button class="btn small ghost" data-thank="' + esc(t.title) + '">謝謝' + ROLE[t.done_by] + "</button>";
+  }
+  return '<article class="task' + (t.status === "claimed" && mine ? " mine" : "") + '"><div class="t1"><h3>' + esc(t.title) + "</h3>" +
+    (t.status !== "done" ? '<button class="x" data-del="' + esc(t.id) + '">刪除</button>' : "") + "</div>" + meta + state +
+    stepsHtml(t, t.status === "claimed" && mine) + (acts ? '<div class="acts">' + acts + "</div>" : "") + "</article>";
+}
+function when(iso) {
+  const d = new Date(iso), n = new Date();
+  const day = Math.floor((new Date(n.toDateString()) - new Date(d.toDateString())) / 864e5);
+  const hm = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+  return day === 0 ? "今天 " + hm : day === 1 ? "昨天 " + hm : (d.getMonth() + 1) + "/" + d.getDate();
+}
+function render() {
+  if (!me) return;
+  const open = data.tasks.filter((t) => t.status === "open");
+  const doing = data.tasks.filter((t) => t.status === "claimed");
+  const done = data.tasks.filter((t) => t.status === "done").sort((a, b) => b.done_at.localeCompare(a.done_at));
+  $("nPool").textContent = open.length; $("nDoing").textContent = doing.length;
+
+  areaChips();
+  const shown = open.filter((t) => area === "全部" || t.area === area);
+  $("poolHint").textContent = shown.length ? "看到能做的就撿起來，不用等誰交代。" : "";
+  $("claimAll").classList.toggle("hide", shown.length < 2);
+  $("claimAll").textContent = "一鍵認領這 " + shown.length + " 項";
+  $("poolList").innerHTML = shown.length ? shown.map(taskHtml).join("") : '<div class="empty">待認領池是空的。<br>按右下角「＋ 新增家事」，或到「淨淨專區」一鍵加入大掃除清單。</div>';
+
+  doing.sort((a, b) => (a.claimed_by === me.role ? 0 : 1) - (b.claimed_by === me.role ? 0 : 1));
+  $("doingList").innerHTML = doing.length ? doing.map(taskHtml).join("") : '<div class="empty">目前沒有進行中的家事。</div>';
+
+  const weekAgo = Date.now() - 7 * 864e5;
+  const week = done.filter((t) => new Date(t.done_at).getTime() > weekAgo);
+  $("weekTitle").textContent = "這週一起完成了 " + week.length + " 件";
+  $("sMom").textContent = week.filter((t) => t.done_by === "mom").length;
+  $("sDad").textContent = week.filter((t) => t.done_by === "dad").length;
+  $("doneList").innerHTML = done.length ? done.slice(0, 30).map(taskHtml).join("") : '<div class="empty">完成的家事會出現在這裡。</div>';
+  $("thankList").innerHTML = data.thanks.length ? data.thanks.map((h) =>
+    '<div class="msg"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + (h.from_role === "mom" ? "mochiMom" : "mochiDad") + '"/></svg><div><p>' + esc(h.message) + "</p><small>" +
+    ROLE[h.from_role] + " → " + ROLE[h.to_role] + (h.task_title ? "・" + esc(h.task_title) : "") + "・" + esc(when(h.created_at)) + "</small></div></div>").join("")
+    : '<div class="empty">還沒有留言。看到對方做的家事，寫一句謝謝吧。</div>';
+  $("bigCleanInfo").textContent = "共 " + BIG_CLEAN.length + " 項：" + BIG_CLEAN.slice(0, 5).map((t) => t.title).join("、") + "⋯⋯ 加入後兩人各自認領。";
+}
+
+document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
+  ["pool", "doing", "done", "jj", "set"].forEach((k) => $("t" + k[0].toUpperCase() + k.slice(1)).classList.toggle("hide", k !== tab));
+  $("openAdd").classList.toggle("hide", tab === "set" || tab === "done");
+  window.scrollTo(0, 0);
+}));
+
+$("vBoard").addEventListener("click", (e) => {
+  const el = e.target.closest("button"); if (!el) return;
+  const d = el.dataset;
+  if (d.area) { area = d.area; render(); }
+  else if (d.claim) act("chores_claim", { p_role: me.role, p_ids: [d.claim] }, "認領了，到「進行中」看細項");
+  else if (d.done) act("chores_complete", { p_role: me.role, p_id: d.done }, "辛苦了！");
+  else if (d.release) act("chores_release", { p_id: d.release }, "已放回待認領池");
+  else if (d.take) act("chores_takeover", { p_role: me.role, p_id: d.take }, "你接手了，謝謝你 cover");
+  else if (d.del) {
+    if (el.classList.contains("warn")) act("chores_delete", { p_id: d.del }, "已刪除");
+    else { el.classList.add("warn"); el.textContent = "確定刪除？"; setTimeout(() => { el.classList.remove("warn"); el.textContent = "刪除"; }, 3000); }
+  }
+  else if (d.thank) { document.querySelector('[data-tab="done"]').click(); $("thankMsg").value = "謝謝你完成「" + d.thank + "」！"; $("thankMsg").dataset.task = d.thank; $("thankMsg").focus(); }
+});
+$("vBoard").addEventListener("change", (e) => {
+  const c = e.target; if (!c.dataset.step) return;
+  const t = data.tasks.find((x) => x.id === c.dataset.step); if (t) t.steps[+c.dataset.i].done = c.checked;
+  act("chores_step", { p_id: c.dataset.step, p_index: +c.dataset.i, p_done: c.checked });
+});
+$("claimAll").addEventListener("click", () => {
+  const ids = data.tasks.filter((t) => t.status === "open" && (area === "全部" || t.area === area)).map((t) => t.id);
+  if (ids.length) act("chores_claim", { p_role: me.role, p_ids: ids }, "一次認領 " + ids.length + " 項，太帥了");
+});
+$("thankSend").addEventListener("click", () => {
+  const m = $("thankMsg").value.trim(); if (!m) { toast("先寫一句話吧"); return; }
+  act("chores_thank", { p_role: me.role, p_message: m, p_task_title: $("thankMsg").dataset.task || null }, "感謝送出了 💛");
+  $("thankMsg").value = ""; delete $("thankMsg").dataset.task;
+});
+$("addBigClean").addEventListener("click", () => {
+  act("chores_add", { p_role: me.role, p_tasks: BIG_CLEAN.map((t) => ({ title: t.title, area: t.area, repeat: "none", steps: t.steps.map((s) => ({ text: s, done: false })) })) }, "大掃除清單已放進待認領池");
+  document.querySelector('[data-tab="pool"]').click();
+});
+
+/* 設定 */
+$("sCopy").addEventListener("click", () => copy(prettyCode(me.code), "代碼已複製"));
+$("sInvite").addEventListener("click", () => copy("我們家的家事任務板，一起互相 cover 吧！\n打開：" + location.origin + location.pathname + "\n選「用代碼加入」，代碼：" + prettyCode(me.code), "邀請訊息已複製，貼給另一半吧"));
+document.querySelectorAll("[data-srole]").forEach((b) => b.addEventListener("click", () => {
+  me.role = b.dataset.srole; store.set("chores.me", me); renderMe(); render(); toast("已切換為" + ROLE[me.role]);
+}));
+$("leave").addEventListener("click", (e) => {
+  const el = e.currentTarget;
+  if (!el.classList.contains("warn")) { el.classList.add("warn"); el.textContent = "確定離開？請先保存好代碼，再按一次"; return; }
+  store.del("chores.me"); me = null; go("home"); toast("這支手機已離開，代碼還在的話隨時可以再加入");
+});
+
+/* 新增家事 */
+function openSheet() {
+  $("presetList").innerHTML = PRESETS.map((p, i) => '<label><input type="checkbox" data-p="' + i + '">' + esc(p.title) + "<small>" + esc(p.area) + (REPEAT[p.repeat] ? "・" + REPEAT[p.repeat] : "") + "</small></label>").join("");
+  $("nArea").innerHTML = AREAS.map((a) => "<option>" + esc(a) + "</option>").join("");
+  $("sheetErr").textContent = ""; $("sheet").classList.remove("hide");
+}
+const closeSheet = () => $("sheet").classList.add("hide");
+$("openAdd").addEventListener("click", openSheet);
+$("sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
+document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", x === b));
+  $("mQuick").classList.toggle("hide", b.dataset.mode !== "quick"); $("mCustom").classList.toggle("hide", b.dataset.mode !== "custom");
+}));
+$("addPresets").addEventListener("click", () => {
+  const picked = [...document.querySelectorAll("[data-p]:checked")].map((c) => PRESETS[+c.dataset.p]);
+  if (!picked.length) { $("sheetErr").textContent = "先勾選要加入的家事。"; return; }
+  closeSheet();
+  act("chores_add", { p_role: me.role, p_tasks: picked.map((p) => ({ title: p.title, area: p.area, repeat: p.repeat, steps: p.steps.map((s) => ({ text: s, done: false })) })) }, "已放進待認領池");
+});
+$("addCustom").addEventListener("click", () => {
+  const title = $("nTitle").value.trim();
+  if (!title) { $("sheetErr").textContent = "請寫家事名稱。"; return; }
+  const steps = $("nSteps").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 12).map((s) => ({ text: s.slice(0, 40), done: false }));
+  closeSheet();
+  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("nArea").value, repeat: $("nRepeat").value, steps }] }, "已放進待認領池");
+  $("nTitle").value = ""; $("nSteps").value = "";
+});
+
+/* 自動同步：畫面在前景時每 15 秒更新一次 */
+setInterval(() => { if (me && !document.hidden && !$("vBoard").classList.contains("hide")) refresh(true); }, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && me) refresh(true); });
+
+/* 開始 */
+$("demoBar").classList.toggle("hide", REMOTE);
+go(me ? "board" : "home");
+}
+</script>
+</body>
+</html>
