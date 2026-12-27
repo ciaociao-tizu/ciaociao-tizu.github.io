@@ -438,7 +438,7 @@ const ERR = {
   too_many: "任務太多了，先完成或刪掉一些再加。",
   network: "連線不穩，請稍後再試。"
 };
-const errText = (e) => ERR[e && e.message] || ERR.network;
+const errText = (e) => (e && /Could not find the function/.test(e.message) ? "資料庫還沒設定完成，請稍後再試。" : ERR[e && e.message] || ERR.network);
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },

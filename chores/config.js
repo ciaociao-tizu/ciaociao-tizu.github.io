@@ -3,6 +3,6 @@
 // 填上 Supabase 的 Project URL 和 publishable（或 anon public）金鑰後，就會變成全家同步。
 // 這兩個值本來就是給網頁公開使用的，不是密碼。絕對不要填資料庫密碼或 secret / service_role 金鑰。
 window.CHORES_CONFIG = {
-  supabaseUrl: "",
-  supabaseKey: ""
+  supabaseUrl: "https://ysfvsqssgwcbdttglldr.supabase.co",
+  supabaseKey: "sb_publishable_-FU2pZZVBPZlrT8gwsp1tw_qbZM1cLE"
 };
