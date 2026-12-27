@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>家事合作任務板｜鐵定好用</title>
 <meta name="description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
-<meta name="theme-color" content="#8a6e54">
+<meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事任務板">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -16,9 +16,10 @@
 /* 與鐵定好用同一套色彩：拿鐵棕首屏、粉膚底、奶油白卡片、豆沙紅強調 */
 :root {
   --latte: #8a6e54; --latte-deep: #6f5641; --latte-soft: #c4a882;
-  --skin: #f4e0dc; --skin-2: #f8ebe6; --cream: #fff9f3; --cream-2: #fbf6f0;
-  --rose: #c98185; --rose-deep: #a45b61; --rose-soft: #e8c5c4;
-  --ink: #3a2a26; --ink-soft: #6b534c; --mute: #9a8f8b;
+  --black: #0A0A0A; --title: #EBCACA;
+  --skin: #F2DDD6; --skin-2: #F8E9E3; --cream: #FFF7EC; --cream-2: #FFFBF4;
+  --rose: #C77980; --rose-deep: #B45F68; --rose-soft: #EBCACA;
+  --ink: #34231F; --ink-soft: #6E5550; --mute: #A0908B;
   --line: rgba(58, 42, 38, 0.12);
   --shadow: 0 12px 30px rgba(90, 50, 45, 0.09);
   --serif: "Noto Serif TC", "Songti TC", serif;
@@ -95,10 +96,9 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 <main id="vHome" class="hide">
   <header class="hero"><div class="wrap">
     <a class="back" href="../">← 回到鐵定好用</a>
-    <div class="hero-top">
-      <svg class="mochi big" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>
-      <div><p class="kicker">媽媽外掛</p><h1>家事合作任務板</h1></div>
-    </div>
+    <p class="tag">媽媽外掛</p>
+    <h1>家事合作<br>任務板</h1>
+    <div class="duo"><span><svg class="mochi big" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>媽媽</span><i aria-hidden="true">♡</i><span><svg class="mochi big" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiDad"/></svg>爸爸</span></div>
     <p class="lead">總是為了家事而吵架，家事不是為了追求公平，而是互相 cover。可以派遣任務給爸爸，也能讓爸爸自己看、自己撿來做，媽媽不用再交代，也能看到爸爸的付出，互相感謝彼此的幫忙。</p>
     <div class="hero-cta">
       <button class="btn" data-go="create">建立我家</button>
@@ -108,23 +108,23 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 
   <section class="wrap sec">
     <p class="kicker">是不是很熟悉</p>
-    <h2>家事吵的不是事，是累</h2>
+    <h2>吵的不是事，是累</h2>
     <div class="pains">
-      <div class="pain"><b>洗碗掃地倒垃圾，每天都要有人做</b><p>永遠做不完，做完也沒人發現。</p>
-        <a class="capsule" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener">🫧 淨淨大掃除好幫手 →</a></div>
-      <div class="pain"><b>「你要我做什麼就說啊」</b><p>家事清單都在媽媽腦袋裡，講了又像在念。</p></div>
-      <div class="pain"><b>做完沒人看見，委屈越積越多</b><p>其實雙方都有付出，只是彼此沒看到。</p></div>
-      <div class="pain"><b>算來算去誰做比較多</b><p>越算越吵。我們需要的不是公平，是有人接住。</p></div>
+      <div class="pain"><span class="pi"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="26" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 8v10M13 8v10M9 13h4M11 18v20M39 8c-3 3-3 10 0 12v18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><b>洗碗掃地倒垃圾</b><p>天天做不完</p>
+        <a class="capsule" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener">淨淨 大掃除好幫手 →</a></div>
+      <div class="pain"><span class="pi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32v20H22l-9 7v-7H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 22h.01M24 22h.01M32 22h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><b>「要做什麼就說啊」</b><p>講了又像在念</p></div>
+      <div class="pain"><span class="pi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M8 40L40 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><b>做完沒人看見</b><p>委屈越積越多</p></div>
+      <div class="pain"><span class="pi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M14 40h20M10 14h28M10 14l-6 12h12zM38 14l-6 12h12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>算誰做比較多</b><p>越算越吵</p></div>
     </div>
   </section>
 
   <section class="wrap sec">
     <p class="kicker">怎麼用</p>
-    <h2>三步驟，不用下載、不用登入</h2>
+    <h2>不用下載、不用登入</h2>
     <ol class="how">
-      <li><b>建立我家</b>：填 email，拿到一組 16 碼家庭代碼。</li>
-      <li><b>另一半用代碼加入</b>：選「媽媽」或「爸爸」，兩人看到同一塊任務板。</li>
-      <li><b>自己撿來做</b>：從待認領池認領、勾細項、按「我完成了」，再到成果頁說聲謝謝。</li>
+      <li><b>建立我家</b><span>填 email 拿 16 碼代碼</span></li>
+      <li><b>另一半加入</b><span>輸入代碼、選身分</span></li>
+      <li><b>自己撿來做</b><span>認領、完成、說謝謝</span></li>
     </ol>
     <details class="guide"><summary>加入手機主畫面，像 App 一樣打開</summary>
       <p><b>iPhone（Safari）</b>：按下方「分享」圖示 → 往下滑選「加入主畫面」→ 按「新增」。</p>
@@ -368,6 +368,93 @@ textarea.input { min-height: 5rem; resize: vertical; }
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+
+<style>
+/* ── Muse 版視覺：黑色首屏、淺粉粗明體大標、粉膚底、奶油白大圓角卡片、豆沙紅、膠囊 ── */
+body { background: var(--skin); color: var(--ink); }
+.card, .pain, .task, .stat, .jj, details.guide, .empty, .msg, .presets label { border-radius: 1.6rem; background: var(--cream); border: 0; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
+.msg { background: var(--cream); }
+.btn { background: var(--rose-deep); box-shadow: 0 8px 18px rgba(180, 95, 104, 0.28); }
+.btn:hover { background: var(--rose); }
+.btn.ghost { background: transparent; color: var(--rose-deep); border: 1.5px solid var(--rose-deep); }
+.kicker, .tag { display: inline-block; margin: 0 0 0.5rem; padding: 0.15rem 0.75rem; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; }
+h1, h2, h3 { font-weight: 900; }
+.pill { background: var(--skin); color: var(--rose-deep); }
+.demo-bar { background: var(--black); color: var(--title); }
+
+/* 首屏 */
+.hero { background: var(--black); color: #F5E9E4; border-radius: 0 0 2.2rem 2.2rem; padding-bottom: 2rem; }
+.hero .back { color: #CDB8B3; display: inline-block; }
+.hero .tag { display: table; }
+.hero .tag { margin-top: 1.3rem; background: rgba(235, 202, 202, 0.16); color: var(--title); }
+.hero h1 { color: var(--title); font-size: clamp(2.6rem, 13vw, 4rem); font-weight: 900; line-height: 1.08; letter-spacing: 0.04em; margin: 0.2rem 0 0; }
+.duo { display: flex; align-items: center; gap: 0.8rem; margin: 1.3rem 0 0.4rem; }
+.duo span { display: grid; justify-items: center; gap: 0.2rem; font-size: 0.8rem; font-weight: 700; color: var(--title); }
+.duo .mochi.big { width: 4.6rem; height: 4.6rem; }
+.duo i { font-style: normal; color: var(--rose); font-size: 1.4rem; }
+.hero p.lead { color: #E7D6D0; font-size: 0.95rem; margin: 0.8rem 0 1.3rem; }
+.hero-cta .btn.ghost { color: var(--title); border-color: var(--title); }
+
+/* 痛點：2 欄圖示卡 */
+.pains { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.pain { padding: 1rem 0.9rem; display: flex; flex-direction: column; align-items: flex-start; }
+.pain .pi { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--rose-soft); color: var(--rose-deep); margin-bottom: 0.55rem; }
+.pain .pi svg { width: 1.6rem; height: 1.6rem; }
+.pain b { font-size: 1rem; font-weight: 900; line-height: 1.35; }
+.pain p { font-size: 0.82rem; margin-top: 0.15rem; }
+.capsule { margin-top: 0.6rem; background: var(--rose-deep); border: 0; color: #fff; font-size: 0.72rem; padding: 0.25rem 0.7rem; }
+
+/* 三步驟：3 欄圖卡 */
+.how { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.how li { padding: 0.95rem 0.6rem; background: var(--cream); border-radius: 1.4rem; text-align: center; display: grid; justify-items: center; gap: 0.2rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
+.how li::before { position: static; width: 2.2rem; height: 2.2rem; font-size: 1rem; background: var(--black); color: var(--title); font-family: var(--serif); }
+.how li b { font-family: var(--serif); font-size: 0.95rem; font-weight: 900; }
+.how li span { font-size: 0.75rem; line-height: 1.45; }
+
+/* 建立、加入 */
+.codebox { border-radius: 1.4rem; border: 2px dashed var(--rose-deep); background: #fff; }
+.role { border-radius: 1.6rem; border: 2px solid transparent; background: var(--cream); box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
+.role:hover, .role.on { border-color: var(--rose-deep); background: var(--cream); }
+.role .mochi { width: 3.6rem; height: 3.6rem; }
+.note { background: var(--skin); border-radius: 1.2rem; }
+.input { border-radius: 1.2rem; border-color: rgba(52, 35, 31, 0.12); }
+
+/* 任務板 */
+.bhead { background: var(--black); color: var(--title); }
+.bhead h1 { color: var(--title); font-weight: 900; }
+.bhead .who, .bhead .sync { color: #CDB8B3; }
+.tabs { gap: 0.4rem; padding-bottom: 0.8rem; }
+.tab { border: 0; border-radius: 999px; padding: 0.4rem 0.95rem; color: #CDB8B3; background: rgba(235, 202, 202, 0.1); }
+.tab.on { background: var(--title); color: var(--black); }
+.tab .n { background: rgba(0, 0, 0, 0.12); }
+.tab.on .n { background: var(--rose-deep); color: #fff; }
+.chip { border: 0; background: var(--cream); border-radius: 999px; }
+.chip.on { background: var(--rose-deep); }
+.list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+#doingList { grid-template-columns: 1fr; }
+@media (min-width: 640px) { #doingList { grid-template-columns: repeat(2, minmax(0, 1fr)); } #poolList, #doneList { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.list > .empty, #thankList { grid-column: 1 / -1; }
+#thankList { grid-template-columns: 1fr; }
+.task { padding: 0.95rem 0.9rem; display: flex; flex-direction: column; }
+.task h3 { font-size: 1rem; font-weight: 900; }
+.task.st-open h3, .task.st-done h3 { font-size: 0.98rem; }
+.task.mine { box-shadow: 0 0 0 2.5px var(--rose-deep), 0 10px 26px rgba(52, 35, 31, 0.07); }
+.task .sc { margin: 0.35rem 0 0; font-size: 0.78rem; color: var(--mute); }
+.task .acts { margin-top: auto; padding-top: 0.7rem; }
+.task.st-open .acts .btn, .task.st-done .acts .btn { width: 100%; }
+.task .x { font-size: 0.72rem; }
+.task.st-done .steps { display: none; }
+.stat { padding: 0.9rem; }
+.fab { background: var(--black); color: var(--title); box-shadow: 0 10px 24px rgba(10, 10, 10, 0.35); }
+.fab:hover { background: #222; }
+.sheet { background: var(--skin); }
+.seg { background: var(--cream); border: 0; }
+.presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.presets label { flex-wrap: wrap; padding: 0.7rem 0.8rem; font-weight: 700; font-size: 0.92rem; }
+.presets small { margin-left: 0; width: 100%; font-weight: 400; }
+.toast { background: var(--black); color: var(--title); }
+</style>
+
 
 <!-- 麻糬圓臉（原創圖形） -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -631,9 +718,10 @@ function taskHtml(t) {
     state = '<div class="state">' + av(t.done_by) + ROLE[t.done_by] + "完成・" + esc(when(t.done_at)) + "</div>";
     if (t.done_by !== me.role) acts = '<button class="btn small ghost" data-thank="' + esc(t.title) + '">謝謝' + ROLE[t.done_by] + "</button>";
   }
-  return '<article class="task' + (t.status === "claimed" && mine ? " mine" : "") + '"><div class="t1"><h3>' + esc(t.title) + "</h3>" +
+  return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + '"><div class="t1"><h3>' + esc(t.title) + "</h3>" +
     (t.status !== "done" ? '<button class="x" data-del="' + esc(t.id) + '">刪除</button>' : "") + "</div>" + meta + state +
-    stepsHtml(t, t.status === "claimed" && mine) + (acts ? '<div class="acts">' + acts + "</div>" : "") + "</article>";
+    (t.status === "open" ? (t.steps && t.steps.length ? '<p class="sc">' + t.steps.length + " 個細項</p>" : "") : stepsHtml(t, t.status === "claimed" && mine)) +
+    (acts ? '<div class="acts">' + acts + "</div>" : "") + "</article>";
 }
 function when(iso) {
   const d = new Date(iso), n = new Date();
