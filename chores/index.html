@@ -93,54 +93,127 @@ details.guide[open] summary::after { content: " ▴"; }
 .code-ref { font-family: ui-monospace, Menlo, monospace; font-weight: 700; letter-spacing: 0.12em; color: var(--rose-deep); }
 footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding: 2rem 0 3rem; }
 </style>
-<main id="vHome" class="hide">
-  <header class="hero"><div class="wrap">
-    <a class="back" href="../">← 回到鐵定好用</a>
-    <p class="tag">媽媽外掛</p>
-    <h1>家事合作<br>任務板</h1>
-    <p class="sub">自己看、自己認領，做完打勾就好。</p>
-    <div class="duo"><span><img class="mochi big" src="chore-board-mom-mochi.png" alt="">媽媽</span><i aria-hidden="true">♡</i><span><img class="mochi big" src="chore-board-dad-mochi.png" alt="">爸爸</span></div>
-    <p class="lead">總是為了家事而吵架，家事不是為了追求公平，而是互相 cover。可以派遣任務給爸爸，也能讓爸爸自己看、自己撿來做，媽媽不用再交代，也能看到爸爸的付出，互相感謝彼此的幫忙。</p>
-    <div class="hero-cta">
-      <button class="btn" data-go="create">建立我家</button>
-      <button class="btn ghost" data-go="join">用代碼加入</button>
-    </div>
+<style>
+/* ── 介紹頁：照 Muse 版逐段復刻 ── */
+.lp { background: var(--skin); padding-bottom: 3rem; }
+.lp-hero { background: var(--latte); text-align: center; padding: calc(1.2rem + env(safe-area-inset-top)) 0 2.6rem; }
+.lp-pill { display: inline-block; padding: 0.3rem 1rem; border-radius: 999px; background: rgba(255, 247, 236, 0.18); color: #FFF0E8; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; }
+.lp-pill i { font-style: normal; opacity: 0.6; margin: 0 0.4rem; }
+.lp-faces { display: flex; justify-content: center; gap: 0.9rem; margin: 1.6rem 0 1.1rem; }
+.lp-faces img { width: clamp(6.5rem, 30vw, 8.5rem); height: clamp(6.5rem, 30vw, 8.5rem); border-radius: 50%; border: 0.55rem solid #EBCACA; box-sizing: content-box; background: #EBCACA; }
+.lp-hero h1 { font-family: var(--sans); font-weight: 900; color: var(--title); font-size: clamp(2.3rem, 10.5vw, 3.4rem); letter-spacing: 0.04em; line-height: 1.2; }
+.lp-hero .lp-sub { margin: 0.9rem 0 1.4rem; color: #F7E6DE; font-size: clamp(0.95rem, 4.2vw, 1.1rem); }
+.lp-jj { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.8rem; border-radius: 999px; background: var(--cream); color: var(--latte); font-weight: 700; font-size: clamp(1rem, 4.6vw, 1.2rem); text-decoration: none; box-shadow: 0 8px 18px rgba(52, 35, 31, 0.18); }
+.lp-sec { margin-top: 2.2rem; }
+.lp-h2 { text-align: center; font-family: var(--sans); font-weight: 900; font-size: clamp(1.6rem, 7.4vw, 2.2rem); line-height: 1.35; margin: 0 0 1.3rem; color: var(--ink); }
+.lp-pains { display: grid; gap: 0.9rem; }
+.lp-pain { display: flex; align-items: center; gap: 1rem; background: var(--cream); border-radius: 1.6rem; padding: 1.1rem 1.2rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
+.lp-emo { font-size: 2.2rem; line-height: 1; flex: none; width: 2.6rem; text-align: center; }
+.lp-pain b { display: block; font-size: 1.12rem; font-weight: 900; }
+.lp-pain p { margin: 0.15rem 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+.lp-core { margin-top: 1.1rem; background: var(--latte); border-radius: 1.6rem; padding: 1.6rem 1.3rem; text-align: center; }
+.lp-core h3 { font-family: var(--serif); font-weight: 900; color: var(--title); font-size: clamp(1.1rem, 5.2vw, 1.7rem); line-height: 1.55; }
+.lp-core p { margin: 0.8rem 0 0; color: #F7E6DE; font-size: 0.95rem; }
+.lp-goods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.1rem; }
+.lp-good { background: var(--cream); border-radius: 1.6rem; padding: 1.3rem 1.1rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
+.lp-good .lp-emo { display: block; text-align: left; width: auto; font-size: 2rem; }
+.lp-good b { display: block; margin-top: 0.8rem; font-size: 1.15rem; font-weight: 900; }
+.lp-good p { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; }
+.lp-check { display: block; font-size: 2rem; line-height: 1; color: var(--ink); }
+.lp-cta { display: grid; gap: 0.9rem; margin-top: 1.6rem; }
+.lp-cta button, .lp-cta a { min-height: 3.6rem; border-radius: 999px; font-size: clamp(1rem, 4.6vw, 1.2rem); font-weight: 900; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 0.5rem 1rem; }
+.lp-b1 { background: var(--rose-deep); color: #FFF7EC; border: 0; box-shadow: 0 10px 22px rgba(180, 95, 104, 0.3); }
+.lp-b2 { background: var(--cream); color: var(--ink); border: 2px solid #F0DDD5; }
+.lp-b3 { background: #EDD3D0; color: var(--ink); border: 2.5px solid var(--latte); }
+.lp-dash { position: relative; margin-top: 0.9rem; border: 2.5px dashed var(--latte); border-radius: 1.6rem; background: var(--cream); padding: 1.1rem 1.3rem; }
+.lp-dash::before { content: ""; position: absolute; top: -0.68rem; left: 50%; width: 1rem; height: 1rem; background: var(--cream); border-left: 2.5px dashed var(--latte); border-top: 2.5px dashed var(--latte); transform: translateX(-50%) rotate(45deg); }
+.lp-dash b { font-weight: 900; }
+.lp-dash ul { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); }
+.lp-dash .lp-muse { margin: 0.8rem 0 0; padding-top: 0.8rem; border-top: 1px dashed var(--rose-soft); color: var(--ink-soft); font-size: 0.9rem; }
+.lp-card { margin-top: 1.4rem; background: var(--cream); border-radius: 1.6rem; padding: 1.4rem 1.2rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
+.lp-card h3 { font-family: var(--sans); font-weight: 900; font-size: clamp(1.3rem, 6vw, 1.6rem); }
+.lp-card > p { margin: 0.6rem 0 0; color: var(--ink-soft); }
+.lp-os { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1rem; }
+.lp-os button { min-height: 3.2rem; border-radius: 999px; border: 2.5px solid #F0DDD5; background: var(--cream); font-weight: 700; font-size: 1.1rem; }
+.lp-os button.on { border-color: var(--rose-deep); background: #F6DFDB; }
+.lp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
+.lp-step { background: #F6E3DE; border-radius: 1.4rem; padding: 0.9rem 0.5rem 1rem; text-align: center; display: grid; justify-items: center; align-content: start; gap: 0.35rem; }
+.lp-step .n { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--rose-deep); color: #fff; font-weight: 700; font-size: 0.9rem; }
+.lp-step .ic { font-size: 1.7rem; line-height: 1.2; }
+.lp-step b { font-weight: 900; font-size: 0.98rem; line-height: 1.35; }
+.lp-step small { color: var(--mute); font-size: 0.78rem; line-height: 1.5; }
+.lp-warn { margin-top: 0.9rem; background: #F6E3DE; border-radius: 1.4rem; padding: 1rem 1.1rem; }
+.lp-warn b { font-weight: 900; }
+.lp-warn p { margin: 0.4rem 0 0; font-size: 0.95rem; }
+.lp-url { margin-top: 0.7rem; background: var(--cream); border-radius: 1rem; padding: 0.7rem 0.9rem; font-size: 0.85rem; word-break: break-all; color: var(--ink-soft); }
+.lp-copy { width: 100%; margin-top: 0.7rem; min-height: 3rem; border: 0; border-radius: 999px; background: var(--latte); color: #FFF7EC; font-weight: 900; font-size: 1.05rem; }
+.lp-priv p { line-height: 1.9; }
+</style>
+<main id="vHome" class="lp hide">
+  <header class="lp-hero"><div class="wrap">
+    <a class="lp-pill" href="../">鐵定好用<i>|</i>媽媽外掛</a>
+    <div class="lp-faces"><img src="chore-board-mom-mochi.png" alt="媽媽"><img src="chore-board-dad-mochi.png" alt="爸爸"></div>
+    <h1>家事合作任務板</h1>
+    <p class="lp-sub">洗碗、掃地、倒垃圾，就覺得做了很多家事？</p>
+    <a class="lp-jj" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener"><span aria-hidden="true">🧽</span>淨淨團購 12/28–1/4</a>
   </div></header>
 
-  <section class="wrap sec">
-    <p class="kicker">是不是很熟悉</p>
-    <h2>吵的不是事，是累</h2>
-    <div class="pains">
-      <div class="pain"><span class="pi"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="26" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 8v10M13 8v10M9 13h4M11 18v20M39 8c-3 3-3 10 0 12v18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><b>洗碗掃地倒垃圾</b><p>天天做不完</p>
-        <a class="capsule" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener">淨淨 大掃除好幫手 →</a></div>
-      <div class="pain"><span class="pi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32v20H22l-9 7v-7H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 22h.01M24 22h.01M32 22h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><b>「要做什麼就說啊」</b><p>講了又像在念</p></div>
-      <div class="pain"><span class="pi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M8 40L40 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><b>做完沒人看見</b><p>委屈越積越多</p></div>
-      <div class="pain"><span class="pi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M14 40h20M10 14h28M10 14l-6 12h12zM38 14l-6 12h12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>算誰做比較多</b><p>越算越吵</p></div>
+  <section class="wrap lp-sec">
+    <h2 class="lp-h2">家事，也不用都記在媽媽腦袋</h2>
+    <div class="lp-pains">
+      <div class="lp-pain"><span class="lp-emo" aria-hidden="true">🍽️</span><div><b>「我有洗碗、掃地、倒垃圾啊」</b><p>做完這三件，就覺得自己做了很多家事</p></div></div>
+      <div class="lp-pain"><span class="lp-emo" aria-hidden="true">🧠</span><div><b>隱形勞務都在媽媽腦袋</b><p>記得、交代、監督、驗收善後，全是媽媽在扛</p></div></div>
+      <div class="lp-pain"><span class="lp-emo" aria-hidden="true">📅</span><div><b>連爸爸的行程都要媽媽排</b><p>腦袋已經要記太多事，不想再幫他安排</p></div></div>
+    </div>
+    <div class="lp-core">
+      <h3>最重要的不是公平，<br>而是彼此互相 cover、互相支援。</h3>
+      <p>家事寫在任務板上，兩個人自己看、自己認領， 媽媽不用再當家事經理。</p>
+    </div>
+    <div class="lp-goods">
+      <div class="lp-good"><span class="lp-emo" aria-hidden="true">👀</span><b>爸爸自己撿來做</b><p>什麼還沒做一眼看清楚，不用媽媽交代、不用幫他排行程</p></div>
+      <div class="lp-good"><span class="lp-emo" aria-hidden="true">🤝</span><b>互相 cover</b><p>誰有空誰接手，做到一半也能接著做完</p></div>
+      <div class="lp-good"><span class="lp-emo" aria-hidden="true">💛</span><b>成果看得見</b><p>爸爸幫了多少都看得到，互相感謝、互相鼓勵，也能看到「原來媽媽做了那麼多」</p></div>
+      <div class="lp-good"><span class="lp-check" aria-hidden="true">✓</span><b>細項拆好照著勾</b><p>大家事拆成小步，照著勾就完成，不用想</p></div>
+    </div>
+
+    <div class="lp-cta">
+      <button class="lp-b1" data-go="create">我也要建立我的家！</button>
+      <button class="lp-b2" data-go="join">另一半已經建立了，用代碼加入</button>
+      <a class="lp-b3" href="https://muse.ai/s/jia-ting-jia-shi-gong-bu-lan-xoe71yfkxwpsxi/jTsIfwaByVxOJ2mRzqfsd_naJRzPiqaqh347Auyuw68" target="_blank" rel="noopener">我要用自己的 Muse 建立任務板</a>
+    </div>
+    <div class="lp-dash">
+      <b>自己建立的好處</b>
+      <ul><li>另一半指派任務或是留言鼓勵的時候可以收到通知</li><li>可以自己更改任何網站內的功能</li></ul>
+      <p class="lp-muse">註冊 Muse 時填推薦代碼 <span class="code-ref">RW7L0K</span></p>
+    </div>
+
+    <div class="lp-card">
+      <h3>📌 釘到桌面，點圖示直接進</h3>
+      <p>釘好之後桌面會有一個圖示，點了直接進任務板， 不用每次找連結，也不用先開 Muse。</p>
+      <div class="lp-os"><button class="on" data-os="ios">🍎 iPhone</button><button data-os="android">🤖 Android</button></div>
+      <div class="lp-steps" id="osIos">
+        <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🧭</span><b>用 Safari 打開</b><small>不要在 Muse / IG / LINE 裡面開</small></div>
+        <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⬆️</span><b>按分享按鈕</b><small>Safari 底部方框加箭頭那顆</small></div>
+        <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加入主畫面</b><small>往下滑找到它，再按「加入」</small></div>
+      </div>
+      <div class="lp-steps hide" id="osAndroid">
+        <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🌐</span><b>用 Chrome 打開</b><small>不要在 Muse / IG / LINE 裡面開</small></div>
+        <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⋮</span><b>按右上角選單</b><small>Chrome 右上角三個點那顆</small></div>
+        <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加到主畫面</b><small>選「加到主畫面」，再按「新增」</small></div>
+      </div>
+      <div class="lp-warn">
+        <b>⚠️ 點連結一直跳進 Muse App？</b>
+        <p>長按連結選「在 Safari 開啟」；或複製下面這串連結， 打開 Safari 貼到網址列打開，再照上面 3 步做。</p>
+        <div class="lp-url" id="lpUrl"></div>
+        <button class="lp-copy" id="lpCopy">複製任務板連結</button>
+      </div>
+    </div>
+
+    <div class="lp-card lp-priv">
+      <h3>隱私說明</h3>
+      <p>這是給每個家庭自己的家事合作任務板。用家庭代碼進入，只有知道代碼的家人看得到你們家的家事，其他家庭看不到，我也不會查看你們的資料。建立時填的 email 只用來確認一個 email 開一個家，不會拿來行銷，我們也只保存它的雜湊、看不到原信箱。家庭代碼會顯示在畫面上，請自己截圖或複製保存，也可以按「開啟郵件程式，寄給自己備份」寄給自己（需在郵件程式再按寄送）。請不要在上面填身分證、地址、電話這類敏感資訊。</p>
     </div>
   </section>
-
-  <section class="wrap sec">
-    <p class="kicker">怎麼用</p>
-    <h2>不用下載、不用登入</h2>
-    <ol class="how">
-      <li><b>建立我家</b><span>填 email 拿 16 碼代碼</span></li>
-      <li><b>另一半加入</b><span>輸入代碼、選身分</span></li>
-      <li><b>自己撿來做</b><span>認領、完成、說謝謝</span></li>
-    </ol>
-    <details class="guide"><summary>加入手機主畫面，像 App 一樣打開</summary>
-      <p><b>iPhone（Safari）</b>：按下方「分享」圖示 → 往下滑選「加入主畫面」→ 按「新增」。</p>
-      <p><b>Android（Chrome）</b>：按右上角「⋮」→「加到主畫面」或「安裝應用程式」→ 按「新增」。</p>
-    </details>
-    <details class="guide"><summary>想用 Muse App 版本？</summary>
-      <ol>
-        <li>下載 Muse App 並註冊，註冊時填推薦代碼 <span class="code-ref">RW7L0K</span>。</li>
-        <li>打開<a href="https://muse.ai/s/jia-ting-jia-shi-gong-bu-lan-xoe71yfkxwpsxi/jTsIfwaByVxOJ2mRzqfsd_naJRzPiqaqh347Auyuw68" target="_blank" rel="noopener">家事任務板 Muse 範本</a>。</li>
-        <li>照畫面指示建立自己家的任務板，再邀請另一半加入。</li>
-      </ol>
-      <p class="muted">不想下載 App 的話，直接用這個網頁版就可以。</p>
-    </details>
-  </section>
-  <footer class="foot">鐵定好用・媽媽外掛</footer>
 </main>
 
 <!-- ═══ 建立 / 加入 ═══ -->
@@ -172,7 +245,7 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
     <div class="codebox" id="cCode"></div>
     <div class="row">
       <button class="btn" id="cCopy">一鍵複製</button>
-      <a class="btn ghost" id="cMail" href="#">寄給自己</a>
+      <a class="btn ghost" id="cMail" href="#">開啟郵件程式，寄給自己備份</a>
     </div>
     <p class="note">請務必先複製或寄給自己保存。代碼只會顯示這一次，我們沒有存原始代碼，弄丟了就找不回來。另一半要用這組代碼加入。</p>
     <h3 style="margin-top:1.4rem">你是？</h3>
@@ -909,6 +982,15 @@ $("addCustom").addEventListener("click", () => {
   act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("nArea").value, repeat: $("nRepeat").value, steps }] }, "已放進待認領池");
   $("nTitle").value = ""; $("nSteps").value = "";
 });
+
+/* 介紹頁：iPhone / Android 切換、複製任務板連結 */
+const PAGE_URL = location.origin + location.pathname;
+$("lpUrl").textContent = PAGE_URL;
+$("lpCopy").addEventListener("click", () => copy(PAGE_URL, "任務板連結已複製"));
+document.querySelectorAll("[data-os]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-os]").forEach((x) => x.classList.toggle("on", x === b));
+  $("osIos").classList.toggle("hide", b.dataset.os !== "ios"); $("osAndroid").classList.toggle("hide", b.dataset.os !== "android");
+}));
 
 /* 自動同步：畫面在前景時每 15 秒更新一次 */
 setInterval(() => { if (me && !document.hidden && !$("vBoard").classList.contains("hide")) refresh(true); }, 15000);
