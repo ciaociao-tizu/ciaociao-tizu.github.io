@@ -201,12 +201,6 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
         <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⋮</span><b>按右上角選單</b><small>Chrome 右上角三個點那顆</small></div>
         <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加到主畫面</b><small>選「加到主畫面」，再按「新增」</small></div>
       </div>
-      <div class="lp-warn">
-        <b>⚠️ 點連結一直跳進 Muse App？</b>
-        <p>長按連結選「在 Safari 開啟」；或複製下面這串連結， 打開 Safari 貼到網址列打開，再照上面 3 步做。</p>
-        <div class="lp-url" id="lpUrl"></div>
-        <button class="lp-copy" id="lpCopy">複製任務板連結</button>
-      </div>
     </div>
 
     <div class="lp-card lp-priv">
@@ -983,10 +977,7 @@ $("addCustom").addEventListener("click", () => {
   $("nTitle").value = ""; $("nSteps").value = "";
 });
 
-/* 介紹頁：iPhone / Android 切換、複製任務板連結 */
-const PAGE_URL = location.origin + location.pathname;
-$("lpUrl").textContent = PAGE_URL;
-$("lpCopy").addEventListener("click", () => copy(PAGE_URL, "任務板連結已複製"));
+/* 介紹頁：iPhone / Android 切換 */
 document.querySelectorAll("[data-os]").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("[data-os]").forEach((x) => x.classList.toggle("on", x === b));
   $("osIos").classList.toggle("hide", b.dataset.os !== "ios"); $("osAndroid").classList.toggle("hide", b.dataset.os !== "android");
