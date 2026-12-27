@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>家事合作任務板｜鐵定好用</title>
 <meta name="description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事任務板">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -15,7 +15,7 @@
 <style>
 /* 與鐵定好用同一套色彩：拿鐵棕首屏、粉膚底、奶油白卡片、豆沙紅強調 */
 :root {
-  --latte: #8a6e54; --latte-deep: #6f5641; --latte-soft: #c4a882;
+  --latte: #8A6A58; --latte-deep: #6F5444; --latte-soft: #C4A882;
   --black: #0A0A0A; --title: #EBCACA;
   --skin: #F2DDD6; --skin-2: #F8E9E3; --cream: #FFF7EC; --cream-2: #FFFBF4;
   --rose: #C77980; --rose-deep: #B45F68; --rose-soft: #EBCACA;
@@ -98,6 +98,7 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
     <a class="back" href="../">← 回到鐵定好用</a>
     <p class="tag">媽媽外掛</p>
     <h1>家事合作<br>任務板</h1>
+    <p class="sub">自己看、自己認領，做完打勾就好。</p>
     <div class="duo"><span><svg class="mochi big" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>媽媽</span><i aria-hidden="true">♡</i><span><svg class="mochi big" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiDad"/></svg>爸爸</span></div>
     <p class="lead">總是為了家事而吵架，家事不是為了追求公平，而是互相 cover。可以派遣任務給爸爸，也能讓爸爸自己看、自己撿來做，媽媽不用再交代，也能看到爸爸的付出，互相感謝彼此的幫忙。</p>
     <div class="hero-cta">
@@ -251,30 +252,52 @@ textarea.input { min-height: 5rem; resize: vertical; }
 .set { display: grid; gap: 0.8rem; }
 </style>
 <div id="vBoard" class="hide">
-  <header class="bhead"><div class="wrap">
-    <div class="inner">
-      <svg class="mochi" id="meAvatar" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>
-      <div><h1>家事合作任務板</h1><div class="who" id="meLabel"></div></div>
-      <div class="sync" id="syncLabel"></div>
+  <header class="bhero"><div class="wrap">
+    <div class="btop"><a class="back" href="../">← 鐵定好用</a><span class="sync" id="syncLabel"></span><button class="gear" data-view="set">設定</button></div>
+    <h1>家事合作任務板</h1>
+    <p class="sub">自己看、自己認領，做完打勾就好。</p>
+    <div class="rswitch" role="group" aria-label="切換身分">
+      <button class="rs" data-srole="mom"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>媽媽</button>
+      <button class="rs" data-srole="dad"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiDad"/></svg>爸爸</button>
     </div>
+    <div class="caps">
+      <span class="cap"><b id="kDue">0</b>今天到期</span>
+      <span class="cap"><b id="nPool">0</b>待認領</span>
+      <span class="cap"><b id="kToday">0</b>今天完成</span>
+    </div>
+    <button class="cap jjcap" data-view="jj">淨淨團購 12/28-1/4 →</button>
     <nav class="tabs" role="tablist">
-      <button class="tab on" data-tab="pool">待認領<span class="n" id="nPool">0</span></button>
-      <button class="tab" data-tab="doing">進行中<span class="n" id="nDoing">0</span></button>
+      <button class="tab on" data-tab="board">看板</button>
+      <button class="tab" data-tab="area">依區域</button>
       <button class="tab" data-tab="done">成果</button>
-      <button class="tab" data-tab="jj">淨淨專區</button>
-      <button class="tab" data-tab="set">設定</button>
     </nav>
   </div></header>
 
   <main class="wrap board">
-    <section id="tPool">
-      <div class="areas" id="areaChips"></div>
-      <div class="bar"><p id="poolHint"></p><button class="btn small" id="claimAll">一鍵認領這些</button></div>
+    <section id="tBoard">
+      <div class="duo2">
+        <div class="card qa">
+          <p class="kicker">快速新增</p>
+          <input class="input" id="qTitle" maxlength="60" placeholder="例：洗碗">
+          <div class="qrow"><select class="input" id="qArea" aria-label="區域"></select><button class="btn" id="qAdd">新增</button></div>
+          <button class="linkbtn" id="openAdd">＋ 從常見家事挑</button>
+        </div>
+        <div class="card bc">
+          <p class="kicker">年底大掃除清單</p>
+          <h3>12 項一鍵放進待認領</h3>
+          <p class="muted bci"></p>
+          <button class="btn full" data-bigclean>一鍵加入</button>
+        </div>
+      </div>
+      <div class="h3row"><h3>待認領</h3><button class="btn small" id="claimAll">一鍵認領</button></div>
       <div class="list" id="poolList"></div>
-    </section>
-    <section id="tDoing" class="hide">
-      <div class="bar"><p>我認領的在上面，對方的在下面。對方忙不過來時可以按「接手」。</p></div>
+      <div class="h3row"><h3>進行中 <span class="cnt" id="nDoing">0</span></h3></div>
       <div class="list" id="doingList"></div>
+    </section>
+    <section id="tArea" class="hide">
+      <div class="atiles" id="areaTiles"></div>
+      <div class="h3row"><h3 id="areaTitle"></h3><button class="btn small" id="claimArea">一鍵認領這區</button></div>
+      <div class="list" id="areaList"></div>
     </section>
     <section id="tDone" class="hide">
       <p class="kicker">這週的成果</p>
@@ -293,6 +316,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
       <div class="list" id="doneList"></div>
     </section>
     <section id="tJj" class="hide">
+      <button class="linkbtn" data-view="board">← 回到看板</button>
       <div class="jj">
         <img src="../img/d48bddf442885bf7d57e44aea94b2cb8.jpg" alt="淨淨大掃除好幫手" loading="lazy">
         <div class="in">
@@ -305,24 +329,18 @@ textarea.input { min-height: 5rem; resize: vertical; }
       <div class="card" style="margin-top:1rem">
         <p class="kicker">大掃除清單</p>
         <h3>過年前大掃除，一鍵放進待認領池</h3>
-        <p class="muted" id="bigCleanInfo"></p>
-        <button class="btn full" id="addBigClean">一鍵加入大掃除清單</button>
+        <p class="muted bci"></p>
+        <button class="btn full" data-bigclean>一鍵加入大掃除清單</button>
       </div>
     </section>
     <section id="tSet" class="hide">
+      <button class="linkbtn" data-view="board">← 回到看板</button>
       <div class="set">
         <div class="card">
           <p class="kicker">家庭代碼</p>
           <div class="codebox" id="sCode"></div>
           <div class="row"><button class="btn" id="sCopy">一鍵複製</button><a class="btn ghost" id="sMail" href="#">寄給自己</a></div>
           <button class="btn ghost full" id="sInvite" style="margin-top:0.6rem">複製邀請訊息給另一半</button>
-        </div>
-        <div class="card">
-          <p class="kicker">我的身分</p>
-          <div class="roles" style="margin-top:0.3rem">
-            <button class="role" data-srole="mom"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiMom"/></svg>媽媽</button>
-            <button class="role" data-srole="dad"><svg class="mochi" viewBox="0 0 100 100" aria-hidden="true"><use href="#mochiDad"/></svg>爸爸</button>
-          </div>
         </div>
         <div class="card">
           <p class="kicker">更多</p>
@@ -332,7 +350,6 @@ textarea.input { min-height: 5rem; resize: vertical; }
       </div>
     </section>
   </main>
-  <button class="btn fab" id="openAdd">＋ 新增家事</button>
 </div>
 
 <!-- ═══ 新增家事（底部抽屜） ═══ -->
@@ -380,10 +397,10 @@ body { background: var(--skin); color: var(--ink); }
 .kicker, .tag { display: inline-block; margin: 0 0 0.5rem; padding: 0.15rem 0.75rem; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; }
 h1, h2, h3 { font-weight: 900; }
 .pill { background: var(--skin); color: var(--rose-deep); }
-.demo-bar { background: var(--black); color: var(--title); }
+.demo-bar { background: var(--latte-deep); color: var(--title); }
 
 /* 首屏 */
-.hero { background: var(--black); color: #F5E9E4; border-radius: 0 0 2.2rem 2.2rem; padding-bottom: 2rem; }
+.hero { background: var(--latte); color: #F5E9E4; border-radius: 0 0 2.2rem 2.2rem; padding-bottom: 2rem; }
 .hero .back { color: #CDB8B3; display: inline-block; }
 .hero .tag { display: table; }
 .hero .tag { margin-top: 1.3rem; background: rgba(235, 202, 202, 0.16); color: var(--title); }
@@ -452,7 +469,56 @@ h1, h2, h3 { font-weight: 900; }
 .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .presets label { flex-wrap: wrap; padding: 0.7rem 0.8rem; font-weight: 700; font-size: 0.92rem; }
 .presets small { margin-left: 0; width: 100%; font-weight: 400; }
-.toast { background: var(--black); color: var(--title); }
+.toast { background: var(--ink); color: var(--title); }
+</style>
+<style>
+/* ── 任務板（Muse 版版面）：拿鐵棕首屏 ── */
+.hero .back, .hero p.lead { color: #EFDCD3; }
+.hero .tag { background: rgba(255, 247, 236, 0.16); }
+.hero .sub, .bhero .sub { margin: 0.5rem 0 0; color: #FFF0E8; font-weight: 700; font-size: 1rem; }
+.bhero { background: var(--latte); color: #FFF7EC; padding: calc(0.8rem + env(safe-area-inset-top)) 0 1.1rem; border-radius: 0 0 2rem 2rem; }
+.btop { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; }
+.btop .back { color: #EFDCD3; text-decoration: none; }
+.btop .sync { margin-left: auto; color: #EFDCD3; }
+.gear { border: 0; border-radius: 999px; padding: 0.3rem 0.85rem; background: rgba(255, 247, 236, 0.16); color: #FFF7EC; font-weight: 700; font-size: 0.82rem; }
+.bhero h1 { margin-top: 0.9rem; color: var(--title); font-size: clamp(2rem, 9.5vw, 2.8rem); font-weight: 900; letter-spacing: 0.04em; line-height: 1.15; }
+.rswitch { display: inline-flex; gap: 0.3rem; margin-top: 0.9rem; padding: 0.25rem; border-radius: 999px; background: rgba(52, 35, 31, 0.28); }
+.rs { display: inline-flex; align-items: center; gap: 0.35rem; border: 0; border-radius: 999px; padding: 0.25rem 0.95rem 0.25rem 0.3rem; background: none; color: #EFDCD3; font-weight: 700; }
+.rs svg { width: 2rem; height: 2rem; }
+.rs.on { background: var(--cream); color: var(--ink); }
+.caps { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+.cap { display: inline-flex; align-items: baseline; gap: 0.3rem; border: 0; border-radius: 999px; padding: 0.3rem 0.85rem; background: rgba(255, 247, 236, 0.16); color: #FFF0E8; font-size: 0.82rem; font-weight: 700; }
+.cap b { font-family: var(--serif); font-size: 1.15rem; color: var(--title); }
+.jjcap { margin-top: 0.5rem; background: var(--rose-deep); color: #fff; text-decoration: none; }
+.bhero .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-top: 1rem; padding: 0; overflow: visible; }
+.bhero .tab { border: 0; border-radius: 999px; padding: 0.6rem 0.4rem; background: rgba(255, 247, 236, 0.16); color: #FFF0E8; font-size: 0.98rem; font-weight: 700; }
+.bhero .tab.on { background: var(--cream); color: var(--rose-deep); }
+.board { padding-top: 1.1rem; }
+.duo2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+.duo2 .card { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.duo2 .kicker { margin-bottom: 0; align-self: flex-start; }
+.duo2 h3 { font-size: 1rem; }
+.duo2 .muted { margin: 0; font-size: 0.8rem; line-height: 1.5; flex: 1; }
+.qa .input { min-height: 2.6rem; padding: 0.4rem 0.8rem; font-size: 16px; }
+.qrow { display: flex; flex-direction: column; gap: 0.5rem; }
+@media (min-width: 560px) { .qrow { flex-direction: row; } }
+.qrow select { flex: 1; }
+.qrow .btn { flex: none; min-height: 2.6rem; padding: 0.3rem 1rem; }
+.qa .linkbtn { font-size: 0.85rem; align-self: flex-start; padding: 0; }
+.bc { background: var(--cream) linear-gradient(160deg, transparent 55%, rgba(235, 202, 202, 0.55)); }
+.h3row h3 { font-size: 1.15rem; }
+.cnt { display: inline-block; min-width: 1.5rem; padding: 0 0.4rem; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-family: var(--sans); font-size: 0.8rem; text-align: center; }
+.atiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+@media (min-width: 640px) { .atiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.atile { display: grid; justify-items: center; gap: 0.15rem; border: 2px solid transparent; border-radius: 1.4rem; background: var(--cream); padding: 0.8rem 0.3rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
+.atile .ai { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--rose-soft); color: var(--rose-deep); font-family: var(--serif); font-weight: 900; font-size: 1.1rem; }
+.atile b { font-size: 0.85rem; }
+.atile small { color: var(--mute); font-size: 0.72rem; }
+.atile.zero { opacity: 0.6; }
+.atile.on { border-color: var(--rose-deep); opacity: 1; }
+#areaList { grid-template-columns: 1fr; }
+@media (min-width: 640px) { #areaList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#tJj > .linkbtn, #tSet > .linkbtn { margin-bottom: 0.6rem; }
 </style>
 
 
@@ -660,8 +726,7 @@ $("jSubmit").addEventListener("click", async () => {
 /* ── 任務板 ── */
 function renderMe() {
   if (!me) return;
-  $("meAvatar").innerHTML = '<use href="#' + (me.role === "mom" ? "mochiMom" : "mochiDad") + '"/>';
-  $("meLabel").textContent = "我是" + ROLE[me.role];
+  $("qArea").innerHTML = AREAS.map((a) => "<option>" + esc(a) + "</option>").join("");
   $("sCode").textContent = prettyCode(me.code);
   $("sMail").href = mailHref(me.code, "");
   $("thankTo").textContent = "寫給" + ROLE[other()];
@@ -689,11 +754,13 @@ async function act(fn, args, okMsg) {
   busy = false; await refresh();
 }
 
-function areaChips() {
-  const open = data.tasks.filter((t) => t.status === "open");
-  const list = ["全部"].concat(AREAS.filter((a) => open.some((t) => t.area === a)));
-  if (!list.includes(area)) area = "全部";
-  $("areaChips").innerHTML = list.map((a) => '<button class="chip' + (a === area ? " on" : "") + '" data-area="' + esc(a) + '">' + esc(a) + "</button>").join("");
+function areaTiles() {
+  const live = data.tasks.filter((t) => t.status !== "done");
+  if (!AREAS.includes(area)) area = (AREAS.find((a) => live.some((t) => t.area === a)) || AREAS[0]);
+  $("areaTiles").innerHTML = AREAS.map((a) => {
+    const n = live.filter((t) => t.area === a).length;
+    return '<button class="atile' + (a === area ? " on" : "") + (n ? "" : " zero") + '" data-area="' + esc(a) + '"><span class="ai">' + esc(a[0]) + "</span><b>" + esc(a) + "</b><small>" + n + " 項</small></button>";
+  }).join("");
 }
 function stepsHtml(t, editable) {
   if (!t.steps || !t.steps.length) return "";
@@ -734,14 +801,20 @@ function render() {
   const open = data.tasks.filter((t) => t.status === "open");
   const doing = data.tasks.filter((t) => t.status === "claimed");
   const done = data.tasks.filter((t) => t.status === "done").sort((a, b) => b.done_at.localeCompare(a.done_at));
+  const today = new Date().toDateString();
   $("nPool").textContent = open.length; $("nDoing").textContent = doing.length;
+  $("kDue").textContent = data.tasks.filter((t) => t.status !== "done" && t.repeat === "daily").length;
+  $("kToday").textContent = done.filter((t) => new Date(t.done_at).toDateString() === today).length;
 
-  areaChips();
-  const shown = open.filter((t) => area === "全部" || t.area === area);
-  $("poolHint").textContent = shown.length ? "看到能做的就撿起來，不用等誰交代。" : "";
-  $("claimAll").classList.toggle("hide", shown.length < 2);
-  $("claimAll").textContent = "一鍵認領這 " + shown.length + " 項";
-  $("poolList").innerHTML = shown.length ? shown.map(taskHtml).join("") : '<div class="empty">待認領池是空的。<br>按右下角「＋ 新增家事」，或到「淨淨專區」一鍵加入大掃除清單。</div>';
+  $("claimAll").classList.toggle("hide", open.length < 2);
+  $("claimAll").textContent = "一鍵認領 " + open.length + " 項";
+  $("poolList").innerHTML = open.length ? open.map(taskHtml).join("") : '<div class="empty">待認領是空的，用上面的快速新增或大掃除清單放幾件進來吧。</div>';
+
+  areaTiles();
+  const inArea = data.tasks.filter((t) => t.status !== "done" && t.area === area).sort((a, b) => (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1));
+  $("areaTitle").textContent = area;
+  $("claimArea").classList.toggle("hide", inArea.filter((t) => t.status === "open").length < 2);
+  $("areaList").innerHTML = inArea.length ? inArea.map(taskHtml).join("") : '<div class="empty">這一區目前沒有家事。</div>';
 
   doing.sort((a, b) => (a.claimed_by === me.role ? 0 : 1) - (b.claimed_by === me.role ? 0 : 1));
   $("doingList").innerHTML = doing.length ? doing.map(taskHtml).join("") : '<div class="empty">目前沒有進行中的家事。</div>';
@@ -756,21 +829,27 @@ function render() {
     '<div class="msg"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + (h.from_role === "mom" ? "mochiMom" : "mochiDad") + '"/></svg><div><p>' + esc(h.message) + "</p><small>" +
     ROLE[h.from_role] + " → " + ROLE[h.to_role] + (h.task_title ? "・" + esc(h.task_title) : "") + "・" + esc(when(h.created_at)) + "</small></div></div>").join("")
     : '<div class="empty">還沒有留言。看到對方做的家事，寫一句謝謝吧。</div>';
-  $("bigCleanInfo").textContent = "共 " + BIG_CLEAN.length + " 項：" + BIG_CLEAN.slice(0, 5).map((t) => t.title).join("、") + "⋯⋯ 加入後兩人各自認領。";
+  document.querySelectorAll(".bci").forEach((el) => (el.textContent = BIG_CLEAN.slice(0, 4).map((t) => t.title).join("、") + "⋯⋯"));
 }
 
-document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
-  tab = b.dataset.tab;
-  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
-  ["pool", "doing", "done", "jj", "set"].forEach((k) => $("t" + k[0].toUpperCase() + k.slice(1)).classList.toggle("hide", k !== tab));
-  $("openAdd").classList.toggle("hide", tab === "set" || tab === "done");
-  window.scrollTo(0, 0);
-}));
+function showSec(k) {
+  tab = k;
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x.dataset.tab === k));
+  ["board", "area", "done", "jj", "set"].forEach((n) => $("t" + n[0].toUpperCase() + n.slice(1)).classList.toggle("hide", n !== k));
+  const top = document.querySelector(".board").getBoundingClientRect().top + scrollY - 10;
+  if (scrollY > top) window.scrollTo(0, top);
+}
+document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => showSec(b.dataset.tab)));
 
 $("vBoard").addEventListener("click", (e) => {
   const el = e.target.closest("button"); if (!el) return;
   const d = el.dataset;
-  if (d.area) { area = d.area; render(); }
+  if (d.view) showSec(d.view);
+  else if (d.bigclean !== undefined) {
+    act("chores_add", { p_role: me.role, p_tasks: BIG_CLEAN.map((t) => ({ title: t.title, area: t.area, repeat: "none", steps: t.steps.map((s) => ({ text: s, done: false })) })) }, "大掃除清單已放進待認領");
+    showSec("board");
+  }
+  else if (d.area) { area = d.area; render(); }
   else if (d.claim) act("chores_claim", { p_role: me.role, p_ids: [d.claim] }, "認領了，到「進行中」看細項");
   else if (d.done) act("chores_complete", { p_role: me.role, p_id: d.done }, "辛苦了！");
   else if (d.release) act("chores_release", { p_id: d.release }, "已放回待認領池");
@@ -779,26 +858,28 @@ $("vBoard").addEventListener("click", (e) => {
     if (el.classList.contains("warn")) act("chores_delete", { p_id: d.del }, "已刪除");
     else { el.classList.add("warn"); el.textContent = "確定刪除？"; setTimeout(() => { el.classList.remove("warn"); el.textContent = "刪除"; }, 3000); }
   }
-  else if (d.thank) { document.querySelector('[data-tab="done"]').click(); $("thankMsg").value = "謝謝你完成「" + d.thank + "」！"; $("thankMsg").dataset.task = d.thank; $("thankMsg").focus(); }
+  else if (d.thank) { showSec("done"); $("thankMsg").value = "謝謝你完成「" + d.thank + "」！"; $("thankMsg").dataset.task = d.thank; $("thankMsg").focus(); }
 });
 $("vBoard").addEventListener("change", (e) => {
   const c = e.target; if (!c.dataset.step) return;
   const t = data.tasks.find((x) => x.id === c.dataset.step); if (t) t.steps[+c.dataset.i].done = c.checked;
   act("chores_step", { p_id: c.dataset.step, p_index: +c.dataset.i, p_done: c.checked });
 });
-$("claimAll").addEventListener("click", () => {
-  const ids = data.tasks.filter((t) => t.status === "open" && (area === "全部" || t.area === area)).map((t) => t.id);
-  if (ids.length) act("chores_claim", { p_role: me.role, p_ids: ids }, "一次認領 " + ids.length + " 項，太帥了");
+function claimMany(ids) { if (ids.length) act("chores_claim", { p_role: me.role, p_ids: ids }, "一次認領 " + ids.length + " 項，太帥了"); }
+$("claimAll").addEventListener("click", () => claimMany(data.tasks.filter((t) => t.status === "open").map((t) => t.id)));
+$("claimArea").addEventListener("click", () => claimMany(data.tasks.filter((t) => t.status === "open" && t.area === area).map((t) => t.id)));
+$("qAdd").addEventListener("click", () => {
+  const title = $("qTitle").value.trim(); if (!title) { toast("先寫家事名稱"); $("qTitle").focus(); return; }
+  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("qArea").value, repeat: "none", steps: [] }] }, "已放進待認領");
+  $("qTitle").value = "";
 });
+$("qTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") $("qAdd").click(); });
 $("thankSend").addEventListener("click", () => {
   const m = $("thankMsg").value.trim(); if (!m) { toast("先寫一句話吧"); return; }
   act("chores_thank", { p_role: me.role, p_message: m, p_task_title: $("thankMsg").dataset.task || null }, "感謝送出了 💛");
   $("thankMsg").value = ""; delete $("thankMsg").dataset.task;
 });
-$("addBigClean").addEventListener("click", () => {
-  act("chores_add", { p_role: me.role, p_tasks: BIG_CLEAN.map((t) => ({ title: t.title, area: t.area, repeat: "none", steps: t.steps.map((s) => ({ text: s, done: false })) })) }, "大掃除清單已放進待認領池");
-  document.querySelector('[data-tab="pool"]').click();
-});
+
 
 /* 設定 */
 $("sCopy").addEventListener("click", () => copy(prettyCode(me.code), "代碼已複製"));
