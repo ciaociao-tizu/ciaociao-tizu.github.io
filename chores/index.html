@@ -2,6 +2,22 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="site-version" content="20261227-2325">
+<script>
+/* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
+(function () {
+  var V = "20261227-2325";
+  try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
+  if (!window.fetch) return;
+  fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+    var m = t.match(/name="site-version" content="([^"]+)"/);
+    if (!m || m[1] === V) { try { sessionStorage.setItem("sv-ok", V); } catch (e) {} return; }
+    try { if (sessionStorage.getItem("sv-try") === m[1]) return; sessionStorage.setItem("sv-try", m[1]); } catch (e) { return; }
+    var u = new URL(location.href); u.searchParams.set("v", m[1]); location.replace(u.toString());
+  }).catch(function () {});
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>家事合作任務板｜鐵定好用</title>
 <meta name="description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
@@ -601,7 +617,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js"></script>
+<script src="config.js?v=20261227-2325"></script>
 <script>
 {
 const AREAS = ["廚房", "客廳", "餐桌", "臥室", "浴廁", "陽台洗衣", "玄關", "兒童房", "採買補貨", "垃圾回收"];
