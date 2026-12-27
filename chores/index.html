@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261227-2325">
+<meta name="site-version" content="20261227-2340">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261227-2325";
+  var V = "20261227-2340";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -363,7 +363,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
           <p class="kicker">快速新增</p>
           <input class="input" id="qTitle" maxlength="60" placeholder="例：洗碗">
           <div class="qrow"><select class="input" id="qArea" aria-label="區域"></select><button class="btn" id="qAdd">新增</button></div>
-          <button class="linkbtn" id="openAdd">＋ 從常見家事挑</button>
+          <button class="linkbtn" id="openAdd">＋ 從 21 件範本家事挑</button>
         </div>
         <div class="card bc">
           <p class="kicker">年底大掃除清單</p>
@@ -451,10 +451,12 @@ textarea.input { min-height: 5rem; resize: vertical; }
   <div class="sheet-bg" data-close></div>
   <div class="sheet" role="dialog" aria-label="新增家事"><div class="wrap">
     <div class="bar" style="margin-top:0"><h2>新增家事</h2><button class="linkbtn" data-close>關閉</button></div>
-    <div class="seg"><button class="on" data-mode="quick">常見家事</button><button data-mode="custom">自己寫</button></div>
+    <div class="seg"><button class="on" data-mode="quick">範本家事</button><button data-mode="custom">自己寫</button></div>
     <div id="mQuick">
-      <div class="presets" id="presetList"></div>
-      <button class="btn full" id="addPresets" style="margin-top:0.9rem">加入勾選的家事</button>
+      <p class="tp-intro">21 件常見家事，勾你家要的就好，不用全部加。</p>
+      <div class="tp-bar"><span id="tpCount">已選 0 項</span><button class="tp-all" id="tpAll">全選</button><button class="tp-all" id="tpNone">清除</button></div>
+      <div id="presetList"></div>
+      <div class="tp-foot"><button class="btn full" id="addPresets">加入勾選的家事</button></div>
     </div>
     <div id="mCustom" class="hide">
       <label class="field"><span>家事名稱</span><input class="input" id="nTitle" maxlength="60" placeholder="例：洗碗"></label>
@@ -602,6 +604,27 @@ h1, h2, h3 { font-weight: 900; }
 #areaList { grid-template-columns: 1fr; }
 @media (min-width: 640px) { #areaList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #tJj > .linkbtn, #tSet > .linkbtn { margin-bottom: 0.6rem; }
+</style><style>
+/* 範本家事勾選清單 */
+.tp-intro { margin: 0.8rem 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+.tp-bar { display: flex; align-items: center; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }
+.tp-bar span { margin-right: auto; font-weight: 700; color: var(--rose-deep); }
+.tp-all { border: 0; border-radius: 999px; padding: 0.35rem 0.9rem; background: var(--cream); color: var(--ink); font-weight: 700; font-size: 0.85rem; box-shadow: 0 4px 10px rgba(52, 35, 31, 0.06); }
+.tp-area { margin-top: 0.9rem; }
+.tp-ah { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; font-weight: 900; font-size: 0.95rem; }
+.tp-ah input, .tp-item input { width: 1.2rem; height: 1.2rem; accent-color: var(--rose-deep); flex: none; }
+.tp-ah small { color: var(--mute); font-weight: 400; }
+.tp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+@media (min-width: 640px) { .tp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tp-item { display: flex; gap: 0.5rem; align-items: flex-start; background: var(--cream); border: 2px solid transparent; border-radius: 1.2rem; padding: 0.65rem 0.7rem; box-shadow: 0 6px 16px rgba(52, 35, 31, 0.06); cursor: pointer; }
+.tp-item:has(input:checked) { border-color: var(--rose-deep); }
+.tp-item b { display: block; font-size: 0.92rem; line-height: 1.35; }
+.tp-item .pill { margin-top: 0.25rem; font-size: 0.7rem; }
+.tp-item small { display: block; margin-top: 0.25rem; color: var(--mute); font-size: 0.72rem; line-height: 1.45; }
+.tp-foot { position: sticky; bottom: 0; padding: 0.8rem 0 0.2rem; background: linear-gradient(transparent, var(--skin) 30%); }
+.start-card { text-align: center; }
+.start-card h3 { margin: 0.2rem 0 0.4rem; }
+.start-card p { margin: 0 0 0.8rem; color: var(--ink-soft); font-size: 0.9rem; }
 
 /* 麻糬頭像圖片 */
 img.mochi, img.av, .rs img { display: block; border-radius: 50%; object-fit: cover; flex: none; }
@@ -617,25 +640,34 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261227-2325"></script>
+<script src="config.js?v=20261227-2340"></script>
 <script>
 {
 const AREAS = ["廚房", "客廳", "餐桌", "臥室", "浴廁", "陽台洗衣", "玄關", "兒童房", "採買補貨", "垃圾回收"];
 const REPEAT = { none: "", daily: "每天", weekly: "每週", monthly: "每月" };
 const ROLE = { mom: "媽媽", dad: "爸爸" };
-const PRESETS = [
-  { title: "洗碗", area: "廚房", repeat: "daily", steps: ["收碗盤", "洗碗", "擦流理台"] },
-  { title: "倒垃圾", area: "垃圾回收", repeat: "daily", steps: ["收各房間垃圾", "分類回收", "拿去倒"] },
-  { title: "掃地拖地", area: "客廳", repeat: "weekly", steps: ["收地上玩具", "掃地或吸地", "拖地"] },
-  { title: "洗衣晾衣", area: "陽台洗衣", repeat: "daily", steps: ["分深淺色", "丟洗衣機", "晾衣服"] },
-  { title: "收衣摺衣", area: "陽台洗衣", repeat: "daily", steps: ["收衣服", "摺好", "放回各自衣櫃"] },
-  { title: "擦餐桌", area: "餐桌", repeat: "daily", steps: [] },
-  { title: "刷浴室", area: "浴廁", repeat: "weekly", steps: ["刷馬桶", "刷地板", "擦鏡子"] },
-  { title: "換床單", area: "臥室", repeat: "monthly", steps: ["拆床單枕套", "洗曬", "鋪新床單"] },
-  { title: "整理玄關鞋子", area: "玄關", repeat: "weekly", steps: [] },
+const PRESETS = [ /* 21 件範本家事：建立家後可全選或部分勾選加入 */
+  { title: "洗碗", area: "廚房", repeat: "daily", steps: ["收碗盤", "洗碗", "擦流理台", "倒廚餘"] },
+  { title: "煮飯備餐", area: "廚房", repeat: "daily", steps: ["想菜單", "洗菜切菜", "煮好上桌"] },
+  { title: "擦瓦斯爐和抽油煙機外殼", area: "廚房", repeat: "weekly", steps: ["噴清潔劑", "擦爐面", "擦外殼"] },
+  { title: "清冰箱", area: "廚房", repeat: "monthly", steps: ["丟過期食物", "擦層板", "分類放回"] },
+  { title: "擦餐桌、收餐具", area: "餐桌", repeat: "daily", steps: ["收碗筷", "擦桌面", "推好椅子"] },
+  { title: "掃地吸地", area: "客廳", repeat: "daily", steps: ["收地上雜物", "掃地或吸地"] },
+  { title: "拖地", area: "客廳", repeat: "weekly", steps: ["掃完再拖", "拖完開窗通風"] },
+  { title: "整理客廳桌面和沙發", area: "客廳", repeat: "daily", steps: ["雜物歸位", "抱枕擺好"] },
+  { title: "整理床鋪", area: "臥室", repeat: "daily", steps: ["摺棉被", "擺好枕頭"] },
+  { title: "換床單被套", area: "臥室", repeat: "monthly", steps: ["拆床單枕套", "洗曬", "鋪新床單"] },
+  { title: "刷馬桶", area: "浴廁", repeat: "weekly", steps: ["倒清潔劑", "刷內側", "擦馬桶座"] },
+  { title: "刷浴室地板和牆面", area: "浴廁", repeat: "weekly", steps: ["刷地板", "刷牆面", "清排水孔頭髮"] },
+  { title: "補衛生紙和洗手乳", area: "浴廁", repeat: "weekly", steps: ["看哪些快用完", "補上"] },
+  { title: "洗衣服", area: "陽台洗衣", repeat: "daily", steps: ["分深淺色", "丟洗衣機", "加洗衣精"] },
+  { title: "晾衣、收衣", area: "陽台洗衣", repeat: "daily", steps: ["晾衣服", "乾了收進來"] },
+  { title: "摺衣服放回衣櫃", area: "陽台洗衣", repeat: "daily", steps: ["摺好", "放回各自衣櫃"] },
+  { title: "整理鞋子和鞋櫃", area: "玄關", repeat: "weekly", steps: ["鞋子歸位", "擦鞋櫃"] },
   { title: "收玩具", area: "兒童房", repeat: "daily", steps: ["分類收進箱子", "書放回書架"] },
-  { title: "補衛生紙和清潔用品", area: "採買補貨", repeat: "weekly", steps: ["看哪些快用完", "下單或去買"] },
-  { title: "準備孩子明天的書包", area: "兒童房", repeat: "daily", steps: ["聯絡簿簽名", "水壺", "換洗衣物"] }
+  { title: "準備孩子明天的書包和衣服", area: "兒童房", repeat: "daily", steps: ["聯絡簿簽名", "水壺", "明天的衣服"] },
+  { title: "採買日用品和食材", area: "採買補貨", repeat: "weekly", steps: ["列清單", "下單或去買", "收好放進冰箱"] },
+  { title: "倒垃圾和資源回收", area: "垃圾回收", repeat: "daily", steps: ["收各房間垃圾", "分類回收", "拿去倒"] }
 ];
 const BIG_CLEAN = [
   { title: "擦窗戶和紗窗", area: "客廳", steps: ["拆紗窗沖洗", "擦玻璃", "擦窗軌"] },
@@ -777,7 +809,7 @@ $("cSubmit").addEventListener("click", async () => {
 $("cCopy").addEventListener("click", () => copy(prettyCode(createdCode), "代碼已複製，記得貼到備忘錄保存"));
 document.querySelectorAll("[data-role]").forEach((b) => b.addEventListener("click", () => {
   me = { code: createdCode, role: b.dataset.role }; store.set("chores.me", me); go("board");
-  toast("歡迎！先從「＋ 新增家事」放幾件家事進來吧");
+  setTimeout(openSheet, 600);
 }));
 
 /* ── 加入 ── */
@@ -880,7 +912,9 @@ function render() {
 
   $("claimAll").classList.toggle("hide", open.length < 2);
   $("claimAll").textContent = "一鍵認領 " + open.length + " 項";
-  $("poolList").innerHTML = open.length ? open.map(taskHtml).join("") : '<div class="empty">待認領是空的，用上面的快速新增或大掃除清單放幾件進來吧。</div>';
+  $("poolList").innerHTML = open.length ? open.map(taskHtml).join("") : (data.tasks.length
+    ? '<div class="empty">待認領是空的，用上面的快速新增或大掃除清單放幾件進來吧。</div>'
+    : '<div class="card start-card"><p class="kicker">第一步</p><h3>從 21 件範本家事挑選</h3><p>勾你家要的就好，可以全選，也可以只選幾件。</p><button class="btn" data-open-tp>挑選範本家事</button></div>');
 
   areaTiles();
   const inArea = data.tasks.filter((t) => t.status !== "done" && t.area === area).sort((a, b) => (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1));
@@ -916,7 +950,8 @@ document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () 
 $("vBoard").addEventListener("click", (e) => {
   const el = e.target.closest("button"); if (!el) return;
   const d = el.dataset;
-  if (d.view) showSec(d.view);
+  if (d.openTp !== undefined) openSheet();
+  else if (d.view) showSec(d.view);
   else if (d.bigclean !== undefined) {
     act("chores_add", { p_role: me.role, p_tasks: BIG_CLEAN.map((t) => ({ title: t.title, area: t.area, repeat: "none", steps: t.steps.map((s) => ({ text: s, done: false })) })) }, "大掃除清單已放進待認領");
     showSec("board");
@@ -967,11 +1002,36 @@ $("leave").addEventListener("click", (e) => {
 
 /* 新增家事 */
 function openSheet() {
-  $("presetList").innerHTML = PRESETS.map((p, i) => '<label><input type="checkbox" data-p="' + i + '">' + esc(p.title) + "<small>" + esc(p.area) + (REPEAT[p.repeat] ? "・" + REPEAT[p.repeat] : "") + "</small></label>").join("");
+  const have = new Set(data.tasks.filter((t) => t.status !== "done").map((t) => t.title));
+  $("presetList").innerHTML = AREAS.filter((a) => PRESETS.some((p) => p.area === a)).map((a) => {
+    const items = PRESETS.map((p, i) => [p, i]).filter(([p]) => p.area === a);
+    return '<div class="tp-area"><label class="tp-ah"><input type="checkbox" data-parea="' + esc(a) + '">' + esc(a) + "<small>" + items.length + " 項</small></label><div class=\"tp-grid\">" +
+      items.map(([p, i]) => '<label class="tp-item"><input type="checkbox" data-p="' + i + '" data-a="' + esc(a) + '"><span><b>' + esc(p.title) + "</b>" +
+        (REPEAT[p.repeat] ? '<span class="pill">🔁 ' + REPEAT[p.repeat] + "</span>" : "") +
+        "<small>" + esc(p.steps.join("、")) + (have.has(p.title) ? "<br>（已在任務板上）" : "") + "</small></span></label>").join("") + "</div></div>";
+  }).join("");
+  tpSync();
   $("nArea").innerHTML = AREAS.map((a) => "<option>" + esc(a) + "</option>").join("");
   $("sheetErr").textContent = ""; $("sheet").classList.remove("hide");
 }
 const closeSheet = () => $("sheet").classList.add("hide");
+function tpSync() {
+  const n = document.querySelectorAll("[data-p]:checked").length;
+  $("tpCount").textContent = "已選 " + n + " 項";
+  $("addPresets").textContent = n ? "加入勾選的 " + n + " 項" : "加入勾選的家事";
+  document.querySelectorAll("[data-parea]").forEach((h) => {
+    const box = [...document.querySelectorAll('[data-a="' + h.dataset.parea + '"]')];
+    const c = box.filter((x) => x.checked).length;
+    h.checked = c === box.length; h.indeterminate = c > 0 && c < box.length;
+  });
+}
+$("presetList").addEventListener("change", (e) => {
+  const h = e.target.dataset.parea;
+  if (h) document.querySelectorAll('[data-a="' + h + '"]').forEach((x) => (x.checked = e.target.checked));
+  tpSync();
+});
+$("tpAll").addEventListener("click", () => { document.querySelectorAll("[data-p]").forEach((x) => (x.checked = true)); tpSync(); });
+$("tpNone").addEventListener("click", () => { document.querySelectorAll("[data-p]").forEach((x) => (x.checked = false)); tpSync(); });
 $("openAdd").addEventListener("click", openSheet);
 $("sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
 document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
@@ -982,7 +1042,7 @@ $("addPresets").addEventListener("click", () => {
   const picked = [...document.querySelectorAll("[data-p]:checked")].map((c) => PRESETS[+c.dataset.p]);
   if (!picked.length) { $("sheetErr").textContent = "先勾選要加入的家事。"; return; }
   closeSheet();
-  act("chores_add", { p_role: me.role, p_tasks: picked.map((p) => ({ title: p.title, area: p.area, repeat: p.repeat, steps: p.steps.map((s) => ({ text: s, done: false })) })) }, "已放進待認領池");
+  act("chores_add", { p_role: me.role, p_tasks: picked.map((p) => ({ title: p.title, area: p.area, repeat: p.repeat, steps: p.steps.map((s) => ({ text: s, done: false })) })) }, "已加入 " + picked.length + " 項到待認領");
 });
 $("addCustom").addEventListener("click", () => {
   const title = $("nTitle").value.trim();
