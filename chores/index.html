@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261227-2340">
+<meta name="site-version" content="20261227-2345">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261227-2340";
+  var V = "20261227-2345";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -258,6 +258,7 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <a class="btn ghost" id="cMail" href="#">開啟郵件程式，寄給自己備份</a>
     </div>
     <p class="note">請務必先複製或寄給自己保存。代碼只會顯示這一次，我們沒有存原始代碼，弄丟了就找不回來。另一半要用這組代碼加入。</p>
+    <button class="btn ghost full" id="cInvite" style="margin-top:0.8rem">一鍵複製邀請內文給另一半</button>
     <h3 style="margin-top:1.4rem">你是？</h3>
     <div class="roles">
       <button class="role" data-role="mom"><img class="mochi" src="chore-board-mom-mochi.png" alt="">媽媽</button>
@@ -358,6 +359,12 @@ textarea.input { min-height: 5rem; resize: vertical; }
 
   <main class="wrap board">
     <section id="tBoard">
+      <div class="card inv" id="invCard">
+        <div class="inv-top"><p class="kicker" id="invKicker">邀請爸爸加入</p><button class="linkbtn inv-x" id="invHide">收起</button></div>
+        <pre class="inv-text" id="invText"></pre>
+        <button class="btn full" id="invCopy">一鍵複製邀請內文</button>
+      </div>
+      <button class="linkbtn inv-show hide" id="invShow">＋ 邀請另一半加入</button>
       <div class="duo2">
         <div class="card qa">
           <p class="kicker">快速新增</p>
@@ -606,6 +613,13 @@ h1, h2, h3 { font-weight: 900; }
 #tJj > .linkbtn, #tSet > .linkbtn { margin-bottom: 0.6rem; }
 </style><style>
 /* 範本家事勾選清單 */
+
+.inv { margin-bottom: 0.9rem; }
+.inv-top { display: flex; align-items: center; justify-content: space-between; }
+.inv-x { font-size: 0.85rem; padding: 0; }
+.inv-text { margin: 0.4rem 0 0.8rem; padding: 0.8rem 0.9rem; background: var(--skin); border-radius: 1rem; white-space: pre-wrap; word-break: break-word; font: 0.86rem/1.7 var(--sans); color: var(--ink); max-height: 13rem; overflow-y: auto; }
+.inv-show { display: block; margin: 0 0 0.6rem; }
+.sheet.first { max-height: 96vh; }
 .tp-intro { margin: 0.8rem 0 0; color: var(--ink-soft); font-size: 0.9rem; }
 .tp-bar { display: flex; align-items: center; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }
 .tp-bar span { margin-right: auto; font-weight: 700; color: var(--rose-deep); }
@@ -640,7 +654,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261227-2340"></script>
+<script src="config.js?v=20261227-2345"></script>
 <script>
 {
 const AREAS = ["廚房", "客廳", "餐桌", "臥室", "浴廁", "陽台洗衣", "玄關", "兒童房", "採買補貨", "垃圾回收"];
@@ -764,7 +778,7 @@ const api = (fn, args) => (REMOTE ? rpc(fn, args) : local.call(fn, args));
 /* ── 狀態 ── */
 let me = store.get("chores.me", null); // { code, role }
 let data = { tasks: [], thanks: [] };
-let tab = "pool", area = "全部", pendingRole = null, createdCode = "";
+let tab = "pool", area = "全部", pendingRole = null, createdCode = "", firstRun = false;
 
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2200); }
 async function copy(text, okMsg) {
@@ -809,7 +823,7 @@ $("cSubmit").addEventListener("click", async () => {
 $("cCopy").addEventListener("click", () => copy(prettyCode(createdCode), "代碼已複製，記得貼到備忘錄保存"));
 document.querySelectorAll("[data-role]").forEach((b) => b.addEventListener("click", () => {
   me = { code: createdCode, role: b.dataset.role }; store.set("chores.me", me); go("board");
-  setTimeout(openSheet, 600);
+  firstRun = true;
 }));
 
 /* ── 加入 ── */
@@ -831,6 +845,7 @@ $("jSubmit").addEventListener("click", async () => {
 function renderMe() {
   if (!me) return;
   $("qArea").innerHTML = AREAS.map((a) => "<option>" + esc(a) + "</option>").join("");
+  renderInvite();
   $("sCode").textContent = prettyCode(me.code);
   $("sMail").href = mailHref(me.code, "");
   $("thankTo").textContent = "寫給" + ROLE[other()];
@@ -845,6 +860,9 @@ async function refresh(quiet) {
     data = await api("chores_list", { p_code: me.code });
     lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
     render();
+    if (firstRun || (!data.tasks.length && !store.get("chores.tpShown." + me.code, false))) {
+      firstRun = false; store.set("chores.tpShown." + me.code, true); openSheet(true);
+    }
   } catch (err) {
     if (err.message === "bad_code") { store.del("chores.me"); me = null; toast("這組代碼已失效，請重新加入"); go("home"); return; }
     if (!quiet) toast(errText(err));
@@ -990,7 +1008,7 @@ $("thankSend").addEventListener("click", () => {
 
 /* 設定 */
 $("sCopy").addEventListener("click", () => copy(prettyCode(me.code), "代碼已複製"));
-$("sInvite").addEventListener("click", () => copy("我們家的家事任務板，一起互相 cover 吧！\n打開：" + location.origin + location.pathname + "\n選「用代碼加入」，代碼：" + prettyCode(me.code), "邀請訊息已複製，貼給另一半吧"));
+$("sInvite").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給另一半吧"));
 document.querySelectorAll("[data-srole]").forEach((b) => b.addEventListener("click", () => {
   me.role = b.dataset.srole; store.set("chores.me", me); renderMe(); render(); toast("已切換為" + ROLE[me.role]);
 }));
@@ -1001,7 +1019,8 @@ $("leave").addEventListener("click", (e) => {
 });
 
 /* 新增家事 */
-function openSheet() {
+function openSheet(first) {
+  document.querySelector(".sheet").classList.toggle("first", first === true);
   const have = new Set(data.tasks.filter((t) => t.status !== "done").map((t) => t.title));
   $("presetList").innerHTML = AREAS.filter((a) => PRESETS.some((p) => p.area === a)).map((a) => {
     const items = PRESETS.map((p, i) => [p, i]).filter(([p]) => p.area === a);
@@ -1058,6 +1077,30 @@ document.querySelectorAll("[data-os]").forEach((b) => b.addEventListener("click"
   document.querySelectorAll("[data-os]").forEach((x) => x.classList.toggle("on", x === b));
   $("osIos").classList.toggle("hide", b.dataset.os !== "ios"); $("osAndroid").classList.toggle("hide", b.dataset.os !== "android");
 }));
+
+/* 邀請另一半：一鍵複製整段（說明、連結、家庭代碼、加入步驟） */
+function inviteText(code, role) {
+  const to = role === "dad" ? "媽媽" : "爸爸";
+  return "我們家的家事合作任務板 🏠\n" +
+    "家事不是為了追求公平，而是互相 cover。家事都寫在任務板上，看到能做的就自己認領，做完打勾就好，不用再等誰交代。\n\n" +
+    "加入步驟：\n" +
+    "1. 打開任務板：" + location.origin + location.pathname + "\n" +
+    "2. 按「另一半已經建立了，用代碼加入」\n" +
+    "3. 輸入家庭代碼：" + prettyCode(code) + "\n" +
+    "4. 選「" + to + "」，就能看到我們家的任務板\n\n" +
+    "建議用 Safari 或 Chrome 打開，再「加入主畫面」，以後點圖示就能直接進來。";
+}
+function renderInvite() {
+  if (!me) return;
+  $("invKicker").textContent = "邀請" + (me.role === "dad" ? "媽媽" : "爸爸") + "加入";
+  $("invText").textContent = inviteText(me.code, me.role);
+  const hidden = store.get("chores.invHidden", false);
+  $("invCard").classList.toggle("hide", hidden); $("invShow").classList.toggle("hide", !hidden);
+}
+$("invCopy").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給" + (me.role === "dad" ? "媽媽" : "爸爸") + "吧"));
+$("invHide").addEventListener("click", () => { store.set("chores.invHidden", true); renderInvite(); });
+$("invShow").addEventListener("click", () => { store.set("chores.invHidden", false); renderInvite(); });
+$("cInvite").addEventListener("click", () => copy(inviteText(createdCode, "mom"), "邀請內文已複製，貼給另一半吧"));
 
 /* 自動同步：畫面在前景時每 15 秒更新一次 */
 setInterval(() => { if (me && !document.hidden && !$("vBoard").classList.contains("hide")) refresh(true); }, 15000);
