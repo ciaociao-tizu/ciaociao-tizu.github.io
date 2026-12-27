@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261227-2355">
+<meta name="site-version" content="20261228-0005">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261227-2355";
+  var V = "20261228-0005";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -374,7 +374,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         </div>
         <div class="card bc">
           <p class="kicker">年底大掃除清單</p>
-          <h3>7 項，挑要的放進待認領</h3>
+          <h3>10 項，挑要的放進待認領</h3>
           <p class="muted bci"></p>
           <button class="btn full" data-bigclean>挑選大掃除</button>
         </div>
@@ -419,7 +419,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
       </div>
       <div class="card" style="margin-top:1rem">
         <p class="kicker">大掃除清單</p>
-        <h3>年底大掃除 7 項，挑要的放進待認領</h3>
+        <h3>年底大掃除 10 項，平常掃不到的地方</h3>
         <p class="muted bci"></p>
         <button class="btn full" data-bigclean>挑選大掃除清單</button>
       </div>
@@ -461,7 +461,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <div class="bar" style="margin-top:0"><h2>新增家事</h2><button class="linkbtn" data-close>關閉</button></div>
     <div class="seg"><button class="on" data-mode="quick">範本家事</button><button data-mode="custom">自己寫</button></div>
     <div id="mQuick">
-      <p class="tp-intro">A 日常 21 件、B 年底大掃除 7 件，勾你家要的就好，不用全部加。</p>
+      <p class="tp-intro">A 日常 21 件、B 年底大掃除 10 件，勾你家要的就好，不用全部加。</p>
       <div class="tp-bar"><span id="tpCount">已選 0 項</span><button class="tp-all" id="tpAll">全選</button><button class="tp-all" id="tpNone">清除</button></div>
       <div id="presetList"></div>
       <div class="tp-foot"><button class="btn full" id="addPresets">加入勾選的家事</button></div>
@@ -666,7 +666,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261227-2355"></script>
+<script src="config.js?v=20261228-0005"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -700,14 +700,17 @@ const TPL_A = [ /* A 日常 21 件：名稱／區域／每 N 天／第幾天開�
   { title: "買菜補食材", area: "採買補貨", days: 7, start: 2, steps: [] },
   { title: "檢查燈泡和電池", area: "其他", days: 30, start: 18, steps: [] },
 ];
-const TPL_B = [ /* B 年底大掃除 7 件，一次性（原版清單） */
-  { title: "廚房油污大掃除", area: "廚房", days: 0, start: 0, steps: ["瓦斯爐油污｜濃縮萬用家事皂", "抽油煙機表面油漬", "櫥櫃門與把手", "檯面與牆面擦拭"] },
-  { title: "水槽水垢", area: "廚房", days: 0, start: 0, steps: ["水槽水垢｜速效除垢慕斯", "水龍頭水垢", "濾水籃與排水口周邊"] },
-  { title: "浴室水垢", area: "浴室", days: 0, start: 0, steps: ["水龍頭與蓮蓬頭水垢｜速效除垢慕斯", "鏡子水垢", "洗手檯", "乾濕分離玻璃水垢"] },
-  { title: "矽利康除黴", area: "浴室", days: 0, start: 0, steps: ["矽利康黴斑｜速效除黴凝膠敷10–30分鐘", "牆角接縫黴斑", "靜置後沖淨擦乾（不要跟除垢慕斯混用）"] },
-  { title: "客廳日常大掃除", area: "客廳", days: 0, start: 0, steps: ["桌面擦拭｜家事皂稀釋", "地板擦拭｜家事皂稀釋", "沙發周邊灰塵", "遙控器與開關面板"] },
-  { title: "玩具與門把", area: "客廳", days: 0, start: 0, steps: ["玩具噴剋菌液後擦乾", "門把噴剋菌液後擦乾", "電燈開關噴剋菌液後擦乾"] },
-  { title: "洗碗與食器", area: "廚房", days: 0, start: 0, steps: ["碗盤餐具｜食器清潔皂", "奶瓶與水壺", "蔬果清洗"] },
+const TPL_B = [ /* B 年底大掃除 10 件：平常掃不到的地方，一次性 */
+  { title: "冰箱後面與底下", area: "廚房", days: 0, start: 0, steps: ["拔插頭、把冰箱拉出來", "吸掉散熱網和地上的灰塵", "地板擦拭｜濃縮萬用家事皂稀釋", "推回原位、插回插頭"] },
+  { title: "沙發底下與後面", area: "客廳", days: 0, start: 0, steps: ["移開沙發或用扁吸頭", "吸出灰塵與掉落的小東西", "地板擦拭｜濃縮萬用家事皂稀釋"] },
+  { title: "櫃子上面灰塵", area: "客廳", days: 0, start: 0, steps: ["先用乾抹布或除塵撢帶走灰塵", "油膩處擦拭｜濃縮萬用家事皂稀釋", "最後擦乾"] },
+  { title: "窗溝與紗窗", area: "客廳", days: 0, start: 0, steps: ["吸掉窗溝灰塵與沙土", "窗溝刷洗｜濃縮萬用家事皂稀釋", "窗溝黴斑｜速效除黴凝膠", "拆紗窗沖洗、擦乾裝回"] },
+  { title: "排油煙機裡面", area: "廚房", days: 0, start: 0, steps: ["關電源，拆下濾網與油杯", "濾網浸泡刷洗｜濃縮萬用家事皂", "機體內部油垢擦拭｜濃縮萬用家事皂", "擦乾後裝回"] },
+  { title: "冷氣出風口與濾網深處", area: "臥室", days: 0, start: 0, steps: ["關電源，拆下濾網", "濾網沖洗、陰乾", "出風口葉片擦拭｜剋菌液", "裝回濾網"] },
+  { title: "床底下", area: "臥室", days: 0, start: 0, steps: ["移出床底收納物", "吸地", "地板擦拭｜濃縮萬用家事皂稀釋", "收納物分類放回"] },
+  { title: "門框與櫃門上面", area: "其他", days: 0, start: 0, steps: ["用除塵撢帶走上緣灰塵", "擦拭｜濃縮萬用家事皂稀釋", "門把噴剋菌液後擦乾"] },
+  { title: "牆角天花板蜘蛛網", area: "其他", days: 0, start: 0, steps: ["長柄除塵撢掃牆角與天花板", "燈具周邊一起掃", "掉落的灰塵吸乾淨"] },
+  { title: "鞋櫃深處", area: "玄關", days: 0, start: 0, steps: ["鞋子全部拿出來", "吸掉沙土", "層板擦拭｜濃縮萬用家事皂稀釋", "角落黴斑｜速效除黴凝膠", "晾乾再放回鞋子"] },
 ];
 const TPLS = [{ key: "A", name: "A 日常家事", list: TPL_A }, { key: "B", name: "B 年底大掃除（一次性）", list: TPL_B }];
 
@@ -949,7 +952,7 @@ function render() {
   $("claimAll").textContent = "一鍵認領 " + open.length + " 項";
   $("poolList").innerHTML = open.length ? open.map(taskHtml).join("") : (data.tasks.length
     ? '<div class="empty">今天沒有待認領的家事了，辛苦了！</div>'
-    : '<div class="card start-card"><p class="kicker">第一步</p><h3>從範本家事挑選</h3><p>日常 21 件、年底大掃除 7 件，勾你家要的就好。</p><button class="btn" data-open-tp>挑選範本家事</button></div>');
+    : '<div class="card start-card"><p class="kicker">第一步</p><h3>從範本家事挑選</h3><p>日常 21 件、年底大掃除 10 件，勾你家要的就好。</p><button class="btn" data-open-tp>挑選範本家事</button></div>');
   $("laterWrap").classList.toggle("hide", !later.length);
   $("laterN").textContent = later.length;
   $("laterList").innerHTML = later.map((t) => '<li><span><b>' + esc(t.title) + '</b><small>' + esc(t.area) + (everyText(t) ? "・" + everyText(t) : "") + "</small></span><em>" + mdText(t.due_on) + '</em><button class="btn small ghost" data-claim="' + esc(t.id) + '">提早做</button></li>').join("");
