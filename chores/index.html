@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261229-1420">
+<meta name="site-version" content="20261229-1430">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261229-1420";
+  var V = "20261229-1430";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -192,8 +192,8 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <div class="lp-pain"><span class="lp-emo" aria-hidden="true">📅</span><div><b>連爸爸的行程都要媽媽排</b><p>腦袋已經要記太多事，不想再幫他安排</p></div></div>
     </div>
     <div class="lp-shots">
-      <figure><img src="preview-board.jpg?v=20261229-1420" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
-      <figure><img src="preview-done.jpg?v=20261229-1420" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
+      <figure><img src="preview-board.jpg?v=20261229-1430" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
+      <figure><img src="preview-done.jpg?v=20261229-1430" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
     </div>
     <div class="lp-core">
       <h3>最重要的不是公平，<br>而是彼此互相 cover、互相支援。</h3>
@@ -823,19 +823,19 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261229-1420"></script>
+<script src="config.js?v=20261229-1430"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
 const gapOf = (t) => t.repeat_days || { daily: 1, weekly: 7, monthly: 30 }[t.repeat] || 0; /* 每幾天一次，0 = 一次性 */
 const everyText = (t) => { const g = gapOf(t); return { 0: "一次性", 1: "每天", 7: "每週", 30: "每月" }[g] || "每 " + g + " 天"; };
 /* 待認領分區：1 今天一定要做完、2 這週要做完、3 不急、4 每天的家事但今天那次已經做過（下次再出現） */
+/* 分區只看頻率；due_on 只用來判斷週期家事「下次還沒到」→ 4 = 還沒到期的家事 */
 function zoneOf(t) {
-  const g = gapOf(t), today = todayStr();
-  if (t.due_on && t.due_on <= today) return 1;
-  if (g === 1) return t.due_on ? 4 : 1;
+  const g = gapOf(t);
+  if (g && t.due_on && t.due_on > todayStr()) return 4;
+  if (g === 1) return 1;
   if (g >= 2 && g <= 7) return 2;
-  if (t.due_on && t.due_on <= addDays(7)) return 2;
   return 3;
 }
 const isLate = (t) => !!t.due_on && t.due_on < todayStr();
