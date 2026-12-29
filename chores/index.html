@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261228-0015">
+<meta name="site-version" content="20261229-1126">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261228-0015";
+  var V = "20261229-1126";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -119,7 +119,13 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 .lp-faces img { width: clamp(6.5rem, 30vw, 8.5rem); height: clamp(6.5rem, 30vw, 8.5rem); border-radius: 50%; border: 0.55rem solid #EBCACA; box-sizing: content-box; background: #EBCACA; }
 .lp-hero h1 { font-family: var(--sans); font-weight: 900; color: var(--title); font-size: clamp(2.3rem, 10.5vw, 3.4rem); letter-spacing: 0.04em; line-height: 1.2; }
 .lp-hero .lp-sub { margin: 0.9rem 0 1.4rem; color: #F7E6DE; font-size: clamp(0.95rem, 4.2vw, 1.1rem); }
-.lp-jj { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.8rem; border-radius: 999px; background: var(--cream); color: var(--latte); font-weight: 700; font-size: clamp(1rem, 4.6vw, 1.2rem); text-decoration: none; box-shadow: 0 8px 18px rgba(52, 35, 31, 0.18); }
+.lp-hero-cta { display: grid; justify-items: center; gap: 0.9rem; }
+.lp-hero-cta .lp-b1 { width: min(100%, 21rem); min-height: 3.6rem; border-radius: 999px; font-weight: 900; font-size: clamp(1.1rem, 5vw, 1.3rem); letter-spacing: 0.04em; }
+.lp-jj { display: inline-flex; align-items: center; padding: 0.4rem 1.1rem; border-radius: 999px; background: var(--cream); color: var(--latte); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+.lp-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1.1rem 0 0; }
+.lp-shots figure { margin: 0; }
+.lp-shots img { display: block; width: 100%; height: auto; border-radius: 1.4rem; border: 0.3rem solid var(--cream); box-shadow: 0 10px 26px rgba(52, 35, 31, 0.12); }
+.lp-shots figcaption { margin-top: 0.5rem; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
 .lp-sec { margin-top: 2.2rem; }
 .lp-h2 { text-align: center; font-family: var(--sans); font-weight: 900; font-size: clamp(0.9rem, calc((100vw - 2.6rem) / 14.6), 2.2rem); white-space: nowrap; letter-spacing: 0; line-height: 1.35; margin: 0 0 1.3rem; color: var(--ink); }
 .lp-pains { display: grid; gap: 0.9rem; }
@@ -164,6 +170,7 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 .lp-url { margin-top: 0.7rem; background: var(--cream); border-radius: 1rem; padding: 0.7rem 0.9rem; font-size: 0.85rem; word-break: break-all; color: var(--ink-soft); }
 .lp-copy { width: 100%; margin-top: 0.7rem; min-height: 3rem; border: 0; border-radius: 999px; background: var(--latte); color: #FFF7EC; font-weight: 900; font-size: 1.05rem; }
 .lp-priv p { line-height: 1.9; }
+.lp-adv .lp-cta { margin-top: 1rem; }
 </style>
 <main id="vHome" class="lp hide">
   <header class="lp-hero"><div class="wrap">
@@ -171,7 +178,10 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
     <div class="lp-faces"><img src="chore-board-mom-mochi.png" alt="媽媽"><img src="chore-board-dad-mochi.png" alt="爸爸"></div>
     <h1>家事合作任務板</h1>
     <p class="lp-sub">洗碗、掃地、倒垃圾，就覺得做了很多家事？</p>
-    <a class="lp-jj" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener"><span aria-hidden="true">🧽</span>淨淨團購 12/28–1/4</a>
+    <div class="lp-hero-cta">
+      <button class="lp-b1" data-go="create">免費建立我家</button>
+      <a class="lp-jj" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener" data-jj-btn="🧽 淨淨團購 {期間}">🧽 淨淨團購</a>
+    </div>
   </div></header>
 
   <section class="wrap lp-sec">
@@ -180,6 +190,10 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <div class="lp-pain"><span class="lp-emo" aria-hidden="true">🍽️</span><div><b>「我有洗碗、掃地、倒垃圾啊」</b><p>做完這三件，就覺得自己做了很多家事</p></div></div>
       <div class="lp-pain"><span class="lp-emo" aria-hidden="true">🧠</span><div><b>隱形勞務都在媽媽腦袋</b><p>記得、交代、監督、驗收善後，全是媽媽在扛</p></div></div>
       <div class="lp-pain"><span class="lp-emo" aria-hidden="true">📅</span><div><b>連爸爸的行程都要媽媽排</b><p>腦袋已經要記太多事，不想再幫他安排</p></div></div>
+    </div>
+    <div class="lp-shots">
+      <figure><img src="preview-board.jpg?v=20261229-1126" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
+      <figure><img src="preview-done.jpg?v=20261229-1126" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
     </div>
     <div class="lp-core">
       <h3>最重要的不是公平，<br>而是彼此互相 cover、互相支援。</h3>
@@ -195,28 +209,34 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
     <div class="lp-cta">
       <button class="lp-b1" data-go="create">我也要建立我的家！</button>
       <button class="lp-b2" data-go="join">另一半已經建立了，用代碼加入</button>
-      <a class="lp-b3" href="https://muse.ai/s/jia-ting-jia-shi-gong-bu-lan-xoe71yfkxwpsxi/jTsIfwaByVxOJ2mRzqfsd_naJRzPiqaqh347Auyuw68" target="_blank" rel="noopener">我要用自己的 Muse 建立任務板</a>
     </div>
+
+    <div class="lp-card">
+      <h3>📌 釘到桌面，點圖示直接進</h3>
+      <p>釘好之後桌面會有一個圖示，點了直接進任務板， 不用每次找連結。</p>
+      <div class="lp-os"><button class="on" data-os="ios">🍎 iPhone</button><button data-os="android">🤖 Android</button></div>
+      <div class="lp-steps" id="osIos">
+        <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🧭</span><b>用 Safari 打開</b><small>不要在 IG / LINE 裡面開</small></div>
+        <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⬆️</span><b>按分享按鈕</b><small>Safari 底部方框加箭頭那顆</small></div>
+        <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加入主畫面</b><small>往下滑找到它，再按「加入」</small></div>
+      </div>
+      <div class="lp-steps hide" id="osAndroid">
+        <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🌐</span><b>用 Chrome 打開</b><small>不要在 IG / LINE 裡面開</small></div>
+        <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⋮</span><b>按右上角選單</b><small>Chrome 右上角三個點那顆</small></div>
+        <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加到主畫面</b><small>選「加到主畫面」，再按「新增」</small></div>
+      </div>
+    </div>
+
+    <div class="lp-card lp-adv">
+      <h3>進階：想自己客製功能？</h3>
+      <div class="lp-cta">
+      <a class="lp-b3" href="https://muse.ai/s/jia-ting-jia-shi-gong-bu-lan-xoe71yfkxwpsxi/jTsIfwaByVxOJ2mRzqfsd_naJRzPiqaqh347Auyuw68" target="_blank" rel="noopener">我要用自己的 Muse 建立任務板</a>
+      </div>
     <div class="lp-dash">
       <b>自己建立的好處</b>
       <ul><li>另一半指派任務或是留言鼓勵的時候可以收到通知</li><li>可以自己更改任何網站內的功能</li></ul>
       <p class="lp-muse">註冊 Muse 時填推薦代碼 <span class="code-ref">RW7L0K</span></p>
     </div>
-
-    <div class="lp-card">
-      <h3>📌 釘到桌面，點圖示直接進</h3>
-      <p>釘好之後桌面會有一個圖示，點了直接進任務板， 不用每次找連結，也不用先開 Muse。</p>
-      <div class="lp-os"><button class="on" data-os="ios">🍎 iPhone</button><button data-os="android">🤖 Android</button></div>
-      <div class="lp-steps" id="osIos">
-        <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🧭</span><b>用 Safari 打開</b><small>不要在 Muse / IG / LINE 裡面開</small></div>
-        <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⬆️</span><b>按分享按鈕</b><small>Safari 底部方框加箭頭那顆</small></div>
-        <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加入主畫面</b><small>往下滑找到它，再按「加入」</small></div>
-      </div>
-      <div class="lp-steps hide" id="osAndroid">
-        <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🌐</span><b>用 Chrome 打開</b><small>不要在 Muse / IG / LINE 裡面開</small></div>
-        <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⋮</span><b>按右上角選單</b><small>Chrome 右上角三個點那顆</small></div>
-        <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加到主畫面</b><small>選「加到主畫面」，再按「新增」</small></div>
-      </div>
     </div>
 
     <div class="lp-card lp-priv">
@@ -258,12 +278,14 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <a class="btn ghost" id="cMail" href="#">開啟郵件程式，寄給自己備份</a>
     </div>
     <p class="note">請務必先複製或寄給自己保存。代碼只會顯示這一次，我們沒有存原始代碼，弄丟了就找不回來。另一半要用這組代碼加入。</p>
-    <button class="btn ghost full" id="cInvite" style="margin-top:0.8rem">一鍵複製邀請內文給另一半</button>
     <h3 style="margin-top:1.4rem">你是？</h3>
     <div class="roles">
       <button class="role" data-role="mom"><img class="mochi" src="chore-board-mom-mochi.png" alt="">媽媽</button>
       <button class="role" data-role="dad"><img class="mochi" src="chore-board-dad-mochi.png" alt="">爸爸</button>
     </div>
+    <button class="btn ghost full" id="cInvite" style="margin-top:1rem" disabled>先選你是媽媽還是爸爸</button>
+    <p class="inv-note">拿到這個連結的人都能加入你們家，請只傳給另一半。</p>
+    <button class="btn full" id="cEnter" style="margin-top:0.8rem" disabled>進入任務板</button>
   </div>
 </div></main>
 
@@ -271,7 +293,8 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
   <div class="top"><button class="linkbtn" data-go="home">← 返回</button></div>
   <div class="card">
     <p class="kicker">用代碼加入</p>
-    <h2>輸入另一半給你的代碼</h2>
+    <h2 id="jHead">輸入另一半給你的代碼</h2>
+    <p class="note hide" id="jHint"></p>
     <label class="field"><span>16 碼家庭代碼</span><input class="input" id="jCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：ABCD EFGH JKLM NPQR" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:0.08em"></label>
     <h3 style="margin-top:0.6rem">你是？</h3>
     <div class="roles">
@@ -346,16 +369,12 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <div class="btop"><a class="back" href="../">← 鐵定好用</a><span class="sync" id="syncLabel"></span><button class="gear" data-view="set">設定</button></div>
     <h1>家事合作任務板</h1>
     <p class="sub">自己看、自己認領，做完打勾就好。</p>
-    <div class="rswitch" role="group" aria-label="切換身分">
-      <button class="rs" data-srole="mom"><img class="mochi" src="chore-board-mom-mochi.png" alt="">媽媽</button>
-      <button class="rs" data-srole="dad"><img class="mochi" src="chore-board-dad-mochi.png" alt="">爸爸</button>
-    </div>
     <div class="caps">
       <span class="cap"><b id="kDue">0</b>今天到期</span>
       <span class="cap"><b id="nPool">0</b>待認領</span>
       <span class="cap"><b id="kToday">0</b>今天完成</span>
     </div>
-    <button class="cap jjcap" data-view="jj">淨淨團購 12/28-1/4 →</button>
+    <button class="cap jjcap" data-view="jj" id="jjCap">淨淨團購 →</button>
     <nav class="tabs" role="tablist">
       <button class="tab on" data-tab="board">看板</button>
       <button class="tab" data-tab="area">依區域</button>
@@ -369,6 +388,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <div class="inv-top"><p class="kicker" id="invKicker">邀請爸爸加入</p><button class="linkbtn inv-x" id="invHide">收起</button></div>
         <pre class="inv-text" id="invText"></pre>
         <button class="btn full" id="invCopy">一鍵複製邀請內文</button>
+        <p class="inv-note">拿到這個連結的人都能加入你們家，請只傳給另一半。</p>
       </div>
       <button class="linkbtn inv-show hide" id="invShow">＋ 邀請另一半加入</button>
       <div class="duo2">
@@ -397,18 +417,19 @@ textarea.input { min-height: 5rem; resize: vertical; }
       <div class="list" id="areaList"></div>
     </section>
     <section id="tDone" class="hide">
-      <p class="kicker">這週的成果</p>
-      <h2 id="weekTitle">這週一起完成了 0 件</h2>
-      <div class="stats" style="margin-top:0.8rem">
-        <div class="stat"><img class="mochi" src="chore-board-mom-mochi.png" alt=""><div><b id="sMom">0</b><br><span>媽媽完成</span></div></div>
-        <div class="stat"><img class="mochi" src="chore-board-dad-mochi.png" alt=""><div><b id="sDad">0</b><br><span>爸爸完成</span></div></div>
-      </div>
+      <div class="card weekcard"><p class="kicker">這週的成果</p><h2 id="weekTitle">這週一起完成了 0 件</h2></div>
       <div class="h3row"><h3>感謝留言板</h3></div>
       <div class="card">
         <label class="field" style="margin-top:0"><span id="thankTo">寫給另一半</span><textarea class="input" id="thankMsg" maxlength="200" placeholder="謝謝你今天洗碗，我可以早點陪孩子睡覺。"></textarea></label>
         <button class="btn full" id="thankSend">送出感謝</button>
       </div>
       <div class="list" id="thankList" style="margin-top:0.8rem"></div>
+      <details class="later each"><summary>看媽媽、爸爸各完成幾件</summary>
+      <div class="stats">
+        <div class="stat"><img class="mochi" src="chore-board-mom-mochi.png" alt=""><div><b id="sMom">0</b><br><span>媽媽完成</span></div></div>
+        <div class="stat"><img class="mochi" src="chore-board-dad-mochi.png" alt=""><div><b id="sDad">0</b><br><span>爸爸完成</span></div></div>
+      </div>
+      </details>
       <div class="h3row"><h3>最近完成</h3></div>
       <div class="list" id="doneList"></div>
     </section>
@@ -419,8 +440,8 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <div class="in">
           <p class="kicker">淨淨專區</p>
           <h2>淨淨｜大掃除好幫手</h2>
-          <p class="muted">洗碗、掃地、浴室、廚房油汙，用對工具家事快一半，誰認領都輕鬆。團購期間 12/28–1/4。</p>
-          <a class="btn full" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener">去看淨淨團購</a>
+          <p class="muted">洗碗、掃地、浴室、廚房油汙，用對工具家事快一半，誰認領都輕鬆。<span id="jjWhen"></span></p>
+          <a class="btn full" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener" data-jj-btn="去看淨淨團購">去看淨淨團購</a>
         </div>
       </div>
       <div class="card" style="margin-top:1rem">
@@ -438,6 +459,16 @@ textarea.input { min-height: 5rem; resize: vertical; }
           <div class="codebox" id="sCode"></div>
           <div class="row"><button class="btn" id="sCopy">一鍵複製</button><a class="btn ghost" id="sMail" href="#">寄給自己</a></div>
           <button class="btn ghost full" id="sInvite" style="margin-top:0.6rem">複製邀請訊息給另一半</button>
+          <p class="inv-note">拿到這個連結的人都能加入你們家，請只傳給另一半。</p>
+        </div>
+        <div class="card">
+          <p class="kicker">這支手機是誰在用</p>
+          <div>
+          <div class="rswitch" role="group" aria-label="切換身分">
+            <button class="rs" data-srole="mom"><img class="mochi" src="chore-board-mom-mochi.png" alt="">媽媽</button>
+            <button class="rs" data-srole="dad"><img class="mochi" src="chore-board-dad-mochi.png" alt="">爸爸</button>
+          </div>
+          </div>
         </div>
         <div class="card">
           <p class="kicker">更多</p>
@@ -500,6 +531,12 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <p class="err" id="eErr"></p>
   </div></div>
 </div>
+
+<div class="ask-bg hide" id="ask"><div class="ask" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+  <h3 id="askTitle">要換到這個新的家嗎？</h3>
+  <p>這支手機已經加入另一個家。換過去之後，要用原本的代碼才能回來，請先記下來：<span class="code-ref" id="askCode"></span></p>
+  <div class="row"><button class="btn ghost" id="askNo">先不要</button><button class="btn" id="askYes">確定，換過去</button></div>
+</div></div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -643,6 +680,21 @@ h1, h2, h3 { font-weight: 900; }
 .inv-top { display: flex; align-items: center; justify-content: space-between; }
 .inv-x { font-size: 0.85rem; padding: 0; }
 .inv-text { margin: 0.4rem 0 0.8rem; padding: 0.8rem 0.9rem; background: var(--skin); border-radius: 1rem; white-space: pre-wrap; word-break: break-word; font: 0.86rem/1.7 var(--sans); color: var(--ink); max-height: 13rem; overflow-y: auto; }
+.inv-note { margin: 0.6rem 0 0; text-align: center; color: var(--ink-soft); font-size: 0.8rem; line-height: 1.6; }
+#tSet .rswitch { margin-top: 0; background: var(--skin); }
+#tSet .rs { color: var(--ink-soft); }
+#tSet .rs.on { background: var(--rose-deep); color: #fff; }
+.jjlink { display: block; margin: 0.7rem 0 0; font-size: 0.76rem; line-height: 1.5; }
+.weekcard { text-align: center; padding: 1.5rem 1.1rem; }
+.weekcard h2 { font-size: clamp(1.4rem, 6.4vw, 1.9rem); }
+.each .stats { padding: 0 0 0.8rem; }
+.each .stat { padding: 0.5rem 0.7rem; background: var(--skin); box-shadow: none; border-radius: 1rem; }
+.each .stat img.mochi { width: 2rem; height: 2rem; }
+.each .stat b { font-size: 1.1rem; }
+.ask-bg { position: fixed; inset: 0; z-index: 40; background: rgba(58, 42, 38, 0.45); display: grid; place-items: center; padding: 1.2rem; }
+.ask { width: min(100%, 24rem); background: var(--cream); border-radius: 1.6rem; padding: 1.5rem 1.2rem 1.2rem; text-align: center; }
+.ask p { margin: 0.6rem 0 1.1rem; color: var(--ink-soft); font-size: 0.92rem; }
+.ask .code-ref { display: block; margin-top: 0.3rem; }
 .inv-show { display: block; margin: 0 0 0.6rem; }
 .sheet.first { max-height: 96vh; }
 .later { margin: 0.9rem 0 0; background: var(--cream); border-radius: 1.4rem; padding: 0.3rem 1rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
@@ -690,7 +742,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261228-0015"></script>
+<script src="config.js?v=20261229-1126"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -701,6 +753,10 @@ const todayStr = () => ymd(new Date());
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
 const mdText = (s) => { const [, m, d] = String(s).split("-"); return +m + "/" + +d; };
 const ROLE = { mom: "媽媽", dad: "爸爸" };
+/* 淨淨團購：改檔期只要改這裡。過了結團日，按鈕自動改連到鐵定好用，大掃除卡片上的小字也會隱藏 */
+const JJ_START = "2026-12-28", JJ_END = "2027-01-04", JJ_URL = "https://cclean.tw/SQTJp";
+const JJ_AFTER = "看鐵定好用最新開團";
+const jjOn = () => todayStr() <= JJ_END;
 const TPL_A = [ /* A 日常 21 件：名稱／區域／每 N 天／第幾天開始（原版清單） */
   { title: "洗碗", area: "廚房", days: 1, start: 0, steps: [] },
   { title: "倒垃圾", area: "廚房", days: 2, start: 0, steps: [] },
@@ -737,6 +793,10 @@ const TPL_B = [ /* B 年底大掃除 10 件：平常掃不到的地方，一次�
   { title: "鞋櫃深處", area: "玄關", days: 0, start: 0, steps: ["鞋子全部拿出來", "吸掉沙土", "層板擦拭｜濃縮萬用家事皂稀釋", "角落黴斑｜速效除黴凝膠", "晾乾再放回鞋子"] },
 ];
 const TPLS = [{ key: "A", name: "A 日常家事", list: TPL_A }, { key: "B", name: "B 年底大掃除（一次性）", list: TPL_B }];
+
+const JJ_ITEMS = /濃縮萬用家事皂|速效除黴凝膠|剋菌液/;
+const TPL_B_NAMES = new Set(TPL_B.map((t) => t.title));
+const usesJj = (t) => TPL_B_NAMES.has(t.title) && (t.steps || []).some((x) => JJ_ITEMS.test(x.text));
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -838,6 +898,19 @@ function mailHref(code, to) {
   return "mailto:" + encodeURIComponent(to || "") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
+/* ── 淨淨團購按鈕：期間內／結團後 ── */
+function renderJj() {
+  const on = jjOn(), span = mdText(JJ_START) + "–" + mdText(JJ_END);
+  document.querySelectorAll("[data-jj-btn]").forEach((a) => {
+    a.textContent = on ? a.dataset.jjBtn.replace("{期間}", span) : JJ_AFTER;
+    a.href = on ? JJ_URL : "../";
+    if (on) a.target = "_blank"; else a.removeAttribute("target");
+  });
+  $("jjCap").textContent = on ? "淨淨團購 " + span + " →" : JJ_AFTER + " →";
+  $("jjWhen").textContent = on ? "團購期間 " + span + "。" : "";
+}
+$("jjCap").addEventListener("click", (e) => { if (!jjOn()) { e.stopPropagation(); location.href = "../"; } });
+
 /* ── 畫面切換 ── */
 const VIEWS = ["vHome", "vCreate", "vJoin", "vBoard"];
 function show(v) {
@@ -848,7 +921,7 @@ function show(v) {
 function go(name) {
   if (name === "home") show("vHome");
   if (name === "create") { $("createForm").classList.remove("hide"); $("createDone").classList.add("hide"); $("cErr").textContent = ""; show("vCreate"); }
-  if (name === "join") { $("jErr").textContent = ""; show("vJoin"); }
+  if (name === "join") { $("jErr").textContent = ""; $("jHint").classList.add("hide"); $("jHead").textContent = "輸入另一半給你的代碼"; show("vJoin"); }
   if (name === "board") show("vBoard");
 }
 document.addEventListener("click", (e) => {
@@ -863,27 +936,70 @@ $("cSubmit").addEventListener("click", async () => {
     createdCode = await api("chores_create_family", { p_email: email });
     $("cCode").textContent = prettyCode(createdCode);
     $("cMail").href = mailHref(createdCode, email.trim());
+    document.querySelectorAll("[data-role]").forEach((x) => x.classList.remove("on"));
+    $("cInvite").disabled = $("cEnter").disabled = true; $("cInvite").textContent = "先選你是媽媽還是爸爸";
     $("createForm").classList.add("hide"); $("createDone").classList.remove("hide");
   } catch (err) { $("cErr").textContent = errText(err); }
   btn.disabled = false;
 });
 $("cCopy").addEventListener("click", () => copy(prettyCode(createdCode), "代碼已複製，記得貼到備忘錄保存"));
 document.querySelectorAll("[data-role]").forEach((b) => b.addEventListener("click", () => {
-  me = { code: createdCode, role: b.dataset.role }; store.set("chores.me", me); go("board");
-  firstRun = true;
+  setMe(createdCode, b.dataset.role); /* 選好就先記住，中途跳去 LINE 貼邀請也不會弄丟 */
+  document.querySelectorAll("[data-role]").forEach((x) => x.classList.toggle("on", x === b));
+  $("cInvite").disabled = $("cEnter").disabled = false;
+  $("cInvite").textContent = "一鍵複製邀請內文給" + ROLE[other()];
 }));
+$("cEnter").addEventListener("click", () => { firstRun = true; go("board"); });
 
 /* ── 加入 ── */
-document.querySelectorAll("[data-jrole]").forEach((b) => b.addEventListener("click", () => {
-  pendingRole = b.dataset.jrole;
-  document.querySelectorAll("[data-jrole]").forEach((x) => x.classList.toggle("on", x === b));
-}));
+function setMe(code, role) {
+  if (!me || me.code !== code) data = { tasks: [], thanks: [] };
+  me = { code, role }; store.set("chores.me", me); clearJoinHash();
+}
+function pickJoinRole(role) {
+  pendingRole = role;
+  document.querySelectorAll("[data-jrole]").forEach((x) => x.classList.toggle("on", x.dataset.jrole === role));
+}
+document.querySelectorAll("[data-jrole]").forEach((b) => b.addEventListener("click", () => pickJoinRole(b.dataset.jrole)));
+
+/* 專屬邀請連結：#join=16碼代碼&role=dad（放在 # 後面，不會送到伺服器） */
+const joinLink = (code, role) => location.origin + location.pathname + "#join=" + normCode(code) + "&role=" + role;
+function readJoinHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (!q.has("join")) return null;
+  const role = q.get("role");
+  return { code: normCode(q.get("join")), role: role === "mom" || role === "dad" ? role : null };
+}
+function clearJoinHash() {
+  if (/[#&]join=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+}
+function openJoin(j) {
+  go("join");
+  $("jCode").value = prettyCode(j.code); pickJoinRole(j.role);
+  $("jHead").textContent = "另一半邀請你一起用";
+  $("jHint").textContent = j.code.length !== 16 ? "這個連結的代碼不完整，請另一半重新傳一次，或直接輸入 16 碼代碼。"
+    : j.role ? "代碼和身分都幫你填好了，按「加入」就可以。" : "代碼幫你填好了，選你是媽媽還是爸爸，再按「加入」。";
+  $("jHint").classList.remove("hide");
+}
+/* 網址帶邀請時回傳 true，代表畫面已經處理好 */
+function handleJoinLink() {
+  const j = readJoinHash(); $("ask").classList.add("hide");
+  if (!j) return false;
+  if (!me) { openJoin(j); return true; }
+  if (me.code === j.code) { clearJoinHash(); go("board"); return true; }
+  go("board");
+  $("askCode").textContent = prettyCode(me.code); $("ask").classList.remove("hide");
+  $("askYes").onclick = () => { $("ask").classList.add("hide"); openJoin(j); };
+  $("askNo").onclick = () => { $("ask").classList.add("hide"); clearJoinHash(); };
+  return true;
+}
+window.addEventListener("hashchange", handleJoinLink);
 $("jSubmit").addEventListener("click", async () => {
   const code = normCode($("jCode").value);
   if (code.length !== 16) { $("jErr").textContent = "代碼是 16 碼，請再確認一次。"; return; }
   if (!pendingRole) { $("jErr").textContent = "請先選你是媽媽還是爸爸。"; return; }
   const btn = $("jSubmit"); btn.disabled = true; $("jErr").textContent = "";
-  try { await api("chores_join", { p_code: code }); me = { code, role: pendingRole }; store.set("chores.me", me); go("board"); }
+  try { await api("chores_join", { p_code: code }); setMe(code, pendingRole); go("board"); }
   catch (err) { $("jErr").textContent = errText(err); }
   btn.disabled = false;
 });
@@ -903,14 +1019,18 @@ const other = () => (me && me.role === "mom" ? "dad" : "mom");
 let busy = false, lastSync = 0;
 async function refresh(quiet) {
   if (!me || busy) return;
+  const code = me.code;
   try {
-    data = await api("chores_list", { p_code: me.code });
+    const got = await api("chores_list", { p_code: code });
+    if (!me || me.code !== code) return; /* 等待時換了家，舊資料不要用 */
+    data = got;
     lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
     render();
     if (firstRun || (!data.tasks.length && !store.get("chores.tpShown." + me.code, false))) {
       firstRun = false; store.set("chores.tpShown." + me.code, true); openSheet(true);
     }
   } catch (err) {
+    if (!me || me.code !== code) return;
     if (err.message === "bad_code") { store.del("chores.me"); me = null; toast("這組代碼已失效，請重新加入"); go("home"); return; }
     if (!quiet) toast(errText(err));
     $("syncLabel").textContent = "離線中";
@@ -957,7 +1077,8 @@ function taskHtml(t) {
   return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + '"><div class="t1"><h3>' + esc(t.title) + "</h3>" +
     (t.status !== "done" ? '<button class="x ed" data-edit="' + esc(t.id) + '">編輯</button><button class="x" data-del="' + esc(t.id) + '">刪除</button>' : "") + "</div>" + meta + state +
     (t.status === "open" ? (t.steps && t.steps.length ? '<p class="sc">' + t.steps.length + " 個細項</p>" : "") : stepsHtml(t, t.status === "claimed" && mine)) +
-    (acts ? '<div class="acts">' + acts + "</div>" : "") + "</article>";
+    (acts ? '<div class="acts">' + acts + "</div>" : "") +
+    (t.status !== "done" && jjOn() && usesJj(t) ? '<a class="jjlink" href="' + JJ_URL + '" target="_blank" rel="noopener">用的清潔劑 → 淨淨團購</a>' : "") + "</article>";
 }
 function when(iso) {
   const d = new Date(iso), n = new Date();
@@ -967,6 +1088,7 @@ function when(iso) {
 }
 function render() {
   if (!me) return;
+  renderJj();
   const tStr = todayStr();
   const allOpen = data.tasks.filter((t) => t.status === "open");
   const open = allOpen.filter((t) => !t.due_on || t.due_on <= tStr);
@@ -1200,9 +1322,10 @@ async function addTemplates(picked) {
 /* 邀請另一半：一鍵複製整段（說明、連結、家庭代碼、加入步驟） */
 function inviteText(code, role) {
   const to = role === "dad" ? "媽媽" : "爸爸";
-  return "我們家的家事合作任務板 🏠\n" +
+  return "點這個連結就能直接加入：" + joinLink(code, role === "dad" ? "mom" : "dad") + "\n\n" +
+    "我們家的家事合作任務板 🏠\n" +
     "家事不是為了追求公平，而是互相 cover。家事都寫在任務板上，看到能做的就自己認領，做完打勾就好，不用再等誰交代。\n\n" +
-    "加入步驟：\n" +
+    "連結打不開的話，也可以自己輸入代碼：\n" +
     "1. 打開任務板：" + location.origin + location.pathname + "\n" +
     "2. 按「另一半已經建立了，用代碼加入」\n" +
     "3. 輸入家庭代碼：" + prettyCode(code) + "\n" +
@@ -1219,15 +1342,16 @@ function renderInvite() {
 $("invCopy").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給" + (me.role === "dad" ? "媽媽" : "爸爸") + "吧"));
 $("invHide").addEventListener("click", () => { store.set("chores.invHidden", true); renderInvite(); });
 $("invShow").addEventListener("click", () => { store.set("chores.invHidden", false); renderInvite(); });
-$("cInvite").addEventListener("click", () => copy(inviteText(createdCode, "mom"), "邀請內文已複製，貼給另一半吧"));
+$("cInvite").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給" + ROLE[other()] + "吧"));
 
 /* 自動同步：畫面在前景時每 15 秒更新一次 */
 setInterval(() => { if (me && !document.hidden && !$("vBoard").classList.contains("hide")) refresh(true); }, 15000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && me) refresh(true); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && me && !$("vBoard").classList.contains("hide")) refresh(true); });
 
 /* 開始 */
 $("demoBar").classList.toggle("hide", REMOTE);
-go(me ? "board" : "home");
+renderJj();
+if (!handleJoinLink()) go(me ? "board" : "home");
 }
 </script>
 </body>
