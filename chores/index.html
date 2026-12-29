@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261229-1600">
+<meta name="site-version" content="20261229-1610">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261229-1600";
+  var V = "20261229-1610";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -535,7 +535,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <div class="bar" style="margin-top:0"><h2>新增家事</h2><button class="linkbtn" data-close>關閉</button></div>
     <div class="seg"><button class="on" data-mode="quick">範本家事</button><button data-mode="custom">自己寫</button></div>
     <div id="mQuick">
-      <p class="tp-intro">A 日常 21 件、B 年底大掃除 10 件，勾你家要的就好，不用全部加。</p>
+      <p class="tp-intro">A 日常 39 件、B 年底大掃除 10 件，勾你家要的就好，不用全部加。</p>
       <div class="tp-bar"><span id="tpCount">已選 0 項</span><button class="tp-all" id="tpAll">全選</button><button class="tp-all" id="tpNone">清除</button></div>
       <div id="presetList"></div>
       <div class="tp-foot"><button class="btn full" id="addPresets">加入勾選的家事</button></div>
@@ -892,7 +892,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261229-1600"></script>
+<script src="config.js?v=20261229-1610"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -936,29 +936,6 @@ const ROLE = { mom: "媽媽", dad: "爸爸" };
 const JJ_START = "2026-12-28", JJ_END = "2027-01-04", JJ_URL = "https://cclean.tw/SQTJp";
 const JJ_AFTER = "看鐵定好用最新開團";
 const jjOn = () => todayStr() <= JJ_END;
-const TPL_A = [ /* A 日常 21 件：名稱／區域／每 N 天／第幾天開始（原版清單） */
-  { title: "洗碗", area: "廚房", days: 1, start: 0, steps: [] },
-  { title: "倒垃圾", area: "廚房", days: 2, start: 0, steps: [] },
-  { title: "清冰箱過期食品", area: "廚房", days: 7, start: 5, steps: [] },
-  { title: "抽油煙機濾網清洗", area: "廚房", days: 30, start: 12, steps: [] },
-  { title: "清潔浴室", area: "浴室", days: 7, start: 2, steps: ["洗馬桶", "刷乾濕分離溝槽", "洗手檯", "鏡子水垢", "地板刷洗"] },
-  { title: "浴室地板防滑深度清潔", area: "浴室", days: 30, start: 20, steps: [] },
-  { title: "床墊吸塵蟎", area: "臥室", days: 7, start: 3, steps: [] },
-  { title: "換床單被套枕頭套", area: "臥室", days: 14, start: 6, steps: [] },
-  { title: "掃地吸地板", area: "客廳", days: 2, start: 0, steps: [] },
-  { title: "拖地", area: "客廳", days: 7, start: 4, steps: [] },
-  { title: "冷氣濾網清洗", area: "客廳", days: 30, start: 15, steps: [] },
-  { title: "鞋櫃整理", area: "玄關", days: 14, start: 8, steps: [] },
-  { title: "後陽臺地板沖洗", area: "後陽臺", days: 14, start: 10, steps: [] },
-  { title: "洗衣服晾衣服", area: "洗衣", days: 2, start: 0, steps: [] },
-  { title: "摺衣服收衣櫃", area: "洗衣", days: 2, start: 1, steps: [] },
-  { title: "玩具歸位", area: "孩子", days: 1, start: 0, steps: [] },
-  { title: "水壺清洗", area: "孩子", days: 1, start: 0, steps: [] },
-  { title: "書包和聯絡簿檢查", area: "孩子", days: 1, start: 0, steps: [] },
-  { title: "檢查日用品庫存", area: "採買補貨", days: 7, start: 3, steps: [] },
-  { title: "買菜補食材", area: "採買補貨", days: 7, start: 2, steps: [] },
-  { title: "檢查燈泡和電池", area: "其他", days: 30, start: 18, steps: [] },
-];
 const TPL_B = [ /* B 年底大掃除 10 件：平常掃不到的地方，一次性 */
   { title: "冰箱後面與底下", area: "廚房", days: 0, start: 0, steps: ["拔插頭、把冰箱拉出來", "吸掉散熱網和地上的灰塵", "地板擦拭｜濃縮萬用家事皂稀釋", "推回原位、插回插頭"] },
   { title: "沙發底下與後面", area: "客廳", days: 0, start: 0, steps: ["移開沙發或用扁吸頭", "吸出灰塵與掉落的小東西", "地板擦拭｜濃縮萬用家事皂稀釋"] },
@@ -972,7 +949,7 @@ const TPL_B = [ /* B 年底大掃除 10 件：平常掃不到的地方，一次�
   { title: "鞋櫃深處", area: "玄關", days: 0, start: 0, steps: ["鞋子全部拿出來", "吸掉沙土", "層板擦拭｜濃縮萬用家事皂稀釋", "角落黴斑｜速效除黴凝膠", "晾乾再放回鞋子"] },
 ];
 /* 鐵喬家模板：新家庭第一次進任務板自動套用 */
-const TIEQIAO_TPL = [
+const TIEQIAO_RAW = [ /* 名稱／區域／每 N 天／步驟／備註：任務板唯一的日常範本來源 */
   ["洗碗", "廚房", 1, ["記得洗孩子的學校的餐具水壺"]],
   ["洗流理台", "廚房", 7, [], "用淨淨水垢慕斯清"],
   ["沒用到的保鮮盒收抽屜", "廚房", 7, []],
@@ -1012,8 +989,11 @@ const TIEQIAO_TPL = [
   ["買菜補食材", "採買補貨", 7, []],
   ["外套區整理", "其他", 14, ["不常穿的外套洗完收起來", "掛整齊"]],
   ["冷氣、暖風機濾網清洗", "其他", 30, []]
-].map(([title, area, days, steps, note]) => ({ title, area, steps: (steps || []).map((x) => ({ text: x, done: false })), note: note || "",
+];
+const TIEQIAO_TPL = TIEQIAO_RAW.map(([title, area, days, steps, note]) => ({ title, area, steps: (steps || []).map((x) => ({ text: x, done: false })), note: note || "",
   repeat: days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom", repeat_days: days, start_in: 0 }));
+/* A 日常就是鐵喬家模板 39 件（同一份 TIEQIAO_RAW），轉成挑選器格式；start: 0 = 今天開始 */
+const TPL_A = TIEQIAO_RAW.map(([title, area, days, steps, note]) => ({ title, area, days, start: 0, steps: steps || [], note: note || "" }));
 const TPLS = [{ key: "A", name: "A 日常家事", list: TPL_A }, { key: "B", name: "B 年底大掃除（一次性）", list: TPL_B }];
 
 const JJ_ITEMS = /濃縮萬用家事皂|速效除黴凝膠|剋菌液/;
@@ -1609,7 +1589,7 @@ function openSheet(first, jump) {
     '<div class="tp-area" id="tpg' + g.key + '"><label class="tp-ah"><input type="checkbox" data-parea="' + g.key + '">' + esc(g.name) + "<small>" + g.list.length + " 件</small></label><div class=\"tp-grid\">" +
     g.list.map((p, i) => '<label class="tp-item"><input type="checkbox" data-p="' + g.key + i + '" data-a="' + g.key + '"><span><b>' + esc(p.title) + "</b>" +
       '<span class="pill">' + esc(p.area) + "</span>" + (p.days ? '<span class="pill">🔁 ' + (p.days === 1 ? "每天" : "每 " + p.days + " 天") + "</span>" : '<span class="pill">一次性</span>') +
-      "<small>" + (p.days ? (p.start ? p.start + " 天後開始" : "今天開始") : "") + (p.steps.length ? (p.days ? "・" : "") + esc(p.steps.join("、")) : "") +
+      "<small>" + (p.days ? (p.start ? p.start + " 天後開始" : "今天開始") : "") + (p.steps.length ? (p.days ? "・" : "") + esc(p.steps.join("、")) : "") + (p.note ? "・🧴 " + esc(p.note) : "") +
       (have.has(p.title) ? "<br>（已在任務板上）" : "") + "</small></span></label>").join("") + "</div></div>").join("");
   tpSync();
   $("nArea").innerHTML = AREAS.map((a) => "<option>" + esc(a) + "</option>").join("");
@@ -1621,7 +1601,7 @@ function openSheet(first, jump) {
 const tplOf = (key) => (key[0] === "A" ? TPL_A : TPL_B)[+key.slice(1)];
 const tplPayload = (p) => ({ title: p.title, area: p.area, steps: p.steps.map((s) => ({ text: s, done: false })),
   repeat: !p.days ? "none" : p.days === 1 ? "daily" : p.days === 7 ? "weekly" : p.days === 30 ? "monthly" : "custom",
-  repeat_days: p.days || null, start_in: p.days ? p.start : null });
+  repeat_days: p.days || null, start_in: p.days ? p.start : null, note: p.note || "" });
 const closeSheet = () => $("sheet").classList.add("hide");
 function tpSync() {
   const n = document.querySelectorAll("[data-p]:checked").length;
