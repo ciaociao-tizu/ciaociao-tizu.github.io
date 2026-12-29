@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261229-1126">
+<meta name="site-version" content="20261229-1145">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261229-1126";
+  var V = "20261229-1145";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -192,8 +192,8 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <div class="lp-pain"><span class="lp-emo" aria-hidden="true">📅</span><div><b>連爸爸的行程都要媽媽排</b><p>腦袋已經要記太多事，不想再幫他安排</p></div></div>
     </div>
     <div class="lp-shots">
-      <figure><img src="preview-board.jpg?v=20261229-1126" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
-      <figure><img src="preview-done.jpg?v=20261229-1126" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
+      <figure><img src="preview-board.jpg?v=20261229-1145" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
+      <figure><img src="preview-done.jpg?v=20261229-1145" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
     </div>
     <div class="lp-core">
       <h3>最重要的不是公平，<br>而是彼此互相 cover、互相支援。</h3>
@@ -405,16 +405,36 @@ textarea.input { min-height: 5rem; resize: vertical; }
           <button class="btn full" data-bigclean>挑選大掃除</button>
         </div>
       </div>
-      <div class="h3row"><h3>待認領</h3><button class="btn small" id="claimAll">一鍵認領</button></div>
-      <div class="list" id="poolList"></div>
-      <details class="later hide" id="laterWrap"><summary>還沒到期的家事 <span class="cnt" id="laterN">0</span></summary><ul id="laterList"></ul></details>
+      <div class="h3row pool-h"><h3>待認領</h3></div>
+      <div id="poolEmpty"></div>
+      <section class="zone hide" id="z1">
+        <div class="zh"><h4>今天一定要做完 <span class="cnt" id="z1n">0</span></h4><button class="linkbtn" data-pick="1">全選這區</button></div>
+        <p class="zp" id="todayLine"></p>
+        <button class="btn small zc" data-zclaim="1"></button>
+        <div class="list pool" id="z1List"></div>
+      </section>
+      <section class="zone hide" id="z2">
+        <div class="zh"><h4>這週要做完 <span class="cnt" id="z2n">0</span></h4><button class="linkbtn" data-pick="2">全選這區</button></div>
+        <button class="btn small zc" data-zclaim="2"></button>
+        <div class="list pool" id="z2List"></div>
+      </section>
+      <details class="zone zfold hide" id="z3">
+        <summary><span id="z3t">不急，但要找時間做（0）</span><button class="linkbtn" data-pick="3">全選這區</button></summary>
+        <button class="btn small zc" data-zclaim="3"></button>
+        <div class="list pool" id="z3List"></div>
+      </details>
+      <details class="later hide" id="laterWrap"><summary>每天的家事，下次再出現 <span class="cnt" id="laterN">0</span></summary><ul id="laterList"></ul></details>
       <div class="h3row"><h3>進行中 <span class="cnt" id="nDoing">0</span></h3></div>
-      <div class="list" id="doingList"></div>
+      <div class="doing2">
+        <div><div class="dh"><img class="mochi" id="dMeImg" alt=""><h4>我的</h4><span class="cnt" id="dMeN">0</span></div><div class="list" id="doingMe"></div></div>
+        <div><div class="dh"><img class="mochi" id="dOtImg" alt=""><h4 id="dOtT"></h4><span class="cnt" id="dOtN">0</span></div><div class="list" id="doingOther"></div></div>
+      </div>
     </section>
     <section id="tArea" class="hide">
       <div class="atiles" id="areaTiles"></div>
-      <div class="h3row"><h3 id="areaTitle"></h3><button class="btn small" id="claimArea">一鍵認領這區</button></div>
-      <div class="list" id="areaList"></div>
+      <div class="h3row"><h3 id="areaTitle"></h3><button class="linkbtn" data-pick="area">全選這區</button></div>
+      <button class="btn small zc" id="claimArea">一鍵認領這區</button>
+      <div class="list pool" id="areaList"></div>
     </section>
     <section id="tDone" class="hide">
       <div class="card weekcard"><p class="kicker">這週的成果</p><h2 id="weekTitle">這週一起完成了 0 件</h2></div>
@@ -424,6 +444,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <button class="btn full" id="thankSend">送出感謝</button>
       </div>
       <div class="list" id="thankList" style="margin-top:0.8rem"></div>
+      <button class="btn ghost full hide" id="thankMore" style="margin-top:0.8rem"></button>
       <details class="later each"><summary>看媽媽、爸爸各完成幾件</summary>
       <div class="stats">
         <div class="stat"><img class="mochi" src="chore-board-mom-mochi.png" alt=""><div><b id="sMom">0</b><br><span>媽媽完成</span></div></div>
@@ -532,6 +553,10 @@ textarea.input { min-height: 5rem; resize: vertical; }
   </div></div>
 </div>
 
+<div class="pickbar hide" id="pickBar" role="region" aria-label="多選認領"><div class="wrap">
+  <b id="pickN"></b><button class="linkbtn" id="pickClear">取消選取</button><button class="btn" id="pickGo"></button>
+</div></div>
+
 <div class="ask-bg hide" id="ask"><div class="ask" role="dialog" aria-modal="true" aria-labelledby="askTitle">
   <h3 id="askTitle">要換到這個新的家嗎？</h3>
   <p>這支手機已經加入另一個家。換過去之後，要用原本的代碼才能回來，請先記下來：<span class="code-ref" id="askCode"></span></p>
@@ -602,8 +627,8 @@ h1, h2, h3 { font-weight: 900; }
 .chip { border: 0; background: var(--cream); border-radius: 999px; }
 .chip.on { background: var(--rose-deep); }
 .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
-#doingList { grid-template-columns: 1fr; }
-@media (min-width: 640px) { #doingList { grid-template-columns: repeat(2, minmax(0, 1fr)); } #poolList, #doneList { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.doing2 .list { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .list.pool, #doneList { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .list > .empty, #thankList { grid-column: 1 / -1; }
 #thankList { grid-template-columns: 1fr; }
 .task { padding: 0.95rem 0.9rem; display: flex; flex-direction: column; }
@@ -665,7 +690,13 @@ h1, h2, h3 { font-weight: 900; }
 .atiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
 @media (min-width: 640px) { .atiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .atile { display: grid; justify-items: center; gap: 0.15rem; border: 2px solid transparent; border-radius: 1.4rem; background: var(--cream); padding: 0.8rem 0.3rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
-.atile .ai { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--rose-soft); color: var(--rose-deep); font-family: var(--serif); font-weight: 900; font-size: 1.1rem; }
+.atile .ai { width: 3rem; height: 3rem; }
+/* 區域小圖示：顏色取自媽媽／爸爸頭像 */
+.ai { display: inline-grid; place-items: center; flex: none; border-radius: 50%; background: #E39A91; }
+.ai.lt { background: #B27E5C; }
+.ai svg { display: block; width: 62%; height: 62%; }
+.pill .ai { width: 1.35rem; height: 1.35rem; margin: 0 0.3rem 0 -0.35rem; vertical-align: -0.32rem; }
+.pill .ai svg { width: 72%; height: 72%; }
 .atile b { font-size: 0.85rem; }
 .atile small { color: var(--mute); font-size: 0.72rem; }
 .atile.zero { opacity: 0.6; }
@@ -680,6 +711,41 @@ h1, h2, h3 { font-weight: 900; }
 .inv-top { display: flex; align-items: center; justify-content: space-between; }
 .inv-x { font-size: 0.85rem; padding: 0; }
 .inv-text { margin: 0.4rem 0 0.8rem; padding: 0.8rem 0.9rem; background: var(--skin); border-radius: 1rem; white-space: pre-wrap; word-break: break-word; font: 0.86rem/1.7 var(--sans); color: var(--ink); max-height: 13rem; overflow-y: auto; }
+.pool-h { margin-bottom: 0; }
+.zone { margin-top: 0.9rem; }
+.zone + .zone { margin-top: 1.5rem; }
+.zh, .zfold summary { display: flex; align-items: center; gap: 0.6rem; }
+.zh h4, .dh h4 { margin: 0; font-size: 1rem; font-weight: 700; }
+.zh h4, .zfold summary > span { flex: 1; }
+.zh .linkbtn, .zfold summary .linkbtn, #tArea .h3row .linkbtn { flex: none; font-size: 0.85rem; min-height: 2.4rem; }
+.zp { margin: 0 0 0.6rem; font-size: 0.85rem; line-height: 1.6; color: var(--ink-soft); }
+.zp.ok { font-weight: 700; color: var(--rose-deep); }
+.zc { margin-bottom: 0.7rem; }
+.zfold { background: var(--cream); border-radius: 1.4rem; padding: 0.3rem 1rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
+.zfold summary { cursor: pointer; list-style: none; font-weight: 700; padding: 0.3rem 0; }
+.zfold summary::-webkit-details-marker { display: none; }
+.zfold summary > span::after { content: " ▾"; color: var(--rose); }
+.zfold[open] summary > span::after { content: " ▴"; }
+.zfold .list { padding-bottom: 0.8rem; }
+.zfold .task { background: var(--skin-2); box-shadow: none; }
+.pill.late { background: #C4372F; color: #fff; }
+.task[data-sel] { cursor: pointer; }
+.task[data-sel] h3 { flex: none; }
+.task[data-sel] .t1 { align-items: center; margin-bottom: 0.3rem; }
+.task .pk { width: 1.35rem; height: 1.35rem; margin: 0 auto 0 0; accent-color: var(--rose-deep); flex: none; }
+.task.sel, .zfold .task.sel { box-shadow: 0 0 0 3px var(--rose-deep), 0 10px 26px rgba(52, 35, 31, 0.1); background: #FFF; }
+.doing2 { display: grid; gap: 1.1rem; }
+@media (min-width: 640px) { .doing2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.dh { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+.dh img.mochi { width: 2rem; height: 2rem; }
+.doing2 .empty { padding: 1rem; font-size: 0.9rem; }
+.pickbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--cream); box-shadow: 0 -8px 26px rgba(52, 35, 31, 0.16); border-radius: 1.4rem 1.4rem 0 0; padding: 0.7rem 0 calc(0.7rem + env(safe-area-inset-bottom)); }
+.pickbar .wrap { display: flex; align-items: center; gap: 0.7rem; }
+.pickbar b, .pickbar .linkbtn { flex: none; font-size: 0.88rem; }
+.pickbar .btn { flex: 1; padding: 0.4rem 0.5rem; font-size: 0.95rem; letter-spacing: 0; }
+.picking .fab { display: none; }
+.toast { white-space: pre-line; width: max-content; max-width: calc(100% - 2rem); text-align: center; border-radius: 1.4rem; }
+.picking .toast { bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
 .inv-note { margin: 0.6rem 0 0; text-align: center; color: var(--ink-soft); font-size: 0.8rem; line-height: 1.6; }
 #tSet .rswitch { margin-top: 0; background: var(--skin); }
 #tSet .rs { color: var(--ink-soft); }
@@ -742,16 +808,45 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261229-1126"></script>
+<script src="config.js?v=20261229-1145"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
-const REPEAT = { none: "", daily: "每天", weekly: "每週", monthly: "每月", custom: "" };
-const everyText = (t) => (t.repeat_days ? (t.repeat_days === 1 ? "每天" : "每 " + t.repeat_days + " 天") : REPEAT[t.repeat] || "");
+const gapOf = (t) => t.repeat_days || { daily: 1, weekly: 7, monthly: 30 }[t.repeat] || 0; /* 每幾天一次，0 = 一次性 */
+const everyText = (t) => { const g = gapOf(t); return { 0: "一次性", 1: "每天", 7: "每週", 30: "每月" }[g] || "每 " + g + " 天"; };
+/* 待認領分區：1 今天一定要做完、2 這週要做完、3 不急、4 每天的家事但今天那次已經做過（下次再出現） */
+function zoneOf(t) {
+  const g = gapOf(t), today = todayStr();
+  if (t.due_on && t.due_on <= today) return 1;
+  if (g === 1) return t.due_on ? 4 : 1;
+  if (g >= 2 && g <= 7) return 2;
+  if (t.due_on && t.due_on <= addDays(7)) return 2;
+  return 3;
+}
+const isLate = (t) => !!t.due_on && t.due_on < todayStr();
+const byZone = (a, b) => zoneOf(a) - zoneOf(b) || (a.due_on || "9999").localeCompare(b.due_on || "9999");
 const ymd = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const todayStr = () => ymd(new Date());
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
 const mdText = (s) => { const [, m, d] = String(s).split("-"); return +m + "/" + +d; };
+/* 區域小圖示：[底色 0 豆沙粉／1 拿鐵棕, 圖形]；顏色都取自兩張頭像，自訂區域用小房子 */
+const AREA_ART = {
+  "廚房": [0, '<path d="M31 17 41 7" stroke="#64483C" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="28" r="17" fill="#64483C"/><circle cx="20" cy="28" r="12.5" fill="#B27E5C"/><path d="M12 28c0-5 4-8 8-7 5-1 9 3 8 8-1 5-5 7-9 6-4 0-7-3-7-7z" fill="#FFF7EC"/><circle cx="20" cy="28" r="3.6" fill="#F8A894"/>'],
+  "浴室": [1, '<path d="M37 22V11a5 5 0 0 0-10 0" fill="none" stroke="#64483C" stroke-width="4" stroke-linecap="round"/><circle cx="13" cy="15" r="5" fill="#FFF7EC"/><circle cx="20" cy="9" r="3" fill="#F8D8C7"/><circle cx="12" cy="42" r="3" fill="#64483C"/><circle cx="36" cy="42" r="3" fill="#64483C"/><path d="M5 25h38c0 11-5 17-13 17H18C10 42 5 36 5 25z" fill="#FFF7EC"/><rect x="2" y="21" width="44" height="6.5" rx="3.2" fill="#F8D8C7"/><circle cx="15" cy="34" r="2.6" fill="#F8A894"/>'],
+  "臥室": [0, '<rect x="6" y="8" width="36" height="28" rx="8" fill="#64483C"/><rect x="5" y="34" width="5" height="9" rx="2.5" fill="#64483C"/><rect x="38" y="34" width="5" height="9" rx="2.5" fill="#64483C"/><rect x="10" y="15" width="13" height="11" rx="4.5" fill="#FFF7EC"/><rect x="25" y="15" width="13" height="11" rx="4.5" fill="#FFF7EC"/><rect x="3" y="23" width="42" height="16" rx="6" fill="#F8D8C7"/><path d="M9 23h30a6 6 0 0 1 6 6H3a6 6 0 0 1 6-6z" fill="#B27E5C"/><circle cx="36" cy="34" r="2.4" fill="#F8A894"/>'],
+  "客廳": [1, '<rect x="9" y="37" width="5" height="7" rx="2.5" fill="#64483C"/><rect x="34" y="37" width="5" height="7" rx="2.5" fill="#64483C"/><rect x="8" y="8" width="32" height="27" rx="9" fill="#64483C"/><rect x="10" y="24" width="28" height="15" rx="4" fill="#FFF7EC"/><rect x="2" y="19" width="11" height="21" rx="5.5" fill="#F8D8C7"/><rect x="35" y="19" width="11" height="21" rx="5.5" fill="#F8D8C7"/><rect x="18" y="16" width="12" height="11" rx="4" fill="#F8A894"/>'],
+  "玄關": [0, '<path d="M5 13c0-2 1-3 3-3h8c2 0 3 1 4 3 2 5 7 8 14 10 7 1 11 5 11 11v2H5z" fill="#64483C"/><path d="M5 27c8-1 12 3 13 9H5z" fill="#B27E5C"/><path d="m21 22 4-5M27 25l3-5" stroke="#F8D8C7" stroke-width="3" stroke-linecap="round"/><rect x="2" y="33" width="44" height="7" rx="3.5" fill="#FFF7EC"/><circle cx="36" cy="29" r="2.4" fill="#F8A894"/>'],
+  "後陽臺": [1, '<path d="M24 29V13" stroke="#64483C" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="24" cy="11" rx="6" ry="9.5" fill="#64483C"/><ellipse cx="13" cy="19" rx="5" ry="9" transform="rotate(-52 13 19)" fill="#64483C"/><ellipse cx="35" cy="19" rx="5" ry="9" transform="rotate(52 35 19)" fill="#64483C"/><path d="M13 30h22l-3 13a4 4 0 0 1-4 3h-8a4 4 0 0 1-4-3z" fill="#F8D8C7"/><rect x="10" y="26" width="28" height="7" rx="3.5" fill="#FFF7EC"/><circle cx="24" cy="39" r="2.6" fill="#F8A894"/>'],
+  "洗衣": [0, '<circle cx="17" cy="15" r="9" fill="#FFF7EC"/><circle cx="31" cy="14" r="8" fill="#F8D8C7"/><circle cx="24" cy="12" r="7" fill="#F8A894"/><path d="M5 22h38l-3.5 18a5 5 0 0 1-5 4h-21a5 5 0 0 1-5-4z" fill="#64483C"/><rect x="2" y="18" width="44" height="7.5" rx="3.7" fill="#B27E5C"/><path d="M16 31v6M24 31v6M32 31v6" stroke="#F8D8C7" stroke-width="3.5" stroke-linecap="round"/>'],
+  "孩子": [1, '<circle cx="13" cy="9" r="6" fill="#64483C"/><circle cx="35" cy="9" r="6" fill="#64483C"/><circle cx="13" cy="9" r="2.8" fill="#F8A894"/><circle cx="35" cy="9" r="2.8" fill="#F8A894"/><ellipse cx="9" cy="33" rx="5" ry="7" transform="rotate(35 9 33)" fill="#64483C"/><ellipse cx="39" cy="33" rx="5" ry="7" transform="rotate(-35 39 33)" fill="#64483C"/><circle cx="15" cy="43" r="5" fill="#64483C"/><circle cx="33" cy="43" r="5" fill="#64483C"/><ellipse cx="24" cy="35" rx="13" ry="11.5" fill="#64483C"/><ellipse cx="24" cy="17" rx="15" ry="13" fill="#64483C"/><ellipse cx="24" cy="21.5" rx="6.5" ry="5" fill="#F8D8C7"/><ellipse cx="24" cy="37" rx="7.5" ry="7" fill="#F8D8C7"/>'],
+  "採買補貨": [0, '<path d="M3 8h4c2 0 3 1 3.5 3L15 34h24" fill="none" stroke="#64483C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="10" r="6" fill="#F8A894"/><rect x="28" y="4" width="10" height="14" rx="3" fill="#F8D8C7"/><path d="M11 14h34l-4 13a4 4 0 0 1-4 3H15z" fill="#FFF7EC"/><path d="M21 19v6M28 19v6M35 19v6" stroke="#B27E5C" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="41" r="4" fill="#64483C"/><circle cx="36" cy="41" r="4" fill="#64483C"/>'],
+  "其他": [1, '<path d="M41 6 27 21" stroke="#64483C" stroke-width="4.5" stroke-linecap="round"/><path d="M19 19c4-3 10 3 8 8 0 9-7 15-17 18-3 1-6-2-5-5 2-10 6-17 14-21z" fill="#FFF7EC"/><path d="m11 40 7-9M17 41l6-9" stroke="#F8D8C7" stroke-width="3" stroke-linecap="round"/><rect x="14" y="18.5" width="19" height="7.5" rx="3.7" transform="rotate(45 23.5 22.2)" fill="#F8A894"/>'],
+  "_": [0, '<rect x="8" y="19" width="32" height="25" rx="5" fill="#FFF7EC"/><path d="M21 5.5a4.5 4.5 0 0 1 6 0l17 15c3 2.5 1 6-2 6H6c-3 0-5-3.5-2-6z" fill="#64483C"/><path d="M19 44V35a5 5 0 0 1 10 0v9z" fill="#F8A894"/>'],
+};
+document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
+  Object.values(AREA_ART).map((a, i) => '<symbol id="ia' + i + '" viewBox="0 0 48 48">' + a[1] + "</symbol>").join("") + "</svg>");
+const AREA_KEYS = Object.keys(AREA_ART);
+const areaIcon = (a) => { const k = AREA_KEYS.includes(a) ? a : "_"; return '<span class="ai' + (AREA_ART[k][0] ? " lt" : "") + '" aria-hidden="true"><svg><use href="#ia' + AREA_KEYS.indexOf(k) + '"/></svg></span>'; };
 const ROLE = { mom: "媽媽", dad: "爸爸" };
 /* 淨淨團購：改檔期只要改這裡。過了結團日，按鈕自動改連到鐵定好用，大掃除卡片上的小字也會隱藏 */
 const JJ_START = "2026-12-28", JJ_END = "2027-01-04", JJ_URL = "https://cclean.tw/SQTJp";
@@ -885,9 +980,12 @@ const api = (fn, args) => (REMOTE ? rpc(fn, args) : local.call(fn, args));
 /* ── 狀態 ── */
 let me = store.get("chores.me", null); // { code, role }
 let data = { tasks: [], thanks: [] };
-let tab = "pool", area = "全部", pendingRole = null, createdCode = "", firstRun = false;
+const picked = new Set(); /* 多選中的任務 id */
+let thanksAll = false; /* 感謝留言是否展開全部 */
+const zoneIds = { 1: [], 2: [], 3: [], area: [] };
+let tab = "board", area = "全部", pendingRole = null, createdCode = "", firstRun = false;
 
-function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2200); }
+function toast(t, ms) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), ms || 2200); }
 async function copy(text, okMsg) {
   try { await navigator.clipboard.writeText(text); toast(okMsg || "已複製"); }
   catch (e) { prompt("請長按複製", text); }
@@ -916,6 +1014,7 @@ const VIEWS = ["vHome", "vCreate", "vJoin", "vBoard"];
 function show(v) {
   VIEWS.forEach((id) => $(id).classList.toggle("hide", id !== v));
   window.scrollTo(0, 0);
+  syncPick();
   if (v === "vBoard") { renderMe(); refresh(); }
 }
 function go(name) {
@@ -953,7 +1052,7 @@ $("cEnter").addEventListener("click", () => { firstRun = true; go("board"); });
 
 /* ── 加入 ── */
 function setMe(code, role) {
-  if (!me || me.code !== code) data = { tasks: [], thanks: [] };
+  if (!me || me.code !== code) { data = { tasks: [], thanks: [] }; picked.clear(); syncedCode = null; thanksAll = false; }
   me = { code, role }; store.set("chores.me", me); clearJoinHash();
 }
 function pickJoinRole(role) {
@@ -1016,14 +1115,23 @@ function renderMe() {
 }
 const other = () => (me && me.role === "mom" ? "dad" : "mom");
 
-let busy = false, lastSync = 0;
+/* 跟上一次同步比，另一半新認領、新完成了幾項 */
+function otherNews(old, now) {
+  const o = other(), was = new Map(old.map((t) => [t.id, t]));
+  const got = now.filter((t) => { const w = was.get(t.id); return t.status === "claimed" && t.claimed_by === o && !(w && w.status === "claimed" && w.claimed_by === o); }).length;
+  const fin = now.filter((t) => { const w = was.get(t.id); return t.status === "done" && t.done_by === o && !(w && w.status === "done"); }).length;
+  return got || fin ? ROLE[o] + [got ? "認領了 " + got + " 項" : "", fin ? "完成了 " + fin + " 項" : ""].filter(Boolean).join("、") : "";
+}
+let busy = false, lastSync = 0, syncedCode = null, syncNo = 0;
 async function refresh(quiet) {
   if (!me || busy) return;
-  const code = me.code;
+  const code = me.code, no = ++syncNo;
   try {
     const got = await api("chores_list", { p_code: code });
-    if (!me || me.code !== code) return; /* 等待時換了家，舊資料不要用 */
-    data = got;
+    if (!me || me.code !== code || no !== syncNo || busy) return; /* 等待時換了家、或已有更新的操作，舊資料不要用 */
+    const news = syncedCode === code ? otherNews(data.tasks, got.tasks) : "";
+    data = got; syncedCode = code;
+    if (news) setTimeout(() => toast(news, 3000), $("toast").classList.contains("on") ? 2600 : 0);
     lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
     render();
     if (firstRun || (!data.tasks.length && !store.get("chores.tpShown." + me.code, false))) {
@@ -1048,7 +1156,7 @@ function areaTiles() {
   if (!AREAS.includes(area)) area = (AREAS.find((a) => live.some((t) => t.area === a)) || AREAS[0]);
   $("areaTiles").innerHTML = AREAS.map((a) => {
     const n = live.filter((t) => t.area === a).length;
-    return '<button class="atile' + (a === area ? " on" : "") + (n ? "" : " zero") + '" data-area="' + esc(a) + '"><span class="ai">' + esc(a[0]) + "</span><b>" + esc(a) + "</b><small>" + n + " 項</small></button>";
+    return '<button class="atile' + (a === area ? " on" : "") + (n ? "" : " zero") + '" data-area="' + esc(a) + '">' + areaIcon(a) + "<b>" + esc(a) + "</b><small>" + n + " 項</small></button>";
   }).join("");
 }
 function stepsHtml(t, editable) {
@@ -1059,7 +1167,9 @@ function stepsHtml(t, editable) {
 }
 function taskHtml(t) {
   const mine = t.claimed_by === me.role;
-  const meta = '<div class="meta"><span class="pill">' + esc(t.area) + "</span>" + (everyText(t) ? '<span class="pill">🔁 ' + everyText(t) + "</span>" : "") + (t.status === "open" && t.due_on && t.due_on > todayStr() ? '<span class="pill">' + mdText(t.due_on) + " 開始</span>" : "") + "</div>";
+  const late = t.status !== "done" && isLate(t);
+  const meta = '<div class="meta">' + (late ? '<span class="pill late">已過期</span>' : "") + '<span class="pill">' + areaIcon(t.area) + esc(t.area) + '</span><span class="pill">' + everyText(t) + "</span>" +
+    (t.status === "open" && t.due_on && t.due_on !== todayStr() ? '<span class="pill">' + mdText(t.due_on) + " 到期</span>" : "") + "</div>";
   const av = (r) => '<img class="av" src="' + "chore-board-" + (r === "mom" ? "mom" : "dad") + '-mochi.png" alt="">';
   let state = "", acts = "";
   if (t.status === "open") {
@@ -1074,8 +1184,11 @@ function taskHtml(t) {
     state = '<div class="state">' + av(t.done_by) + ROLE[t.done_by] + "完成・" + esc(when(t.done_at)) + "</div>";
     if (t.done_by !== me.role) acts = '<button class="btn small ghost" data-thank="' + esc(t.title) + '">謝謝' + ROLE[t.done_by] + "</button>";
   }
-  return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + '"><div class="t1"><h3>' + esc(t.title) + "</h3>" +
-    (t.status !== "done" ? '<button class="x ed" data-edit="' + esc(t.id) + '">編輯</button><button class="x" data-del="' + esc(t.id) + '">刪除</button>' : "") + "</div>" + meta + state +
+  const open = t.status === "open", on = open && picked.has(t.id);
+  const tools = t.status !== "done" ? '<button class="x ed" data-edit="' + esc(t.id) + '">編輯</button><button class="x" data-del="' + esc(t.id) + '">刪除</button>' : "";
+  return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + (on ? " sel" : "") + '"' + (open ? ' data-sel="' + esc(t.id) + '"' : "") + ">" +
+    (open ? '<div class="t1"><input type="checkbox" class="pk" aria-label="選取 ' + esc(t.title) + '"' + (on ? " checked" : "") + ">" + tools + "</div><h3>" + esc(t.title) + "</h3>"
+      : '<div class="t1"><h3>' + esc(t.title) + "</h3>" + tools + "</div>") + meta + state +
     (t.status === "open" ? (t.steps && t.steps.length ? '<p class="sc">' + t.steps.length + " 個細項</p>" : "") : stepsHtml(t, t.status === "claimed" && mine)) +
     (acts ? '<div class="acts">' + acts + "</div>" : "") +
     (t.status !== "done" && jjOn() && usesJj(t) ? '<a class="jjlink" href="' + JJ_URL + '" target="_blank" rel="noopener">用的清潔劑 → 淨淨團購</a>' : "") + "</article>";
@@ -1089,34 +1202,58 @@ function when(iso) {
 function render() {
   if (!me) return;
   renderJj();
-  const tStr = todayStr();
-  const allOpen = data.tasks.filter((t) => t.status === "open");
-  const open = allOpen.filter((t) => !t.due_on || t.due_on <= tStr);
-  const later = allOpen.filter((t) => t.due_on && t.due_on > tStr).sort((a, b) => a.due_on.localeCompare(b.due_on));
+  const open = data.tasks.filter((t) => t.status === "open").sort(byZone);
+  for (const id of [...picked]) if (!open.some((t) => t.id === id)) picked.delete(id);
+  const zone = { 1: [], 2: [], 3: [], 4: [] };
+  open.forEach((t) => zone[zoneOf(t)].push(t));
+  const later = zone[4];
   const doing = data.tasks.filter((t) => t.status === "claimed");
   const done = data.tasks.filter((t) => t.status === "done").sort((a, b) => b.done_at.localeCompare(a.done_at));
   const today = new Date().toDateString();
-  $("nPool").textContent = open.length; $("nDoing").textContent = doing.length;
-  $("kDue").textContent = data.tasks.filter((t) => t.status !== "done" && (t.due_on ? t.due_on <= tStr : t.repeat === "daily")).length;
+  $("nPool").textContent = open.length - later.length; $("nDoing").textContent = doing.length;
+  $("kDue").textContent = zone[1].length;
   $("kToday").textContent = done.filter((t) => new Date(t.done_at).toDateString() === today).length;
 
-  $("claimAll").classList.toggle("hide", open.length < 2);
-  $("claimAll").textContent = "一鍵認領 " + open.length + " 項";
-  $("poolList").innerHTML = open.length ? open.map(taskHtml).join("") : (data.tasks.length
-    ? '<div class="empty">今天沒有待認領的家事了，辛苦了！</div>'
-    : '<div class="card start-card"><p class="kicker">第一步</p><h3>從範本家事挑選</h3><p>日常 21 件、年底大掃除 10 件，勾你家要的就好。</p><button class="btn" data-open-tp>挑選範本家事</button></div>');
+  /* 今天的進度：待認領第 ① 區＋今天該做、已經被認領或做完的 */
+  const todayDoing = doing.filter((t) => zoneOf(t) === 1);
+  const todayDone = done.filter((t) => new Date(t.done_at).toDateString() === today && zoneOf(t) === 1);
+  const cov = (role) => todayDoing.filter((t) => t.claimed_by === role).length;
+  const todayN = zone[1].length + todayDoing.length + todayDone.length;
+  $("todayLine").textContent = zone[1].length
+    ? "今天 " + todayN + " 項：爸爸認領 " + cov("dad") + "、媽媽認領 " + cov("mom") + "、還沒人認領 " + zone[1].length + "、已完成 " + todayDone.length
+    : "今天的都有人 cover 了 💛";
+  $("todayLine").classList.toggle("ok", !zone[1].length);
+  const zname = { 1: "今天的", 2: "這週的", 3: "這些" };
+  [1, 2, 3].forEach((n) => {
+    const list = zone[n]; zoneIds[n] = list.map((t) => t.id);
+    $("z" + n).classList.toggle("hide", !(n === 1 ? todayN : list.length));
+    $("z" + n + "List").innerHTML = list.map(taskHtml).join("");
+    const b = document.querySelector('[data-zclaim="' + n + '"]');
+    b.classList.toggle("hide", !list.length); b.textContent = "一鍵認領" + zname[n] + " " + list.length + " 項";
+  });
+  $("z1n").textContent = zone[1].length; $("z2n").textContent = zone[2].length;
+  $("z3t").textContent = "不急，但要找時間做（" + zone[3].length + "）";
+  $("poolEmpty").innerHTML = !data.tasks.length
+    ? '<div class="card start-card"><p class="kicker">第一步</p><h3>從範本家事挑選</h3><p>日常 21 件、年底大掃除 10 件，勾你家要的就好。</p><button class="btn" data-open-tp>挑選範本家事</button></div>'
+    : !todayN && open.length === later.length ? '<div class="empty">目前沒有待認領的家事，辛苦了！</div>' : "";
   $("laterWrap").classList.toggle("hide", !later.length);
   $("laterN").textContent = later.length;
-  $("laterList").innerHTML = later.map((t) => '<li><span><b>' + esc(t.title) + '</b><small>' + esc(t.area) + (everyText(t) ? "・" + everyText(t) : "") + "</small></span><em>" + mdText(t.due_on) + '</em><button class="btn small ghost" data-claim="' + esc(t.id) + '">提早做</button></li>').join("");
+  $("laterList").innerHTML = later.map((t) => '<li><span><b>' + esc(t.title) + '</b><small>' + esc(t.area) + "・" + everyText(t) + "</small></span><em>" + mdText(t.due_on) + '</em><button class="btn small ghost" data-claim="' + esc(t.id) + '">提早做</button></li>').join("");
 
   areaTiles();
-  const inArea = data.tasks.filter((t) => t.status !== "done" && t.area === area).sort((a, b) => (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1));
+  const inArea = data.tasks.filter((t) => t.status !== "done" && t.area === area).sort((a, b) => (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1) || byZone(a, b));
+  zoneIds.area = inArea.filter((t) => t.status === "open" && zoneOf(t) !== 4).map((t) => t.id);
   $("areaTitle").textContent = area;
-  $("claimArea").classList.toggle("hide", inArea.filter((t) => t.status === "open").length < 2);
+  $("claimArea").classList.toggle("hide", !zoneIds.area.length); $("claimArea").textContent = "一鍵認領這區 " + zoneIds.area.length + " 項";
   $("areaList").innerHTML = inArea.length ? inArea.map(taskHtml).join("") : '<div class="empty">這一區目前沒有家事。</div>';
 
-  doing.sort((a, b) => (a.claimed_by === me.role ? 0 : 1) - (b.claimed_by === me.role ? 0 : 1));
-  $("doingList").innerHTML = doing.length ? doing.map(taskHtml).join("") : '<div class="empty">目前沒有進行中的家事。</div>';
+  const face = (role) => "chore-board-" + role + "-mochi.png";
+  const mineD = doing.filter((t) => t.claimed_by === me.role), otherD = doing.filter((t) => t.claimed_by !== me.role);
+  $("dMeImg").src = face(me.role); $("dOtImg").src = face(other());
+  $("dOtT").textContent = ROLE[other()] + "的"; $("dMeN").textContent = mineD.length; $("dOtN").textContent = otherD.length;
+  $("doingMe").innerHTML = mineD.length ? mineD.map(taskHtml).join("") : '<div class="empty">還沒有認領，挑一項來做吧。</div>';
+  $("doingOther").innerHTML = otherD.length ? otherD.map(taskHtml).join("") : '<div class="empty">' + ROLE[other()] + "目前沒有進行中的家事。</div>";
+  syncPick();
 
   const weekAgo = Date.now() - 7 * 864e5;
   const week = done.filter((t) => new Date(t.done_at).getTime() > weekAgo);
@@ -1124,15 +1261,61 @@ function render() {
   $("sMom").textContent = week.filter((t) => t.done_by === "mom").length;
   $("sDad").textContent = week.filter((t) => t.done_by === "dad").length;
   $("doneList").innerHTML = done.length ? done.slice(0, 30).map(taskHtml).join("") : '<div class="empty">完成的家事會出現在這裡。</div>';
-  $("thankList").innerHTML = data.thanks.length ? data.thanks.map((h) =>
+  $("thankList").innerHTML = data.thanks.length ? data.thanks.slice(0, thanksAll ? undefined : 10).map((h) =>
     '<div class="msg"><img class="av" src="' + "chore-board-" + (h.from_role === "mom" ? "mom" : "dad") + '-mochi.png" alt=""><div><p>' + esc(h.message) + "</p><small>" +
     ROLE[h.from_role] + " → " + ROLE[h.to_role] + (h.task_title ? "・" + esc(h.task_title) : "") + "・" + esc(when(h.created_at)) + "</small></div></div>").join("")
     : '<div class="empty">還沒有留言。看到對方做的家事，寫一句謝謝吧。</div>';
+  const older = data.thanks.length - 10;
+  $("thankMore").classList.toggle("hide", thanksAll || older <= 0); $("thankMore").textContent = "看更早的留言（" + older + "）";
   document.querySelectorAll(".bci").forEach((el) => (el.textContent = TPL_B.slice(0, 4).map((t) => t.title).join("、") + "⋯⋯"));
 }
 
+/* ── 多選認領 ── */
+function syncPick() {
+  document.querySelectorAll("[data-sel]").forEach((c) => { const on = picked.has(c.dataset.sel); c.classList.toggle("sel", on); c.querySelector(".pk").checked = on; });
+  document.querySelectorAll("[data-pick]").forEach((b) => {
+    const ids = zoneIds[b.dataset.pick]; b.classList.toggle("hide", !ids.length);
+    b.textContent = ids.length && ids.every((id) => picked.has(id)) ? "取消全選" : "全選這區";
+  });
+  const show = picked.size > 0 && (tab === "board" || tab === "area") && !$("vBoard").classList.contains("hide");
+  $("pickBar").classList.toggle("hide", !show); document.body.classList.toggle("picking", show);
+  $("pickN").textContent = "已選 " + picked.size + " 項";
+  if (!claiming) $("pickGo").textContent = "一鍵認領這 " + picked.size + " 項";
+}
+let claiming = false;
+/* 一項一項呼叫認領 API，全部跑完才更新一次畫面；已經被認領的跳過 */
+async function claimMany(ids) {
+  if (!ids.length || claiming) return;
+  claiming = busy = true;
+  const btns = [...document.querySelectorAll("[data-zclaim], #claimArea, #pickGo")];
+  btns.forEach((b) => (b.disabled = true)); $("pickGo").textContent = "認領中⋯⋯";
+  let ok = 0, skip = 0, fail = null;
+  for (const id of ids) {
+    try { if (await api("chores_claim", { p_code: me.code, p_role: me.role, p_ids: [id] })) ok++; else skip++; picked.delete(id); }
+    catch (err) { fail = err; break; }
+  }
+  claiming = busy = false; btns.forEach((b) => (b.disabled = false));
+  const msg = [ok ? "已認領 " + ok + " 項，今晚加油！" : "", skip ? "有 " + skip + " 項另一半已經認領了" : "", fail ? "剩下 " + (ids.length - ok - skip) + " 項沒認領到。" + errText(fail) : ""].filter(Boolean).join("\n");
+  syncPick(); toast(msg, 3600); await refresh();
+}
+$("pickGo").addEventListener("click", () => claimMany([...picked]));
+$("pickClear").addEventListener("click", () => { picked.clear(); syncPick(); });
+$("claimArea").addEventListener("click", () => claimMany(zoneIds.area.slice()));
+$("thankMore").addEventListener("click", () => { thanksAll = true; render(); });
+/* 單顆認領：先從待認領移走，連線失敗或已被認領再依最新資料還原 */
+async function claimOne(id) {
+  const t = data.tasks.find((x) => x.id === id); if (!t || busy) return;
+  busy = true;
+  Object.assign(t, { status: "claimed", claimed_by: me.role }); render();
+  try {
+    const n = await api("chores_claim", { p_code: me.code, p_role: me.role, p_ids: [id] });
+    toast(n ? "認領了，到「進行中」看細項" : "這項另一半已經認領了");
+  } catch (err) { Object.assign(t, { status: "open", claimed_by: null }); render(); toast(errText(err)); }
+  busy = false; await refresh(true);
+}
+
 function showSec(k) {
-  tab = k;
+  tab = k; syncPick();
   document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x.dataset.tab === k));
   ["board", "area", "done", "jj", "set"].forEach((n) => $("t" + n[0].toUpperCase() + n.slice(1)).classList.toggle("hide", n !== k));
   const top = document.querySelector(".board").getBoundingClientRect().top + scrollY - 10;
@@ -1141,13 +1324,26 @@ function showSec(k) {
 document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => showSec(b.dataset.tab)));
 
 $("vBoard").addEventListener("click", (e) => {
-  const el = e.target.closest("button"); if (!el) return;
+  const el = e.target.closest("button");
+  if (!el) {
+    const card = !e.target.closest("a") && e.target.closest("[data-sel]"); if (!card || claiming) { if (claiming) syncPick(); return; }
+    const id = card.dataset.sel; if (!picked.delete(id)) picked.add(id);
+    syncPick(); return;
+  }
   const d = el.dataset;
+  if (d.pick) {
+    e.preventDefault(); if (claiming) return; /* 在收合標題裡，不要順便開合 */
+    const ids = zoneIds[d.pick], all = ids.every((id) => picked.has(id));
+    ids.forEach((id) => (all ? picked.delete(id) : picked.add(id)));
+    if (d.pick === "3" && !all) $("z3").open = true;
+    syncPick(); return;
+  }
+  if (d.zclaim) { claimMany(zoneIds[d.zclaim].slice()); return; }
   if (d.openTp !== undefined) openSheet();
   else if (d.view) showSec(d.view);
   else if (d.bigclean !== undefined) { openSheet(false, "B"); }
   else if (d.area) { area = d.area; render(); }
-  else if (d.claim) act("chores_claim", { p_role: me.role, p_ids: [d.claim] }, "認領了，到「進行中」看細項");
+  else if (d.claim) claimOne(d.claim);
   else if (d.done) act("chores_complete", { p_role: me.role, p_id: d.done }, "辛苦了！");
   else if (d.release) act("chores_release", { p_id: d.release }, "已放回待認領池");
   else if (d.take) act("chores_takeover", { p_role: me.role, p_id: d.take }, "你接手了，謝謝你 cover");
@@ -1163,12 +1359,9 @@ $("vBoard").addEventListener("change", (e) => {
   const t = data.tasks.find((x) => x.id === c.dataset.step); if (t) t.steps[+c.dataset.i].done = c.checked;
   act("chores_step", { p_id: c.dataset.step, p_index: +c.dataset.i, p_done: c.checked });
 });
-function claimMany(ids) { if (ids.length) act("chores_claim", { p_role: me.role, p_ids: ids }, "一次認領 " + ids.length + " 項，太帥了"); }
-$("claimAll").addEventListener("click", () => claimMany(data.tasks.filter((t) => t.status === "open").map((t) => t.id)));
-$("claimArea").addEventListener("click", () => claimMany(data.tasks.filter((t) => t.status === "open" && t.area === area).map((t) => t.id)));
 $("qAdd").addEventListener("click", () => {
   const title = $("qTitle").value.trim(); if (!title) { toast("先寫家事名稱"); $("qTitle").focus(); return; }
-  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("qArea").value, repeat: "none", steps: [] }] }, "已放進待認領");
+  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("qArea").value, repeat: "none", steps: [] }] }, "已放進「不急，但要找時間做」"); $("z3").open = true;
   $("qTitle").value = "";
 });
 $("qTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") $("qAdd").click(); });
@@ -1248,7 +1441,7 @@ $("addCustom").addEventListener("click", () => {
   const steps = $("nSteps").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 12).map((s) => ({ text: s.slice(0, 40), done: false }));
   closeSheet();
   const rv = $("nRepeat").value;
-  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("nArea").value, repeat: rv, repeat_days: { daily: 1, weekly: 7, monthly: 30 }[rv] || null, start_in: rv === "none" ? null : 0, steps }] }, "已放進待認領池");
+  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("nArea").value, repeat: rv, repeat_days: { daily: 1, weekly: 7, monthly: 30 }[rv] || null, start_in: rv === "none" ? null : 0, steps }] }, "已放進待認領"); if (rv === "none") $("z3").open = true;
   $("nTitle").value = ""; $("nSteps").value = "";
 });
 
@@ -1314,6 +1507,7 @@ async function addTemplates(picked) {
       if (!/check constraint|repeat_check/.test(err.message)) throw err;
       await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: picked.map(tplPayload).map((t) => Object.assign(t, { repeat: t.repeat === "custom" ? (t.repeat_days <= 3 ? "daily" : t.repeat_days <= 20 ? "weekly" : "monthly") : t.repeat })) });
     }
+    if (picked.some((t) => !t.days)) $("z3").open = true;
     toast("已加入 " + picked.length + " 項");
   } catch (err) { toast(errText(err)); }
   busy = false; await refresh();
