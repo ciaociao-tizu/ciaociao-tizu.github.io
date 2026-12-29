@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261229-1500">
+<meta name="site-version" content="20261229-1515">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261229-1500";
+  var V = "20261229-1515";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -192,8 +192,8 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <div class="lp-pain"><span class="lp-emo" aria-hidden="true">📅</span><div><b>連爸爸的行程都要媽媽排</b><p>腦袋已經要記太多事，不想再幫他安排</p></div></div>
     </div>
     <div class="lp-shots">
-      <figure><img src="preview-board.jpg?v=20261229-1500" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
-      <figure><img src="preview-done.jpg?v=20261229-1500" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
+      <figure><img src="preview-board.jpg?v=20261229-1515" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
+      <figure><img src="preview-done.jpg?v=20261229-1515" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
     </div>
     <div class="lp-core">
       <h3>最重要的不是公平，<br>而是彼此互相 cover、互相支援。</h3>
@@ -463,6 +463,22 @@ textarea.input { min-height: 5rem; resize: vertical; }
     </section>
     <section id="tDone" class="hide">
       <div class="card weekcard"><p class="kicker">這週的成果</p><h2 id="weekTitle">這週一起完成了 0 件</h2></div>
+      <div class="stats donestats">
+        <div class="stat"><img class="mochi" src="chore-board-mom-mochi.png" alt=""><div><span>媽媽今天完成</span><br><b id="sMom">0</b> <span>件</span><br><small>本週 <em id="sMomW">0</em> 件</small></div></div>
+        <div class="stat"><img class="mochi" src="chore-board-dad-mochi.png" alt=""><div><span>爸爸今天完成</span><br><b id="sDad">0</b> <span>件</span><br><small>本週 <em id="sDadW">0</em> 件</small></div></div>
+      </div>
+      <div class="card tog">
+        <div class="togrow" id="togToday"></div>
+        <div class="togrow" id="togWeek"></div>
+        <p class="togmsg" id="togMsg"></p>
+      </div>
+      <div class="card tog month">
+        <div class="mface"><img class="mochi" src="chore-board-mom-mochi.png" alt=""><img class="mochi" src="chore-board-dad-mochi.png" alt=""></div>
+        <p class="kicker">這個月</p>
+        <h3 id="monthTitle">這個月爸爸媽媽合力完成了 0 件</h3>
+        <div class="togrow" id="togMonth"></div>
+        <p class="togmsg" id="monthMsg"></p>
+      </div>
       <div class="h3row"><h3>感謝留言板</h3></div>
       <div class="card">
         <label class="field" style="margin-top:0"><span id="thankTo">寫給另一半</span><textarea class="input" id="thankMsg" maxlength="200" placeholder="謝謝你今天洗碗，我可以早點陪孩子睡覺。"></textarea></label>
@@ -470,12 +486,6 @@ textarea.input { min-height: 5rem; resize: vertical; }
       </div>
       <div class="list" id="thankList" style="margin-top:0.8rem"></div>
       <button class="btn ghost full hide" id="thankMore" style="margin-top:0.8rem"></button>
-      <details class="later each"><summary>看媽媽、爸爸各完成幾件</summary>
-      <div class="stats">
-        <div class="stat"><img class="mochi" src="chore-board-mom-mochi.png" alt=""><div><b id="sMom">0</b><br><span>媽媽完成</span></div></div>
-        <div class="stat"><img class="mochi" src="chore-board-dad-mochi.png" alt=""><div><b id="sDad">0</b><br><span>爸爸完成</span></div></div>
-      </div>
-      </details>
       <div class="h3row"><h3>最近完成</h3></div>
       <div class="list" id="doneList"></div>
     </section>
@@ -818,6 +828,33 @@ h1, h2, h3 { font-weight: 900; }
 .jjlink { display: block; margin: 0.7rem 0 0; font-size: 0.76rem; line-height: 1.5; }
 .weekcard { text-align: center; padding: 1.5rem 1.1rem; }
 .weekcard h2 { font-size: clamp(1.4rem, 6.4vw, 1.9rem); }
+.donestats { margin: 0.8rem 0 0.7rem; }
+.donestats .stat { align-items: center; }
+.donestats .stat b { font-size: 2.2rem; color: var(--ink); }
+.donestats .stat small { font-size: 0.8rem; color: var(--mute); }
+.donestats .stat em { font-style: normal; font-weight: 700; color: var(--ink-soft); }
+.tog { margin-bottom: 0.7rem; }
+.togrow + .togrow { margin-top: 0.9rem; }
+.togh { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.togh span { font-weight: 700; color: var(--ink-soft); font-size: 0.9rem; }
+.togh b { font-family: var(--serif); font-size: 1.5rem; }
+.togh b small { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-soft); margin-left: 0.15rem; }
+.tbar { display: flex; height: 0.85rem; border-radius: 999px; overflow: hidden; background: var(--skin-2); margin: 0.4rem 0 0.3rem; }
+.tbar i { display: block; height: 100%; }
+.tbar .m { background: var(--rose); }
+.tbar .d { background: var(--latte); }
+.tleg { display: flex; gap: 0.9rem; font-size: 0.8rem; color: var(--ink-soft); }
+.tleg i { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.3rem; vertical-align: 0.05rem; }
+.tleg .m { background: var(--rose); } .tleg .d { background: var(--latte); }
+.togmsg { margin: 0.8rem 0 0; color: var(--rose-deep); font-weight: 700; font-size: 0.92rem; }
+.tog.month { text-align: center; }
+.tog.month .togh { display: none; }
+.tog.month .togh, .tog.month .tleg { text-align: left; }
+.tog.month h3 { font-size: 1.15rem; margin: 0.2rem 0 0.7rem; }
+.tog.month h3 b { font-family: var(--serif); font-size: 2rem; color: var(--rose-deep); }
+.mface { display: flex; justify-content: center; }
+.mface .mochi { width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 3px solid var(--cream); }
+.mface .mochi + .mochi { margin-left: -0.7rem; }
 .each .stats { padding: 0 0 0.8rem; }
 .each .stat { padding: 0.5rem 0.7rem; background: var(--skin); box-shadow: none; border-radius: 1rem; }
 .each .stat img.mochi { width: 2rem; height: 2rem; }
@@ -873,7 +910,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261229-1500"></script>
+<script src="config.js?v=20261229-1515"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1337,8 +1374,25 @@ function render() {
   const weekAgo = Date.now() - 7 * 864e5;
   const week = done.filter((t) => new Date(t.done_at).getTime() > weekAgo);
   $("weekTitle").textContent = "這週一起完成了 " + week.length + " 件";
-  $("sMom").textContent = week.filter((t) => t.done_by === "mom").length;
-  $("sDad").textContent = week.filter((t) => t.done_by === "dad").length;
+  /* 成果：今天（台灣時間 00:00 起）、本週（最近 7 天）、這個月（台灣時間 1 號起） */
+  const tw = new Date(Date.now() + 8 * 36e5);
+  const dayStart = Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), tw.getUTCDate()) - 8 * 36e5;
+  const monStart = Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), 1) - 8 * 36e5;
+  const since = (ms) => done.filter((t) => new Date(t.done_at).getTime() >= ms);
+  const split = (list) => ({ mom: list.filter((t) => t.done_by === "mom").length, dad: list.filter((t) => t.done_by === "dad").length, all: list.length });
+  const dT = split(since(dayStart)), dW = split(week), dM = split(since(monStart));
+  $("sMom").textContent = dT.mom; $("sDad").textContent = dT.dad;
+  $("sMomW").textContent = dW.mom; $("sDadW").textContent = dW.dad;
+  const bar = (label, c) => '<div class="togh"><span>' + label + "</span><b>" + c.all + "<small>件</small></b></div>" +
+    '<div class="tbar" role="img" aria-label="' + label + "媽媽 " + c.mom + " 件、爸爸 " + c.dad + ' 件">' +
+    (c.all ? '<i class="m" style="width:' + (c.mom / c.all * 100) + '%"></i><i class="d" style="width:' + (c.dad / c.all * 100) + '%"></i>' : "") + "</div>" +
+    '<div class="tleg"><span><i class="m"></i>媽媽 ' + c.mom + '</span><span><i class="d"></i>爸爸 ' + c.dad + "</span></div>";
+  $("togToday").innerHTML = bar("今天一起完成", dT);
+  $("togWeek").innerHTML = bar("本週一起完成", dW);
+  $("togMsg").textContent = dT.all ? "今天你們一起照顧了這個家 💛" : dW.all ? "今天還沒打勾也沒關係，挑一件小事一起開始吧 🌱" : "從一件小事開始，一起把家照顧好 🌱";
+  $("monthTitle").innerHTML = "這個月爸爸媽媽合力完成了 <b>" + dM.all + "</b> 件";
+  $("togMonth").innerHTML = bar("這個月", dM);
+  $("monthMsg").textContent = dM.all ? "你們為這個家一起付出了這麼多 💛" : "這個月才剛開始，一起慢慢來 🌱";
   $("doneList").innerHTML = done.length ? done.slice(0, 30).map(taskHtml).join("") : '<div class="empty">完成的家事會出現在這裡。</div>';
   $("thankList").innerHTML = data.thanks.length ? data.thanks.slice(0, thanksAll ? undefined : 10).map((h) =>
     '<div class="msg"><img class="av" src="' + "chore-board-" + (h.from_role === "mom" ? "mom" : "dad") + '-mochi.png" alt=""><div><p>' + esc(h.message) + "</p><small>" +
