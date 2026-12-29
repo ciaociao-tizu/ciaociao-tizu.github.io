@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261229-1445">
+<meta name="site-version" content="20261229-1500">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261229-1445";
+  var V = "20261229-1500";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -192,8 +192,8 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <div class="lp-pain"><span class="lp-emo" aria-hidden="true">📅</span><div><b>連爸爸的行程都要媽媽排</b><p>腦袋已經要記太多事，不想再幫他安排</p></div></div>
     </div>
     <div class="lp-shots">
-      <figure><img src="preview-board.jpg?v=20261229-1445" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
-      <figure><img src="preview-done.jpg?v=20261229-1445" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
+      <figure><img src="preview-board.jpg?v=20261229-1500" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
+      <figure><img src="preview-done.jpg?v=20261229-1500" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
     </div>
     <div class="lp-core">
       <h3>最重要的不是公平，<br>而是彼此互相 cover、互相支援。</h3>
@@ -343,6 +343,18 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 .x.warn { color: var(--rose-deep); font-weight: 700; }
 .x.ed { color: var(--rose-deep); font-weight: 700; }
 .task .t1 .x { flex: none; }
+.tools { display: flex; gap: 0.35rem; margin-left: auto; flex: none; }
+.tb { border: 1px solid var(--line); background: #fff; color: var(--ink-soft); border-radius: 999px; padding: 0.25rem 0.6rem; font: inherit; font-size: 0.78rem; white-space: nowrap; font-weight: 700; min-height: 2rem; cursor: pointer; }
+.tb.del { color: #B23B44; border-color: #EBC3C3; background: #FFF3F2; }
+.btn.danger { background: #B23B44; color: #fff; border-color: #B23B44; }
+.edel { margin-top: 1.4rem; }
+#tplNote .tplcard, #cfm .tplcard { position: fixed; z-index: 41; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(22rem, calc(100% - 2.4rem)); background: var(--cream); border-radius: 1.5rem; padding: 1.6rem 1.3rem 1.3rem; text-align: center; box-shadow: 0 20px 50px rgba(52, 35, 31, 0.25); }
+#tplNote .sheet-bg, #cfm .sheet-bg { z-index: 40; }
+.tplcard .mochi { width: 4.5rem; height: 4.5rem; border-radius: 50%; }
+.tplcard h3 { margin: 0.6rem 0 0.3rem; font-size: 1.15rem; }
+.tplcard p { margin: 0 0 1.1rem; color: var(--ink-soft); }
+.tplx { position: absolute; top: 0.6rem; right: 0.7rem; border: 0; background: none; font-size: 1.1rem; color: var(--mute); padding: 0.4rem; cursor: pointer; }
+.cfmrow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .erow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .einline { display: flex; align-items: center; gap: 0.5rem; }
 .einline .input { width: 5.5rem; }
@@ -395,10 +407,11 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <div class="card qa">
           <p class="kicker">快速新增</p>
           <input class="input" id="qTitle" maxlength="60" placeholder="例：洗碗">
-          <div class="qrow"><select class="input" id="qArea" aria-label="區域"></select><button class="btn" id="qAdd">新增</button></div>
+          <div class="qrow"><select class="input" id="qArea" aria-label="區域"></select><select class="input" id="qRepeat" aria-label="頻率"><option value="0">只做一次</option><option value="1">每天</option><option value="2">每 2 天</option><option value="3">每 3 天</option><option value="7">每週</option><option value="30">每月</option><option value="c">自訂幾天</option></select></div>
+          <span class="aqdays qdays hide" id="qDaysWrap">每 <input class="input" id="qDays" type="number" min="1" max="365" inputmode="numeric" aria-label="每幾天"> 天</span>
+          <button class="btn full qaddbtn" id="qAdd">新增</button>
           <button class="linkbtn notelink" data-notefor="qNote">＋備註</button>
           <textarea class="input noteinput hide" id="qNote" maxlength="300" rows="2" placeholder="例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾" aria-label="備註"></textarea>
-          <button class="linkbtn" id="openAdd">＋ 從範本家事挑</button>
         </div>
         <div class="card bc">
           <p class="kicker">年底大掃除清單</p>
@@ -564,6 +577,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <label class="field"><span>備註（用什麼清潔劑、工具）</span><textarea class="input" id="eNote" maxlength="300" rows="3" placeholder="例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾"></textarea></label>
     <button class="btn full" id="eSave">儲存修改</button>
     <p class="err" id="eErr"></p>
+    <button class="btn full danger edel" id="eDel">刪除這項家事</button>
   </div></div>
 </div>
 
@@ -576,6 +590,26 @@ textarea.input { min-height: 5rem; resize: vertical; }
   <p>這支手機已經加入另一個家。換過去之後，要用原本的代碼才能回來，請先記下來：<span class="code-ref" id="askCode"></span></p>
   <div class="row"><button class="btn ghost" id="askNo">先不要</button><button class="btn" id="askYes">確定，換過去</button></div>
 </div></div>
+
+<div id="tplNote" class="hide">
+  <div class="sheet-bg" data-tplclose></div>
+  <div class="tplcard" role="dialog" aria-label="鐵喬家的家事模板">
+    <button class="tplx" data-tplclose aria-label="關閉">✕</button>
+    <img class="mochi" src="chore-board-mom-mochi.png" alt="">
+    <h3>這是鐵喬家的家事模板</h3>
+    <p>你可以自行修改成自己家的版本</p>
+    <button class="btn full" data-tplclose>開始使用</button>
+  </div>
+</div>
+
+<div id="cfm" class="hide">
+  <div class="sheet-bg" data-cfm="no"></div>
+  <div class="tplcard" role="alertdialog" aria-labelledby="cfmT">
+    <h3 id="cfmT"></h3>
+    <p>刪除後就找不回來了。</p>
+    <div class="cfmrow"><button class="btn ghost" data-cfm="no">取消</button><button class="btn danger" data-cfm="yes">刪除</button></div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -695,7 +729,9 @@ h1, h2, h3 { font-weight: 900; }
 .qa .input { min-height: 2.6rem; padding: 0.4rem 0.8rem; font-size: 16px; }
 .qrow { display: flex; flex-direction: column; gap: 0.5rem; }
 @media (min-width: 560px) { .qrow { flex-direction: row; } }
-.qrow select { flex: 1; }
+.qrow select { flex: 1; min-width: 0; }
+.qdays { margin-top: 0.5rem; }
+.qaddbtn { margin-top: 0.5rem; min-height: 2.6rem; }
 .aqa { display: grid; gap: 0.5rem; background: var(--cream); border: 1px solid var(--line); border-radius: 1.1rem; padding: 0.75rem; margin: 0 0 0.8rem; }
 .aqrow { display: flex; gap: 0.5rem; align-items: center; }
 .aqrow select { flex: 1; }
@@ -837,7 +873,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261229-1445"></script>
+<script src="config.js?v=20261229-1500"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -916,6 +952,15 @@ const TPL_B = [ /* B 年底大掃除 10 件：平常掃不到的地方，一次�
   { title: "牆角天花板蜘蛛網", area: "其他", days: 0, start: 0, steps: ["長柄除塵撢掃牆角與天花板", "燈具周邊一起掃", "掉落的灰塵吸乾淨"] },
   { title: "鞋櫃深處", area: "玄關", days: 0, start: 0, steps: ["鞋子全部拿出來", "吸掉沙土", "層板擦拭｜濃縮萬用家事皂稀釋", "角落黴斑｜速效除黴凝膠", "晾乾再放回鞋子"] },
 ];
+/* 鐵喬家模板：新家庭第一次進任務板自動套用 */
+const TIEQIAO_TPL = [
+  ["洗碗", "廚房", 1, ["記得洗孩子的學校餐具和水壺"]], ["掃地吸地板", "客廳", 1], ["書包和聯絡簿檢查", "孩子", 1], ["玩具歸位", "孩子", 1],
+  ["洗衣服晾衣服", "洗衣", 3], ["摺衣服收衣櫃", "洗衣", 3],
+  ["清潔浴室", "浴室", 7, ["洗馬桶", "刷乾濕分離溝槽", "洗手檯", "鏡子水垢", "地板刷洗"]], ["拖地", "客廳", 7], ["床墊吸塵蟎", "臥室", 7],
+  ["後陽臺地板沖洗", "後陽臺", 7], ["清冰箱過期食品", "廚房", 7], ["檢查日用品庫存", "採買補貨", 7], ["買菜補食材", "採買補貨", 7], ["鞋櫃整理", "玄關", 7],
+  ["冷氣濾網清洗", "客廳", 30], ["抽油煙機濾網清洗", "廚房", 30], ["浴室地板防滑深度清潔", "浴室", 30], ["檢查燈泡和電池", "其他", 30]
+].map(([title, area, days, steps]) => ({ title, area, steps: (steps || []).map((x) => ({ text: x, done: false })),
+  repeat: days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom", repeat_days: days, start_in: 0 }));
 const TPLS = [{ key: "A", name: "A 日常家事", list: TPL_A }, { key: "B", name: "B 年底大掃除（一次性）", list: TPL_B }];
 
 const JJ_ITEMS = /濃縮萬用家事皂|速效除黴凝膠|剋菌液/;
@@ -1164,9 +1209,7 @@ async function refresh(quiet) {
     if (news) setTimeout(() => toast(news, 3000), $("toast").classList.contains("on") ? 2600 : 0);
     lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
     render();
-    if (firstRun || (!data.tasks.length && !store.get("chores.tpShown." + me.code, false))) {
-      firstRun = false; store.set("chores.tpShown." + me.code, true); openSheet(true);
-    }
+    if (firstRun) { firstRun = false; if (!data.tasks.length && !store.get("chores.tplApplied." + me.code, false)) applyTemplate(); }
   } catch (err) {
     if (!me || me.code !== code) return;
     if (err.message === "bad_code") { store.del("chores.me"); me = null; toast("這組代碼已失效，請重新加入"); go("home"); return; }
@@ -1215,7 +1258,7 @@ function taskHtml(t) {
     if (t.done_by !== me.role) acts = '<button class="btn small ghost" data-thank="' + esc(t.title) + '">謝謝' + ROLE[t.done_by] + "</button>";
   }
   const open = t.status === "open", on = open && picked.has(t.id);
-  const tools = t.status !== "done" ? '<button class="x ed" data-edit="' + esc(t.id) + '">編輯</button><button class="x" data-del="' + esc(t.id) + '">刪除</button>' : "";
+  const tools = t.status !== "done" ? '<span class="tools"><button class="tb" data-edit="' + esc(t.id) + '">編輯</button><button class="tb del" data-del="' + esc(t.id) + '">刪除</button></span>' : "";
   return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + (on ? " sel" : "") + '"' + (open ? ' data-sel="' + esc(t.id) + '"' : "") + ">" +
     (open ? '<div class="t1"><input type="checkbox" class="pk" aria-label="選取 ' + esc(t.title) + '"' + (on ? " checked" : "") + ">" + tools + "</div><h3>" + esc(t.title) + "</h3>"
       : '<div class="t1"><h3>' + esc(t.title) + "</h3>" + tools + "</div>") + meta + state +
@@ -1265,7 +1308,7 @@ function render() {
   $("z1n").textContent = zone[1].length; $("z2n").textContent = zone[2].length;
   $("z3t").textContent = "不急，但要找時間做（" + zone[3].length + "）";
   $("poolEmpty").innerHTML = !data.tasks.length
-    ? '<div class="card start-card"><p class="kicker">第一步</p><h3>從範本家事挑選</h3><p>日常 21 件、年底大掃除 10 件，勾你家要的就好。</p><button class="btn" data-open-tp>挑選範本家事</button></div>'
+    ? '<div class="empty">任務板還沒有家事，用上面的「快速新增」加第一項吧。</div>'
     : !todayN && open.length === later.length ? '<div class="empty">目前沒有待認領的家事，辛苦了！</div>' : "";
   $("laterWrap").classList.toggle("hide", !later.length);
   $("laterN").textContent = later.length;
@@ -1386,10 +1429,7 @@ $("vBoard").addEventListener("click", (e) => {
   else if (d.release) act("chores_release", { p_id: d.release }, "已放回待認領池");
   else if (d.take) act("chores_takeover", { p_role: me.role, p_id: d.take }, "你接手了，謝謝你 cover");
   else if (d.edit) openEdit(d.edit);
-  else if (d.del) {
-    if (el.classList.contains("warn")) act("chores_delete", { p_id: d.del }, "已刪除");
-    else { el.classList.add("warn"); el.textContent = "確定刪除？"; setTimeout(() => { el.classList.remove("warn"); el.textContent = "刪除"; }, 3000); }
-  }
+  else if (d.del) askDelete(d.del);
   else if (d.thank) { showSec("done"); $("thankMsg").value = "謝謝你完成「" + d.thank + "」！"; $("thankMsg").dataset.task = d.thank; $("thankMsg").focus(); }
 });
 $("vBoard").addEventListener("change", (e) => {
@@ -1397,11 +1437,24 @@ $("vBoard").addEventListener("change", (e) => {
   const t = data.tasks.find((x) => x.id === c.dataset.step); if (t) t.steps[+c.dataset.i].done = c.checked;
   act("chores_step", { p_id: c.dataset.step, p_index: +c.dataset.i, p_done: c.checked });
 });
-$("qAdd").addEventListener("click", () => {
+$("qRepeat").addEventListener("change", () => { $("qDaysWrap").classList.toggle("hide", $("qRepeat").value !== "c"); if ($("qRepeat").value === "c") $("qDays").focus(); });
+$("qAdd").addEventListener("click", async () => {
+  if (busy) return;
   const title = $("qTitle").value.trim(); if (!title) { toast("先寫家事名稱"); $("qTitle").focus(); return; }
-  const note = noteVal("qNote"); noteReset("qNote");
-  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("qArea").value, repeat: "none", steps: [], note }] }, "已放進「不急，但要找時間做」"); $("z3").open = true;
-  $("qTitle").value = "";
+  if (liveTitles().has(title)) { toast("已經有『" + title + "』了"); return; }
+  const days = freqDays("qRepeat", "qDays");
+  if (days < 0) { toast("自訂天數請填 1 到 365"); $("qDays").focus(); return; }
+  const note = noteVal("qNote");
+  const task = { title, area: $("qArea").value, steps: [], note, repeat: repeatOf(days), repeat_days: days || null, start_in: days ? 0 : null };
+  busy = true; const btn = $("qAdd"); btn.disabled = true; btn.textContent = "新增中⋯";
+  try {
+    await addTasks([task]);
+    $("qTitle").value = ""; $("qDays").value = ""; $("qRepeat").value = "0"; $("qDaysWrap").classList.add("hide"); noteReset("qNote");
+    toast("已加入「" + title + "」");
+    if (!days || days > 7) $("z3").open = true;
+  } catch (err) { toast(errText(err)); }
+  busy = false; await refresh(); noteWarn(note);
+  btn.disabled = false; btn.textContent = "新增";
 });
 $("qTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") $("qAdd").click(); });
 
@@ -1410,6 +1463,23 @@ const noteVal = (id) => $(id).value.trim().slice(0, 300);
 const noteReady = () => (data.tasks.length ? data.tasks.some((t) => "note" in t) : null);
 const noteWarn = (note) => { if (note && noteReady() === false) setTimeout(() => toast("備註沒存到：要先執行資料庫更新 2"), 900); };
 const noteReset = (id) => { $(id).value = ""; $(id).classList.add("hide"); const l = document.querySelector('[data-notefor="' + id + '"]'); if (l) l.classList.remove("hide"); };
+
+/* 頻率：天數 → repeat；資料庫不收 custom 時退回最接近的 */
+const repeatOf = (days) => (!days ? "none" : days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom");
+async function addTasks(tasks) {
+  try { return await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: tasks }); }
+  catch (err) {
+    if (!/check constraint|repeat_check/.test(err.message)) throw err;
+    return await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: tasks.map((t) => Object.assign({}, t, { repeat: t.repeat === "custom" ? (t.repeat_days <= 3 ? "daily" : t.repeat_days <= 20 ? "weekly" : "monthly") : t.repeat })) });
+  }
+}
+/* 防重複：這個家已經有同名、還沒完成的家事就不再加 */
+const liveTitles = (tasks) => new Set((tasks || data.tasks).filter((t) => t.status !== "done").map((t) => t.title));
+const dedupe = (list, tasks) => { const have = liveTitles(tasks), out = []; list.forEach((t) => { if (!have.has(t.title)) { have.add(t.title); out.push(t); } }); return out; };
+function freqDays(selId, daysId) {
+  const rv = $(selId).value; if (rv !== "c") return +rv;
+  const d = parseInt($(daysId).value, 10); return d >= 1 && d <= 365 ? d : -1;
+}
 
 /* 依區域：直接在這一區快速新增 */
 let areaFresh = null;
@@ -1420,6 +1490,7 @@ $("aqAdd").addEventListener("click", async () => {
   const here = area, title = $("aqTitle").value.trim();
   if (!title) { toast("先寫家事名稱"); $("aqTitle").focus(); return; }
   if (data.tasks.some((t) => t.status !== "done" && t.area === here && t.title === title)) { toast(here + "已經有『" + title + "』了"); return; }
+  if (liveTitles().has(title)) { toast("已經有『" + title + "』了"); return; }
   const rv = $("aqRepeat").value, days = rv === "c" ? parseInt($("aqDays").value, 10) : +rv;
   if (rv === "c" && !(days >= 1 && days <= 365)) { toast("自訂天數請填 1 到 365"); $("aqDays").focus(); return; }
   const note = noteVal("aqNote");
@@ -1499,7 +1570,6 @@ $("presetList").addEventListener("change", (e) => {
 });
 $("tpAll").addEventListener("click", () => { document.querySelectorAll("[data-p]").forEach((x) => (x.checked = true)); tpSync(); });
 $("tpNone").addEventListener("click", () => { document.querySelectorAll("[data-p]").forEach((x) => (x.checked = false)); tpSync(); });
-$("openAdd").addEventListener("click", openSheet);
 $("sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
 document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", x === b));
@@ -1514,6 +1584,7 @@ $("addPresets").addEventListener("click", () => {
 $("addCustom").addEventListener("click", () => {
   const title = $("nTitle").value.trim();
   if (!title) { $("sheetErr").textContent = "請寫家事名稱。"; return; }
+  if (liveTitles().has(title)) { $("sheetErr").textContent = "已經有『" + title + "』了。"; return; }
   const steps = $("nSteps").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 12).map((s) => ({ text: s.slice(0, 40), done: false }));
   closeSheet();
   const rv = $("nRepeat").value, note = noteVal("nNote");
@@ -1553,6 +1624,19 @@ function openEdit(id) {
   document.querySelector("#esheet .sheet").scrollTop = 0;
 }
 $("eRepeat").addEventListener("change", eSync);
+$("eDel").addEventListener("click", () => { const id = editId; $("esheet").classList.add("hide"); askDelete(id); });
+/* 刪除前確認 */
+let cfmId = null;
+function askDelete(id) {
+  const t = data.tasks.find((x) => x.id === id); if (!t) return;
+  cfmId = id; $("cfmT").textContent = "確定刪除『" + t.title + "』嗎？"; $("cfm").classList.remove("hide");
+}
+$("cfm").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cfm]"); if (!b) return;
+  $("cfm").classList.add("hide");
+  if (b.dataset.cfm === "yes" && cfmId) act("chores_delete", { p_id: cfmId }, "已刪除");
+  cfmId = null;
+});
 $("esheet").addEventListener("click", (e) => { if (e.target.closest("[data-eclose]")) $("esheet").classList.add("hide"); });
 $("eSave").addEventListener("click", async () => {
   const t = data.tasks.find((x) => x.id === editId); if (!t) return;
@@ -1579,6 +1663,8 @@ $("eSave").addEventListener("click", async () => {
 
 /* 加入範本：資料庫還沒更新「每 N 天」時，先用最接近的週期加入 */
 async function addTemplates(picked) {
+  const all = picked.length; picked = dedupe(picked);
+  if (!picked.length) { toast("勾選的家事都已經在任務板上了"); return; }
   busy = true;
   try {
     try { await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: picked.map(tplPayload) }); }
@@ -1587,10 +1673,26 @@ async function addTemplates(picked) {
       await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: picked.map(tplPayload).map((t) => Object.assign(t, { repeat: t.repeat === "custom" ? (t.repeat_days <= 3 ? "daily" : t.repeat_days <= 20 ? "weekly" : "monthly") : t.repeat })) });
     }
     if (picked.some((t) => !t.days)) $("z3").open = true;
-    toast("已加入 " + picked.length + " 項");
+    toast("已加入 " + picked.length + " 項" + (all > picked.length ? "（" + (all - picked.length) + " 項已經有了，跳過）" : ""));
   } catch (err) { toast(errText(err)); }
   busy = false; await refresh();
 }
+
+/* 新家庭：自動套用鐵喬家模板（一個家只套一次；送出前再確認這個家真的沒有家事） */
+async function applyTemplate() {
+  const code = me.code; busy = true;
+  try {
+    const now = await api("chores_list", { p_code: code });
+    if (!now.tasks.length && !store.get("chores.tplApplied." + code, false)) {
+      store.set("chores.tplApplied." + code, true);
+      await addTasks(dedupe(TIEQIAO_TPL, now.tasks));
+      if (!store.get("chores.tplNote." + code, false)) $("tplNote").classList.remove("hide");
+    }
+  } catch (err) { store.del("chores.tplApplied." + code); toast(errText(err)); }
+  busy = false; await refresh();
+}
+function closeTplNote() { $("tplNote").classList.add("hide"); if (me) store.set("chores.tplNote." + me.code, true); showSec("board"); window.scrollTo(0, 0); }
+$("tplNote").addEventListener("click", (e) => { if (e.target.closest("[data-tplclose]")) closeTplNote(); });
 
 /* 邀請另一半：一鍵複製整段（說明、連結、家庭代碼、加入步驟） */
 function inviteText(code, role) {
