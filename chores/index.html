@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261229-1430">
+<meta name="site-version" content="20261229-1445">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261229-1430";
+  var V = "20261229-1445";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -192,8 +192,8 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <div class="lp-pain"><span class="lp-emo" aria-hidden="true">📅</span><div><b>連爸爸的行程都要媽媽排</b><p>腦袋已經要記太多事，不想再幫他安排</p></div></div>
     </div>
     <div class="lp-shots">
-      <figure><img src="preview-board.jpg?v=20261229-1430" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
-      <figure><img src="preview-done.jpg?v=20261229-1430" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
+      <figure><img src="preview-board.jpg?v=20261229-1445" width="780" height="1500" alt="任務板看板畫面：待認領和進行中的家事"><figcaption>自己看、自己認領</figcaption></figure>
+      <figure><img src="preview-done.jpg?v=20261229-1445" width="780" height="1500" alt="任務板成果畫面：這週一起完成的件數和感謝留言"><figcaption>一起完成、互相感謝</figcaption></figure>
     </div>
     <div class="lp-core">
       <h3>最重要的不是公平，<br>而是彼此互相 cover、互相支援。</h3>
@@ -396,6 +396,8 @@ textarea.input { min-height: 5rem; resize: vertical; }
           <p class="kicker">快速新增</p>
           <input class="input" id="qTitle" maxlength="60" placeholder="例：洗碗">
           <div class="qrow"><select class="input" id="qArea" aria-label="區域"></select><button class="btn" id="qAdd">新增</button></div>
+          <button class="linkbtn notelink" data-notefor="qNote">＋備註</button>
+          <textarea class="input noteinput hide" id="qNote" maxlength="300" rows="2" placeholder="例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾" aria-label="備註"></textarea>
           <button class="linkbtn" id="openAdd">＋ 從範本家事挑</button>
         </div>
         <div class="card bc">
@@ -440,6 +442,8 @@ textarea.input { min-height: 5rem; resize: vertical; }
           <span class="aqdays hide" id="aqDaysWrap">每 <input class="input" id="aqDays" type="number" min="1" max="365" inputmode="numeric" aria-label="每幾天"> 天</span>
         </div>
         <button class="btn" id="aqAdd">新增</button>
+        <button class="linkbtn notelink" data-notefor="aqNote">＋備註</button>
+        <textarea class="input noteinput hide" id="aqNote" maxlength="300" rows="2" placeholder="例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾" aria-label="備註"></textarea>
       </div>
       <button class="btn small zc" id="claimArea">一鍵認領這區</button>
       <div class="list pool" id="areaList"></div>
@@ -537,6 +541,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
       <label class="field"><span>區域</span><select class="input" id="nArea"></select></label>
       <label class="field"><span>多久做一次</span><select class="input" id="nRepeat"><option value="none">只做一次</option><option value="daily">每天</option><option value="weekly">每週</option><option value="monthly">每月</option></select></label>
       <label class="field"><span>細項（一行一個，可不填）</span><textarea class="input" id="nSteps" placeholder="收碗盤&#10;洗碗&#10;擦流理台"></textarea></label>
+      <label class="field"><span>備註（用什麼清潔劑、工具）</span><textarea class="input" id="nNote" maxlength="300" rows="3" placeholder="例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾"></textarea></label>
       <button class="btn full" id="addCustom">放進待認領池</button>
     </div>
     <p class="err" id="sheetErr"></p>
@@ -556,6 +561,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <div class="field" id="eStartRow"><span>什麼時候開始</span><div class="einline"><input class="input" id="eStart" type="number" min="0" max="365" inputmode="numeric"> 天後（填 0 = 今天）</div></div>
     <label class="field"><span>細項（一行一個，可不填）</span><textarea class="input" id="eSteps" rows="5"></textarea></label>
     <p class="ehint">細項文字沒改的，已打勾的會保留。</p>
+    <label class="field"><span>備註（用什麼清潔劑、工具）</span><textarea class="input" id="eNote" maxlength="300" rows="3" placeholder="例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾"></textarea></label>
     <button class="btn full" id="eSave">儲存修改</button>
     <p class="err" id="eErr"></p>
   </div></div>
@@ -696,6 +702,14 @@ h1, h2, h3 { font-weight: 900; }
 .aqdays { display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 .aqdays .input { width: 4.8rem; }
 .aqa .btn { min-height: 2.6rem; }
+.notelink { justify-self: start; font-size: 0.85rem; padding: 0.2rem 0; }
+.qa .notelink { display: block; margin-top: 0.4rem; }
+.qa .noteinput { margin-top: 0.4rem; }
+.aqa .notelink, .aqa .noteinput { grid-column: 1 / -1; }
+.noteinput { resize: vertical; }
+.tnote { display: block; width: 100%; text-align: left; margin: 0.55rem 0 0; padding: 0.5rem 0.7rem; background: #FBEFE9; border: 1px solid var(--line); border-radius: 0.8rem; font: inherit; font-size: 0.86rem; line-height: 1.5; color: var(--ink-soft); cursor: pointer; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tnote span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tnote.open span { display: block; }
 @media (min-width: 640px) { .aqa { grid-template-columns: 1.4fr 1fr auto; align-items: center; } }
 .qrow .btn { flex: none; min-height: 2.6rem; padding: 0.3rem 1rem; }
 .qa .linkbtn { font-size: 0.85rem; align-self: flex-start; padding: 0; }
@@ -823,7 +837,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261229-1430"></script>
+<script src="config.js?v=20261229-1445"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -965,7 +979,7 @@ const local = {
       case "chores_join": break;
       case "chores_list": return { tasks: f.tasks, thanks: f.thanks.slice().reverse() };
       case "chores_add":
-        a.p_tasks.forEach((t) => f.tasks.push({ id: this.uid(), title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, status: "open", claimed_by: null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }));
+        a.p_tasks.forEach((t) => f.tasks.push({ id: this.uid(), title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, note: (t.note || "").trim().slice(0, 300) || null, status: "open", claimed_by: null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }));
         r = a.p_tasks.length; break;
       case "chores_claim": r = 0; a.p_ids.forEach((id) => { const t = T(id); if (t && t.status === "open") { t.status = "claimed"; t.claimed_by = a.p_role; r++; } }); break;
       case "chores_takeover": { const t = T(a.p_id); if (t && t.status !== "done") { t.status = "claimed"; t.claimed_by = a.p_role; } break; }
@@ -983,7 +997,8 @@ const local = {
         const oldSteps = t.steps || [];
         Object.assign(t, { title: e.title, area: e.area, repeat: e.repeat, repeat_days: e.repeat === "none" ? null : e.repeat_days,
           steps: e.steps.map((x) => ({ text: x.text, done: !!(oldSteps.find((o) => o.text === x.text) || {}).done })),
-          due_on: e.repeat === "none" ? null : e.start_in != null ? addDays(e.start_in) : t.due_on || todayStr() });
+          due_on: e.repeat === "none" ? null : e.start_in != null ? addDays(e.start_in) : t.due_on || todayStr(),
+          note: "note" in e ? (e.note || "").trim().slice(0, 300) || null : t.note || null });
         break; }
       case "chores_thank": f.thanks.push({ id: this.uid(), from_role: a.p_role, to_role: a.p_role === "mom" ? "dad" : "mom", message: a.p_message, task_title: a.p_task_title, created_at: now }); break;
     }
@@ -1204,6 +1219,7 @@ function taskHtml(t) {
   return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + (on ? " sel" : "") + '"' + (open ? ' data-sel="' + esc(t.id) + '"' : "") + ">" +
     (open ? '<div class="t1"><input type="checkbox" class="pk" aria-label="選取 ' + esc(t.title) + '"' + (on ? " checked" : "") + ">" + tools + "</div><h3>" + esc(t.title) + "</h3>"
       : '<div class="t1"><h3>' + esc(t.title) + "</h3>" + tools + "</div>") + meta + state +
+    (t.note ? '<button type="button" class="tnote" data-tnote aria-label="備註，點一下展開"><span>🧴 備註：' + esc(t.note) + "</span></button>" : "") +
     (t.status === "open" ? (t.steps && t.steps.length ? '<p class="sc">' + t.steps.length + " 個細項</p>" : "") : stepsHtml(t, t.status === "claimed" && mine)) +
     (acts ? '<div class="acts">' + acts + "</div>" : "") +
     (t.status !== "done" && jjOn() && usesJj(t) ? '<a class="jjlink" href="' + JJ_URL + '" target="_blank" rel="noopener">用的清潔劑 → 淨淨團購</a>' : "") + "</article>";
@@ -1351,6 +1367,8 @@ $("vBoard").addEventListener("click", (e) => {
     syncPick(); return;
   }
   const d = el.dataset;
+  if (d.tnote !== undefined) { el.classList.toggle("open"); return; }
+  if (d.notefor) { const n = $(d.notefor); n.classList.remove("hide"); el.classList.add("hide"); n.focus(); return; }
   if (d.pick) {
     e.preventDefault(); if (claiming) return; /* 在收合標題裡，不要順便開合 */
     const ids = zoneIds[d.pick], all = ids.every((id) => picked.has(id));
@@ -1381,10 +1399,17 @@ $("vBoard").addEventListener("change", (e) => {
 });
 $("qAdd").addEventListener("click", () => {
   const title = $("qTitle").value.trim(); if (!title) { toast("先寫家事名稱"); $("qTitle").focus(); return; }
-  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("qArea").value, repeat: "none", steps: [] }] }, "已放進「不急，但要找時間做」"); $("z3").open = true;
+  const note = noteVal("qNote"); noteReset("qNote");
+  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("qArea").value, repeat: "none", steps: [], note }] }, "已放進「不急，但要找時間做」"); $("z3").open = true;
   $("qTitle").value = "";
 });
 $("qTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") $("qAdd").click(); });
+
+/* 備註：資料庫還沒跑「更新 2」時，讀回來的家事不會有 note 欄位 */
+const noteVal = (id) => $(id).value.trim().slice(0, 300);
+const noteReady = () => (data.tasks.length ? data.tasks.some((t) => "note" in t) : null);
+const noteWarn = (note) => { if (note && noteReady() === false) setTimeout(() => toast("備註沒存到：要先執行資料庫更新 2"), 900); };
+const noteReset = (id) => { $(id).value = ""; $(id).classList.add("hide"); const l = document.querySelector('[data-notefor="' + id + '"]'); if (l) l.classList.remove("hide"); };
 
 /* 依區域：直接在這一區快速新增 */
 let areaFresh = null;
@@ -1397,7 +1422,8 @@ $("aqAdd").addEventListener("click", async () => {
   if (data.tasks.some((t) => t.status !== "done" && t.area === here && t.title === title)) { toast(here + "已經有『" + title + "』了"); return; }
   const rv = $("aqRepeat").value, days = rv === "c" ? parseInt($("aqDays").value, 10) : +rv;
   if (rv === "c" && !(days >= 1 && days <= 365)) { toast("自訂天數請填 1 到 365"); $("aqDays").focus(); return; }
-  const task = { title, area: here, steps: [],
+  const note = noteVal("aqNote");
+  const task = { title, area: here, steps: [], note,
     repeat: !days ? "none" : days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom",
     repeat_days: days || null, start_in: days ? 0 : null };
   busy = true; const btn = $("aqAdd"); btn.disabled = true; btn.textContent = "新增中⋯";
@@ -1409,10 +1435,10 @@ $("aqAdd").addEventListener("click", async () => {
       await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: [task] });
     }
     areaFresh = { area: here, title };
-    $("aqTitle").value = ""; $("aqDays").value = ""; $("aqRepeat").value = "0"; $("aqDaysWrap").classList.add("hide");
+    $("aqTitle").value = ""; $("aqDays").value = ""; $("aqRepeat").value = "0"; $("aqDaysWrap").classList.add("hide"); noteReset("aqNote");
     toast("已加入" + here);
   } catch (err) { toast(errText(err)); }
-  busy = false; area = here; await refresh();
+  busy = false; area = here; await refresh(); noteWarn(note);
   btn.disabled = false; btn.textContent = "新增到" + area;
 });
 $("thankSend").addEventListener("click", () => {
@@ -1490,9 +1516,9 @@ $("addCustom").addEventListener("click", () => {
   if (!title) { $("sheetErr").textContent = "請寫家事名稱。"; return; }
   const steps = $("nSteps").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 12).map((s) => ({ text: s.slice(0, 40), done: false }));
   closeSheet();
-  const rv = $("nRepeat").value;
-  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("nArea").value, repeat: rv, repeat_days: { daily: 1, weekly: 7, monthly: 30 }[rv] || null, start_in: rv === "none" ? null : 0, steps }] }, "已放進待認領"); if (rv === "none") $("z3").open = true;
-  $("nTitle").value = ""; $("nSteps").value = "";
+  const rv = $("nRepeat").value, note = noteVal("nNote");
+  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("nArea").value, repeat: rv, repeat_days: { daily: 1, weekly: 7, monthly: 30 }[rv] || null, start_in: rv === "none" ? null : 0, steps, note }] }, "已放進待認領").then(() => noteWarn(note)); if (rv === "none") $("z3").open = true;
+  $("nTitle").value = ""; $("nSteps").value = ""; $("nNote").value = "";
 });
 
 /* 介紹頁：iPhone / Android 切換 */
@@ -1522,6 +1548,7 @@ function openEdit(id) {
   const diff = t.due_on ? Math.round((new Date(t.due_on + "T00:00") - new Date(todayStr() + "T00:00")) / 864e5) : 0;
   $("eStart").value = Math.max(0, diff);
   $("eSteps").value = (t.steps || []).map((x) => x.text).join("\n");
+  $("eNote").value = t.note || "";
   $("eErr").textContent = ""; eSync(); $("esheet").classList.remove("hide");
   document.querySelector("#esheet .sheet").scrollTop = 0;
 }
@@ -1537,15 +1564,17 @@ $("eSave").addEventListener("click", async () => {
   const steps = $("eSteps").value.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 12).map((x) => ({ text: x.slice(0, 40) }));
   const task = { title, area: $("eArea").value, steps,
     repeat: !days ? "none" : days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom", repeat_days: days || null };
+  task.note = noteVal("eNote");
   if (days && t.status === "open") task.start_in = Math.min(365, Math.max(0, parseInt($("eStart").value, 10) || 0));
   $("esheet").classList.add("hide");
   busy = true;
+  const noteChanged = task.note !== (t.note || "");
   try { await api("chores_edit", { p_code: me.code, p_id: t.id, p_task: task }); toast("已儲存修改"); }
   catch (err) {
     if (/Could not find the function/.test(err.message)) toast("要先在 Supabase 執行資料庫更新，才能編輯");
     else toast(errText(err));
   }
-  busy = false; await refresh();
+  busy = false; await refresh(); if (noteChanged) noteWarn(task.note || "x");
 });
 
 /* 加入範本：資料庫還沒更新「每 N 天」時，先用最接近的週期加入 */
