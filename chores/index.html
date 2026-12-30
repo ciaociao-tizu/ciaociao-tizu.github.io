@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-2310">
+<meta name="site-version" content="20261230-2330">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-2310";
+  var V = "20261230-2330";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2310">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2330">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2310">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2330">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-2310">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-2310">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-2310">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-2310">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-2330">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-2330">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-2330">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-2330">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -676,8 +676,10 @@ textarea.input { min-height: 5rem; resize: vertical; }
   </div></div>
 </div>
 
-<div class="pickbar hide" id="pickBar" role="region" aria-label="多選認領"><div class="wrap">
-  <b id="pickN"></b><button class="linkbtn" id="pickClear">取消選取</button><button class="btn" id="pickGo"></button>
+<div class="pickbar hide" id="pickBar" role="region" aria-label="多選操作"><div class="wrap pk-wrap">
+  <div class="pk-top"><b id="pickN"></b><button class="linkbtn" id="pickClear">取消選取</button></div>
+  <div class="pk-acts"><button class="btn" id="pickGo">🙋 一鍵認領</button><button class="btn ghost" id="pickAssign">👉 指派給誰</button><button class="btn ghost" id="pickDone">✅ 我已完成</button></div>
+  <div class="pk-who hide" id="pickWho"></div>
 </div></div>
 
 <div class="ask-bg hide" id="ask"><div class="ask" role="dialog" aria-modal="true" aria-labelledby="askTitle">
@@ -1026,6 +1028,17 @@ h1, h2, h3 { font-weight: 900; }
 .doing2 .empty { padding: 1rem; font-size: 0.9rem; }
 .pickbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--cream); box-shadow: 0 -8px 26px rgba(52, 35, 31, 0.16); border-radius: 1.4rem 1.4rem 0 0; padding: 0.7rem 0 calc(0.7rem + env(safe-area-inset-bottom)); }
 .pickbar .wrap { display: flex; align-items: center; gap: 0.7rem; }
+.pickbar .pk-wrap { display: grid; gap: 0.5rem; }
+.pk-top { display: flex; align-items: center; justify-content: space-between; }
+.pk-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.pickbar .pk-acts .btn { padding: 0.5rem 0.2rem; font-size: 0.86rem; white-space: nowrap; }
+.pk-who { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pk-who.hide { display: none; }
+.pk-who button { display: inline-flex; align-items: center; gap: 0.35rem; border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 0.2rem 0.75rem 0.2rem 0.25rem; font: inherit; font-size: 0.88rem; cursor: pointer; }
+.pk-who button img { width: 1.7rem; height: 1.7rem; border-radius: 50%; object-fit: cover; }
+.task .acts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin-top: 0.35rem; }
+.task .acts2 .btn { width: 100%; padding: 0.35rem 0.2rem; font-size: 0.8rem; white-space: nowrap; }
+.task .pk-who { margin-top: 0.45rem; }
 .pickbar b, .pickbar .linkbtn { flex: none; font-size: 0.88rem; }
 .pickbar .btn { flex: 1; padding: 0.4rem 0.5rem; font-size: 0.95rem; letter-spacing: 0; }
 .picking .fab { display: none; }
@@ -1124,7 +1137,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-2310"></script>
+<script src="config.js?v=20261230-2330"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1700,7 +1713,10 @@ function taskHtml(t) {
   const by = t.assigned_by && t.assigned_by !== t.claimed_by ? t.assigned_by : null;
   let state = "", acts = "";
   if (t.status === "open") {
-    acts = '<button class="btn small" data-claim="' + esc(t.id) + '">我來認領</button>';
+    acts = '<button class="btn small" data-claim="' + esc(t.id) + '">🙋 我來認領</button>' +
+      '<div class="acts2">' + (membersReady() ? '<button class="btn small ghost" data-assign1="' + esc(t.id) + '">👉 指派</button>' : "") +
+      '<button class="btn small ghost" data-done1="' + esc(t.id) + '"' + (membersReady() ? "" : ' style="grid-column:1/-1"') + ">✅ 我已完成</button></div>" +
+      (assignOpen === t.id ? '<div class="pk-who">' + whoChips(t.id) + "</div>" : "");
   } else if (t.status === "claimed" && mine) {
     state = '<div class="state">' + av(me.role) + (by ? esc(mName(by)) + "派給我，做完記得按完成" : "我認領了，做完記得按完成") + "</div>";
     acts = '<button class="btn small" data-done="' + esc(t.id) + '">我完成了</button><button class="btn small ghost" data-release="' + esc(t.id) + '">放回待認領</button>';
@@ -1842,9 +1858,57 @@ function syncPick() {
   const show = picked.size > 0 && (tab === "board" || tab === "area") && !$("vBoard").classList.contains("hide");
   $("pickBar").classList.toggle("hide", !show); document.body.classList.toggle("picking", show);
   $("pickN").textContent = "已選 " + picked.size + " 項";
-  if (!claiming) $("pickGo").textContent = "一鍵認領這 " + picked.size + " 項";
+  if (!claiming) $("pickGo").textContent = "🙋 一鍵認領";
+  $("pickAssign").classList.toggle("hide", !membersReady());
+  document.querySelector(".pk-acts").style.gridTemplateColumns = membersReady() ? "" : "1fr 1fr";
 }
 let claiming = false;
+/* 指派：選一位成員（含自己）；只派還沒人認領的，已被認領的跳過 */
+let assignOpen = null;
+const whoChips = (ids) => activeMembers().map((m) => '<button type="button" data-assignto="' + esc(m.key) + '" data-ids="' + esc(ids) + '">' + avImg(m.key, "") + esc(m.name) + (m.key === me.role ? "（我）" : "") + "</button>").join("");
+async function bulkRun(label, fn) {
+  if (claiming) return;
+  claiming = busy = true;
+  const btns = [...document.querySelectorAll("[data-zclaim], #claimArea, #pickGo, #pickAssign, #pickDone")];
+  btns.forEach((b) => (b.disabled = true)); $("pickN").textContent = label;
+  let msg = "";
+  try { msg = await fn(); } catch (err) { msg = errText(err); }
+  claiming = busy = false; btns.forEach((b) => (b.disabled = false));
+  assignOpen = null; $("pickWho").classList.add("hide");
+  syncPick(); if (msg) toast(msg, 3600); await refresh();
+}
+function assignMany(ids, to) {
+  return bulkRun("指派中⋯⋯", async () => {
+    let ok = 0;
+    try { ok = await api("chores_assign", { p_code: me.code, p_role: me.role, p_ids: ids, p_to: to }); }
+    catch (err) {
+      if (!/Could not find the function/.test(err.message)) throw err;
+      /* 資料庫還沒跑「更新 7」：一項一項用認領代做（這時不會記下派工人） */
+      for (const id of ids) if (await api("chores_claim", { p_code: me.code, p_role: to, p_ids: [id] })) ok++;
+    }
+    ids.forEach((id) => picked.delete(id));
+    const skip = ids.length - ok;
+    return (ok ? (to === me.role ? "已認領 " : "已派給" + mName(to) + " ") + ok + " 項" : "") + (skip ? (ok ? "\n" : "") + skip + " 項已經有人認領了，跳過" : "");
+  });
+}
+/* 我已完成：先用目前身分認領（已被別人認領的跳過），再按完成，成果算在目前身分 */
+function doneMany(ids) {
+  return bulkRun("完成中⋯⋯", async () => {
+    let ok = 0, skip = 0;
+    for (const id of ids) {
+      if (await api("chores_claim", { p_code: me.code, p_role: me.role, p_ids: [id] })) { await api("chores_complete", { p_code: me.code, p_role: me.role, p_id: id }); ok++; }
+      else skip++;
+      picked.delete(id);
+    }
+    return (ok ? "完成 " + ok + " 項，辛苦了！" : "") + (skip ? (ok ? "\n" : "") + skip + " 項已經有人認領了，跳過" : "");
+  });
+}
+$("pickAssign").addEventListener("click", () => {
+  const box = $("pickWho"), show = box.classList.contains("hide");
+  box.innerHTML = show ? whoChips([...picked].join(",")) : ""; box.classList.toggle("hide", !show);
+});
+$("pickDone").addEventListener("click", () => doneMany([...picked]));
+$("pickWho").addEventListener("click", (e) => { const b = e.target.closest("[data-assignto]"); if (b) assignMany([...picked], b.dataset.assignto); });
 /* 一項一項呼叫認領 API，全部跑完才更新一次畫面；已經被認領的跳過 */
 async function claimMany(ids) {
   if (!ids.length || claiming) return;
@@ -1912,6 +1976,9 @@ $("vBoard").addEventListener("click", (e) => {
   else if (d.bigclean !== undefined) { openSheet(false, "B"); }
   else if (d.area) { area = d.area; render(); }
   else if (d.claim) claimOne(d.claim);
+  else if (d.assign1) { assignOpen = assignOpen === d.assign1 ? null : d.assign1; render(); }
+  else if (d.assignto && d.ids) { const ids = d.ids.split(",").filter(Boolean); if (el.closest("#pickWho")) return; assignMany(ids, d.assignto); }
+  else if (d.done1) doneMany([d.done1]);
   else if (d.done) act("chores_complete", { p_role: me.role, p_id: d.done }, "辛苦了！");
   else if (d.release) act("chores_release", { p_id: d.release }, "已放回待認領池");
   else if (d.take) act("chores_takeover", { p_role: me.role, p_id: d.take }, "你接手了，謝謝你 cover");
