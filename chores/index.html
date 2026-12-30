@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261229-1610">
+<meta name="site-version" content="20261230-1330">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261229-1610";
+  var V = "20261230-1330";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -223,6 +223,7 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
     <div class="lp-card lp-priv">
       <h3>隱私說明</h3>
       <p>這是給每個家庭自己的家事合作任務板。用家庭代碼進入，只有知道代碼的家人看得到你們家的家事，其他家庭看不到，我也不會查看你們的資料。建立時填的 email 只用來確認一個 email 開一個家，不會拿來行銷，我們也只保存它的雜湊、看不到原信箱。家庭代碼會顯示在畫面上，請自己截圖或複製保存，也可以按「開啟郵件程式，寄給自己備份」寄給自己（需在郵件程式再按寄送）。請不要在上面填身分證、地址、電話這類敏感資訊。</p>
+      <p>標準照片也一樣，只有知道你們家庭代碼的家人看得到，上傳前會在手機上先壓縮、去掉拍攝地點等資訊。照片存在網站的資料庫裡，沒有公開網址；請不要拍到身分證、門牌地址、信件這類敏感內容。</p>
     </div>
   </section>
 </main>
@@ -566,6 +567,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <label class="field"><span>細項（一行一個，可不填）</span><textarea class="input" id="eSteps" rows="5"></textarea></label>
     <p class="ehint">細項文字沒改的，已打勾的會保留。</p>
     <label class="field"><span>備註（用什麼清潔劑、工具）</span><textarea class="input" id="eNote" maxlength="300" rows="3" placeholder="例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾"></textarea></label>
+    <div class="field"><span>標準照片（收好的樣子）</span><button type="button" class="btn ghost full" id="ePhotos">📷 標準照片</button></div>
     <button class="btn full" id="eSave">儲存修改</button>
     <p class="err" id="eErr"></p>
     <button class="btn full danger edel" id="eDel">刪除這項家事</button>
@@ -581,6 +583,27 @@ textarea.input { min-height: 5rem; resize: vertical; }
   <p>這支手機已經加入另一個家。換過去之後，要用原本的代碼才能回來，請先記下來：<span class="code-ref" id="askCode"></span></p>
   <div class="row"><button class="btn ghost" id="askNo">先不要</button><button class="btn" id="askYes">確定，換過去</button></div>
 </div></div>
+
+<div id="ph" class="hide" role="dialog" aria-modal="true" aria-label="標準照片">
+  <div class="ph-bg" data-phclose></div>
+  <div class="ph-box">
+    <div class="ph-top"><div><p class="ph-k">標準照片・收好的樣子</p><h3 id="phTitle"></h3></div><button class="ph-x" data-phclose aria-label="關閉">✕</button></div>
+    <div class="ph-strip" id="phStrip"></div>
+    <div class="ph-dots" id="phDots"></div>
+    <div class="ph-ctl" id="phCtl">
+      <div class="ph-cap"><input class="input" id="phCap" maxlength="40" placeholder="一句話備註，例：遙控器放茶几左邊"><button class="btn small" id="phCapSave">存備註</button></div>
+      <div class="ph-row"><button class="btn small ghost" id="phReplace">換一張</button><button class="btn small ghost ph-del" id="phDel">刪除這張</button><button class="btn small" id="phAdd">＋ 加一張</button></div>
+    </div>
+    <div class="ph-empty hide" id="phEmpty">
+      <p class="ph-ico">📷</p>
+      <p><b>放一張收好的樣子</b></p>
+      <p class="muted">拍下「整理好」時的樣子，另一半就知道標準在哪、東西放哪裡。每件最多 3 張。</p>
+      <button class="btn" id="phAdd0">＋ 放一張收好的樣子</button>
+    </div>
+    <p class="ph-busy hide" id="phBusy">處理中⋯</p>
+    <input type="file" id="phFile" accept="image/*" hidden>
+  </div>
+</div>
 
 <div id="tplNote" class="hide">
   <div class="sheet-bg" data-tplclose></div>
@@ -734,6 +757,39 @@ h1, h2, h3 { font-weight: 900; }
 .qa .noteinput { margin-top: 0.4rem; }
 .aqa .notelink, .aqa .noteinput { grid-column: 1 / -1; }
 .noteinput { resize: vertical; }
+.sprow { display: flex; align-self: flex-start; width: auto; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0; border: 0; background: none; padding: 0; font: inherit; cursor: pointer; color: var(--ink-soft); font-size: 0.82rem; text-align: left; }
+.sprow img { width: 2.6rem; height: 2.6rem; object-fit: cover; border-radius: 0.6rem; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(52, 35, 31, 0.15); background: var(--skin-2); flex: none; }
+.sprow b { color: var(--rose-deep); }
+.spadd { display: inline-block; align-self: flex-start; width: auto; margin: 0.45rem 0 0; border: 1px dashed #D9B9B0; background: transparent; color: var(--mute); border-radius: 999px; padding: 0.2rem 0.65rem; font: inherit; font-size: 0.76rem; cursor: pointer; }
+#ph { position: fixed; inset: 0; z-index: 60; }
+.ph-bg { position: absolute; inset: 0; background: rgba(32, 20, 17, 0.72); }
+.ph-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(30rem, calc(100% - 1.6rem)); max-height: calc(100% - 1.6rem); overflow: auto; background: var(--cream); border-radius: 1.5rem; padding: 0.9rem 0.9rem 1rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.ph-top { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.6rem; }
+.ph-top > div { flex: 1; min-width: 0; }
+.ph-k { margin: 0; font-size: 0.75rem; font-weight: 700; color: var(--rose-deep); letter-spacing: 0.04em; }
+.ph-top h3 { margin: 0.1rem 0 0; font-size: 1.1rem; }
+.ph-x { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; background: var(--skin-2); font-size: 1.1rem; color: var(--ink); cursor: pointer; }
+.ph-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.6rem; scrollbar-width: none; }
+.ph-strip::-webkit-scrollbar { display: none; }
+.ph-slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; }
+.ph-slide .ph-img { width: 100%; aspect-ratio: 4 / 3; background: var(--skin-2); border-radius: 1rem; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.ph-slide img { width: 100%; height: 100%; object-fit: contain; }
+.ph-slide img.lo { filter: blur(6px); }
+.ph-slide figcaption { margin: 0.5rem 0.2rem 0; font-size: 0.95rem; font-weight: 700; min-height: 1.4rem; }
+.ph-slide figcaption.none { color: var(--mute); font-weight: 400; }
+.ph-dots { display: flex; justify-content: center; gap: 0.4rem; margin: 0.5rem 0; }
+.ph-dots i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #E2CFC8; }
+.ph-dots i.on { background: var(--rose); }
+.ph-cap { display: flex; gap: 0.4rem; }
+.ph-cap .input { flex: 1; min-width: 0; }
+.ph-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.ph-row .btn { flex: 1; }
+.ph-del { color: #B23B44 !important; }
+.ph-empty { text-align: center; padding: 1rem 0.5rem 0.5rem; }
+.ph-empty p { margin: 0.2rem 0; }
+.ph-ico { font-size: 2.2rem; }
+.ph-empty .btn { margin-top: 0.8rem; }
+.ph-busy { text-align: center; font-weight: 700; color: var(--rose-deep); margin: 0.6rem 0 0; }
 .tnote { display: block; width: 100%; text-align: left; margin: 0.55rem 0 0; padding: 0.5rem 0.7rem; background: #FBEFE9; border: 1px solid var(--line); border-radius: 0.8rem; font: inherit; font-size: 0.86rem; line-height: 1.5; color: var(--ink-soft); cursor: pointer; white-space: pre-wrap; overflow-wrap: anywhere; }
 .tnote span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tnote.open span { display: block; }
@@ -892,7 +948,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261229-1610"></script>
+<script src="config.js?v=20261230-1330"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1009,7 +1065,14 @@ const ERR = {
   email_exists: "這個 email 已經建立過一個家了。請用當初的代碼加入；代碼不見的話，換一個 email 重新建立。",
   bad_code: "找不到這組代碼，請確認是 16 碼、沒有打錯。",
   too_many: "任務太多了，先完成或刪掉一些再加。",
-  network: "連線不穩，請稍後再試。"
+  network: "連線不穩，請稍後再試。",
+  photo_limit: "每件家事最多 3 張標準照片，先刪掉一張再加。",
+  family_photo_limit: "這個家的照片已經很多了，先刪掉一些用不到的再上傳。",
+  bad_image: "這個檔案不是可以用的照片，請換一張照片。",
+  image_too_big: "這張照片壓縮後還是太大，請換一張再試。",
+  not_image: "這不是照片檔，請選一張照片。",
+  decode_failed: "這張照片打不開（格式不支援），請換一張，或先截圖再上傳。",
+  not_found: "找不到這件家事或照片，可能剛被刪除了。"
 };
 const errText = (e) => (e && /Could not find the function/.test(e.message) ? "資料庫還沒設定完成，請稍後再試。" : ERR[e && e.message] || ERR.network);
 
@@ -1037,7 +1100,7 @@ async function rpc(fn, args) {
 
 const local = {
   db() { return store.get("chores.demo", { families: {} }); },
-  save(d) { store.set("chores.demo", d); },
+  save(d) { try { localStorage.setItem("chores.demo", JSON.stringify(d)); } catch (e) { toast("試用模式的手機空間不夠，照片可能沒存到"); } },
   fam(d, code) { const f = d.families[normCode(code)]; if (!f) throw new Error("bad_code"); return f; },
   uid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); },
   async call(fn, a) {
@@ -1057,7 +1120,7 @@ const local = {
       case "chores_join": break;
       case "chores_list": return { tasks: f.tasks, thanks: f.thanks.slice().reverse() };
       case "chores_add":
-        a.p_tasks.forEach((t) => f.tasks.push({ id: this.uid(), title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, note: (t.note || "").trim().slice(0, 300) || null, status: "open", claimed_by: null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }));
+        a.p_tasks.forEach((t) => { const nid = this.uid(); f.tasks.push({ id: nid, photo_key: nid, title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, note: (t.note || "").trim().slice(0, 300) || null, status: "open", claimed_by: null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }); });
         r = a.p_tasks.length; break;
       case "chores_claim": r = 0; a.p_ids.forEach((id) => { const t = T(id); if (t && t.status === "open") { t.status = "claimed"; t.claimed_by = a.p_role; r++; } }); break;
       case "chores_takeover": { const t = T(a.p_id); if (t && t.status !== "done") { t.status = "claimed"; t.claimed_by = a.p_role; } break; }
@@ -1070,7 +1133,8 @@ const local = {
         break;
       }
       case "chores_step": { const t = T(a.p_id); if (t && t.steps[a.p_index]) t.steps[a.p_index].done = a.p_done; break; }
-      case "chores_delete": f.tasks = f.tasks.filter((t) => t.id !== a.p_id); break;
+      case "chores_delete": { const k = (T(a.p_id) || {}).photo_key; f.tasks = f.tasks.filter((t) => t.id !== a.p_id);
+        if (k && !f.tasks.some((t) => t.photo_key === k && t.status !== "done")) f.photos = (f.photos || []).filter((p) => p.photo_key !== k); break; }
       case "chores_edit": { const t = T(a.p_id), e = a.p_task; if (!t || t.status === "done") break;
         const oldSteps = t.steps || [];
         Object.assign(t, { title: e.title, area: e.area, repeat: e.repeat, repeat_days: e.repeat === "none" ? null : e.repeat_days,
@@ -1078,6 +1142,18 @@ const local = {
           due_on: e.repeat === "none" ? null : e.start_in != null ? addDays(e.start_in) : t.due_on || todayStr(),
           note: "note" in e ? (e.note || "").trim().slice(0, 300) || null : t.note || null });
         break; }
+      case "chores_photo_list": return (f.photos || []).map((x) => ({ id: x.id, photo_key: x.photo_key, pos: x.pos, caption: x.caption, v: x.v }));
+      case "chores_photo_thumbs": return (f.photos || []).filter((x) => a.p_ids.includes(x.id)).map((x) => ({ id: x.id, thumb: x.thumb, v: x.v }));
+      case "chores_photo_get": { const x = (f.photos || []).find((p) => p.id === a.p_id); if (!x) throw new Error("not_found"); return { id: x.id, caption: x.caption, img: x.img }; }
+      case "chores_photo_add": { const t = T(a.p_task); if (!t) throw new Error("not_found"); const k = t.photo_key || (t.photo_key = t.id);
+        f.photos = f.photos || []; const mineP = f.photos.filter((p) => p.photo_key === k);
+        if (mineP.length >= 3) throw new Error("photo_limit");
+        if (!/^\/9j\//.test(a.p_img) || !/^\/9j\//.test(a.p_thumb)) throw new Error("bad_image");
+        if (a.p_img.length * 0.75 > 460000) throw new Error("image_too_big");
+        r = this.uid(); f.photos.push({ id: r, photo_key: k, pos: mineP.length ? Math.max(...mineP.map((p) => p.pos)) + 1 : 0, caption: (a.p_caption || "").trim().slice(0, 40) || null, img: a.p_img, thumb: a.p_thumb, v: Date.now() }); break; }
+      case "chores_photo_replace": { const x = (f.photos || []).find((p) => p.id === a.p_id); if (!x) { r = false; break; } x.img = a.p_img; x.thumb = a.p_thumb; x.v = Date.now(); break; }
+      case "chores_photo_caption": { const x = (f.photos || []).find((p) => p.id === a.p_id); if (!x) { r = false; break; } x.caption = (a.p_caption || "").trim().slice(0, 40) || null; x.v = Date.now(); break; }
+      case "chores_photo_delete": f.photos = (f.photos || []).filter((p) => p.id !== a.p_id); break;
       case "chores_thank": f.thanks.push({ id: this.uid(), from_role: a.p_role, to_role: a.p_role === "mom" ? "dad" : "mom", message: a.p_message, task_title: a.p_task_title, created_at: now }); break;
     }
     this.save(d); return r;
@@ -1242,6 +1318,7 @@ async function refresh(quiet) {
     if (news) setTimeout(() => toast(news, 3000), $("toast").classList.contains("on") ? 2600 : 0);
     lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
     render();
+    loadPhotos();
     if (firstRun) { firstRun = false; if (!data.tasks.length && !store.get("chores.tplApplied." + me.code, false)) applyTemplate(); }
   } catch (err) {
     if (!me || me.code !== code) return;
@@ -1295,6 +1372,7 @@ function taskHtml(t) {
   return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + (on ? " sel" : "") + '"' + (open ? ' data-sel="' + esc(t.id) + '"' : "") + ">" +
     (open ? '<div class="t1"><input type="checkbox" class="pk" aria-label="選取 ' + esc(t.title) + '"' + (on ? " checked" : "") + ">" + tools + "</div><h3>" + esc(t.title) + "</h3>"
       : '<div class="t1"><h3>' + esc(t.title) + "</h3>" + tools + "</div>") + meta + state +
+    (t.status !== "done" ? photoRow(t) : "") +
     (t.note ? '<button type="button" class="tnote" data-tnote aria-label="備註，點一下展開"><span>🧴 備註：' + esc(t.note) + "</span></button>" : "") +
     (t.status === "open" ? (t.steps && t.steps.length ? '<p class="sc">' + t.steps.length + " 個細項</p>" : "") : stepsHtml(t, t.status === "claimed" && mine)) +
     (acts ? '<div class="acts">' + acts + "</div>" : "") +
@@ -1461,6 +1539,7 @@ $("vBoard").addEventListener("click", (e) => {
   }
   const d = el.dataset;
   if (d.tnote !== undefined) { el.classList.toggle("open"); return; }
+  if (d.photos) { openPhotos(d.photos); return; }
   if (d.notefor) { const n = $(d.notefor); n.classList.remove("hide"); el.classList.add("hide"); n.focus(); return; }
   if (d.pick) {
     e.preventDefault(); if (claiming) return; /* 在收合標題裡，不要順便開合 */
@@ -1507,6 +1586,165 @@ $("qAdd").addEventListener("click", async () => {
   btn.disabled = false; btn.textContent = "新增";
 });
 $("qTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") $("qAdd").click(); });
+
+/* ══ 標準照片：每件家事最多 3 張「收好的樣子」 ══
+   照片跟著 photo_key 走（週期家事下一次沿用同一組）。資料庫還沒跑「更新 3」時，家事不會有 photo_key。 */
+let photoMeta = [], photoState = "unknown"; /* unknown | ready | missing */
+const thumbCache = {}, imgCache = {}; /* id → { v, src } */
+const NEED_DB3 = "要先在 Supabase 執行「資料庫更新 3」才能用標準照片";
+const photosOf = (t) => (t && t.photo_key ? photoMeta.filter((p) => p.photo_key === t.photo_key).sort((a, b) => a.pos - b.pos) : []);
+function photoRow(t) {
+  const list = photosOf(t);
+  if (!list.length) return '<button type="button" class="spadd" data-photos="' + esc(t.id) + '" aria-label="加標準照片：放一張收好的樣子">＋ 標準照</button>';
+  const c = thumbCache[list[0].id];
+  return '<button type="button" class="sprow" data-photos="' + esc(t.id) + '" aria-label="看標準照片 ' + list.length + ' 張">' +
+    (c ? '<img src="' + c.src + '" alt="">' : '<img alt="">') + "<span>標準照 <b>" + list.length + "</b> 張</span></button>";
+}
+let photoLoading = false;
+async function loadPhotos() {
+  if (!me || photoLoading) return;
+  if (data.tasks.length && !data.tasks.some((t) => t.photo_key)) { photoState = "missing"; return; }
+  photoLoading = true;
+  try {
+    const meta = await api("chores_photo_list", { p_code: me.code });
+    const changed = JSON.stringify(meta) !== JSON.stringify(photoMeta);
+    photoMeta = meta; photoState = "ready";
+    const need = meta.filter((p) => !thumbCache[p.id] || thumbCache[p.id].v !== p.v).map((p) => p.id);
+    for (let i = 0; i < need.length; i += 60) {
+      const got = await api("chores_photo_thumbs", { p_code: me.code, p_ids: need.slice(i, i + 60) });
+      got.forEach((x) => (thumbCache[x.id] = { v: x.v, src: "data:image/jpeg;base64," + x.thumb }));
+    }
+    if (changed || need.length) { render(); if (!$("ph").classList.contains("hide")) phRender(); }
+  } catch (err) {
+    if (/Could not find the function/.test(err.message)) photoState = "missing";
+  }
+  photoLoading = false;
+}
+
+/* 手機端壓縮：最長邊約 1280px、JPEG 0.78、目標 ≤ 350KB；重新編碼後 EXIF／定位資訊就不會留著 */
+async function decodeImage(file) {
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (e) {}
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url;
+    await (img.decode ? img.decode() : new Promise((ok, no) => { img.onload = ok; img.onerror = no; }));
+    return img;
+  } catch (e) { throw new Error("decode_failed"); }
+  finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+}
+function encodeJpeg(src, maxSide, q) {
+  const w0 = src.width || src.naturalWidth, h0 = src.height || src.naturalHeight;
+  const k = Math.min(1, maxSide / Math.max(w0, h0));
+  const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w0 * k)); c.height = Math.max(1, Math.round(h0 * k));
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height);
+  const url = c.toDataURL("image/jpeg", q);
+  return { b64: url.slice(url.indexOf(",") + 1), bytes: Math.floor((url.length - url.indexOf(",") - 1) * 0.75), w: c.width, h: c.height };
+}
+async function compressPhoto(file) {
+  if (!file) throw new Error("not_image");
+  if (file.type && !/^image\//.test(file.type)) throw new Error("not_image");
+  const src = await decodeImage(file);
+  if (!(src.width || src.naturalWidth)) throw new Error("decode_failed");
+  let out = null;
+  for (const [side, q] of [[1280, 0.78], [1280, 0.7], [1120, 0.66], [960, 0.62], [800, 0.6]]) {
+    out = encodeJpeg(src, side, q);
+    if (out.bytes <= 350000) break;
+  }
+  if (!out || out.bytes > 450000) throw new Error("image_too_big");
+  let th = encodeJpeg(src, 320, 0.7);
+  if (th.bytes > 38000) th = encodeJpeg(src, 220, 0.6);
+  if (src.close) src.close();
+  return { img: out.b64, thumb: th.b64, info: out };
+}
+
+/* 放大看＋管理 */
+let phTask = null, phIdx = 0;
+function phTaskNow() { return data.tasks.find((t) => t.id === phTask) || null; }
+function openPhotos(id) {
+  const t = data.tasks.find((x) => x.id === id);
+  if (!t) return;
+  if (photoState === "missing" || !t.photo_key) { toast(NEED_DB3, 3200); return; }
+  phTask = id; phIdx = 0;
+  $("ph").classList.remove("hide"); document.body.style.overflow = "hidden";
+  phRender();
+}
+function closePhotos() { $("ph").classList.add("hide"); document.body.style.overflow = ""; phTask = null; }
+function phRender() {
+  const t = phTaskNow(); if (!t) { closePhotos(); return; }
+  const list = photosOf(t);
+  $("phTitle").textContent = t.title;
+  $("phEmpty").classList.toggle("hide", list.length > 0);
+  $("phCtl").classList.toggle("hide", !list.length);
+  $("phStrip").classList.toggle("hide", !list.length);
+  $("phDots").classList.toggle("hide", list.length < 2);
+  if (phIdx >= list.length) phIdx = Math.max(0, list.length - 1);
+  $("phStrip").innerHTML = list.map((p, i) => {
+    const full = imgCache[p.id] && imgCache[p.id].v === p.v ? imgCache[p.id].src : null;
+    const lo = thumbCache[p.id] ? thumbCache[p.id].src : "";
+    return '<figure class="ph-slide" data-i="' + i + '"><div class="ph-img"><img src="' + (full || lo) + '"' + (full ? "" : ' class="lo"') + ' alt="標準照片 ' + (i + 1) + '"></div>' +
+      '<figcaption class="' + (p.caption ? "" : "none") + '">' + (p.caption ? "📌 " + esc(p.caption) : "（沒有備註）") + "</figcaption></figure>";
+  }).join("");
+  $("phDots").innerHTML = list.map((_, i) => "<i" + (i === phIdx ? ' class="on"' : "") + "></i>").join("");
+  $("phAdd").classList.toggle("hide", list.length >= 3);
+  $("phCap").value = list[phIdx] ? list[phIdx].caption || "" : "";
+  const strip = $("phStrip"); strip.scrollLeft = phIdx * strip.clientWidth;
+  list.forEach((p) => { if (!imgCache[p.id] || imgCache[p.id].v !== p.v) phLoadFull(p); });
+}
+async function phLoadFull(p) {
+  try {
+    const r = await api("chores_photo_get", { p_code: me.code, p_id: p.id });
+    imgCache[p.id] = { v: p.v, src: "data:image/jpeg;base64," + r.img };
+    const el = document.querySelector('.ph-slide[data-i] img[alt="標準照片 ' + (photosOf(phTaskNow()).findIndex((x) => x.id === p.id) + 1) + '"]');
+    if (el) { el.src = imgCache[p.id].src; el.classList.remove("lo"); }
+  } catch (e) {}
+}
+$("phStrip").addEventListener("scroll", () => {
+  const s = $("phStrip"), i = Math.round(s.scrollLeft / Math.max(1, s.clientWidth));
+  if (i !== phIdx) { phIdx = i; const list = photosOf(phTaskNow()); $("phCap").value = list[i] ? list[i].caption || "" : "";
+    [...$("phDots").children].forEach((d, k) => d.classList.toggle("on", k === i)); }
+}, { passive: true });
+$("ph").addEventListener("click", (e) => { if (e.target.closest("[data-phclose]")) closePhotos(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ph").classList.contains("hide")) closePhotos(); });
+let phMode = "add";
+function phPick(mode) { phMode = mode; $("phFile").value = ""; $("phFile").click(); }
+$("phAdd").addEventListener("click", () => phPick("add"));
+$("phAdd0").addEventListener("click", () => phPick("add"));
+$("phReplace").addEventListener("click", () => phPick("replace"));
+async function phDo(fn, args, okMsg) {
+  $("phBusy").classList.remove("hide"); busy = true;
+  try { const r = await api(fn, Object.assign({ p_code: me.code }, args)); if (okMsg) toast(okMsg); return r; }
+  catch (err) { toast(/Could not find the function/.test(err.message) ? NEED_DB3 : ERR[err.message] || errText(err), 3200); return null; }
+  finally { busy = false; $("phBusy").classList.add("hide"); await loadPhotos(); }
+}
+$("phFile").addEventListener("change", async () => {
+  const file = $("phFile").files[0]; if (!file) return;
+  const t = phTaskNow(); if (!t) return;
+  $("phBusy").textContent = "壓縮照片中⋯"; $("phBusy").classList.remove("hide");
+  let c;
+  try { c = await compressPhoto(file); }
+  catch (err) { $("phBusy").classList.add("hide"); toast(ERR[err.message] || ERR.decode_failed, 3200); return; }
+  $("phBusy").textContent = "上傳中⋯";
+  const list = photosOf(t);
+  if (phMode === "replace" && list[phIdx]) {
+    await phDo("chores_photo_replace", { p_id: list[phIdx].id, p_img: c.img, p_thumb: c.thumb }, "已換成新照片");
+  } else {
+    const r = await phDo("chores_photo_add", { p_role: me.role, p_task: t.id, p_img: c.img, p_thumb: c.thumb, p_caption: "" }, "已加入標準照片，可以補一句備註");
+    if (r) { phIdx = photosOf(t).length - 1; phRender(); $("phCap").focus(); }
+  }
+  $("phBusy").textContent = "處理中⋯";
+});
+$("phCapSave").addEventListener("click", async () => {
+  const p = photosOf(phTaskNow())[phIdx]; if (!p) return;
+  await phDo("chores_photo_caption", { p_id: p.id, p_caption: $("phCap").value.trim().slice(0, 40) }, "備註已存");
+});
+$("phCap").addEventListener("keydown", (e) => { if (e.key === "Enter") $("phCapSave").click(); });
+$("phDel").addEventListener("click", async () => {
+  const p = photosOf(phTaskNow())[phIdx]; if (!p) return;
+  if (!confirm("確定刪除這張標準照片嗎？")) return;
+  await phDo("chores_photo_delete", { p_id: p.id }, "已刪除這張");
+});
 
 /* 備註：資料庫還沒跑「更新 2」時，讀回來的家事不會有 note 欄位 */
 const noteVal = (id) => $(id).value.trim().slice(0, 300);
@@ -1670,6 +1908,7 @@ function openEdit(id) {
   $("eStart").value = Math.max(0, diff);
   $("eSteps").value = (t.steps || []).map((x) => x.text).join("\n");
   $("eNote").value = t.note || "";
+  { const n = photosOf(t).length; $("ePhotos").textContent = n ? "📷 標準照片（" + n + " 張）・點開看或換" : "📷 ＋標準照・放一張收好的樣子"; }
   $("eErr").textContent = ""; eSync(); $("esheet").classList.remove("hide");
   document.querySelector("#esheet .sheet").scrollTop = 0;
 }
@@ -1688,6 +1927,7 @@ $("cfm").addEventListener("click", (e) => {
   cfmId = null;
 });
 $("esheet").addEventListener("click", (e) => { if (e.target.closest("[data-eclose]")) $("esheet").classList.add("hide"); });
+$("ePhotos").addEventListener("click", () => openPhotos(editId));
 $("eSave").addEventListener("click", async () => {
   const t = data.tasks.find((x) => x.id === editId); if (!t) return;
   const title = $("eTitle").value.trim();
