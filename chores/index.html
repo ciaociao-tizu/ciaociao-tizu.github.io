@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1330">
+<meta name="site-version" content="20261230-1420">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1330";
+  var V = "20261230-1420";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -325,6 +325,7 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 .x.warn { color: var(--rose-deep); font-weight: 700; }
 .x.ed { color: var(--rose-deep); font-weight: 700; }
 .task .t1 .x { flex: none; }
+.task .t1c { justify-content: flex-end; }
 .tools { display: flex; gap: 0.35rem; margin-left: auto; flex: none; }
 .tb { border: 1px solid var(--line); background: #fff; color: var(--ink-soft); border-radius: 999px; padding: 0.25rem 0.6rem; font: inherit; font-size: 0.78rem; white-space: nowrap; font-weight: 700; min-height: 2rem; cursor: pointer; }
 .tb.del { color: #B23B44; border-color: #EBC3C3; background: #FFF3F2; }
@@ -903,6 +904,8 @@ h1, h2, h3 { font-weight: 900; }
 .ask .code-ref { display: block; margin-top: 0.3rem; }
 .inv-show { display: block; margin: 0 0 0.6rem; }
 .sheet.first { max-height: 96vh; }
+.zsub { grid-column: 1 / -1; margin: 0.6rem 0 0.1rem; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+.zsub.done { color: var(--rose-deep); font-weight: 600; }
 .later { margin: 0.9rem 0 0; background: var(--cream); border-radius: 1.4rem; padding: 0.3rem 1rem; box-shadow: 0 10px 26px rgba(52, 35, 31, 0.07); }
 .later summary { cursor: pointer; padding: 0.7rem 0; font-weight: 900; list-style: none; }
 .later summary::after { content: " ▾"; color: var(--rose); }
@@ -948,7 +951,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1330"></script>
+<script src="config.js?v=20261230-1420"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -958,7 +961,9 @@ const everyText = (t) => { const g = gapOf(t); return { 0: "一次性", 1: "每�
 /* 分區只看頻率；due_on 只用來判斷週期家事「下次還沒到」→ 4 = 還沒到期的家事 */
 function zoneOf(t) {
   const g = gapOf(t);
-  if (g && t.due_on && t.due_on > todayStr()) return 4;
+  /* 還沒到期：下一次的日期在「今天之後、一個週期之內」。
+     超過一個週期的未來日期不可能是做完自動排的（例如改頻率時沿用了舊的「N 天後開始」），就當作已到期，避免每日家事被藏起來 */
+  if (g && t.due_on && t.due_on > todayStr() && t.due_on <= addDays(g)) return 4;
   if (g === 1) return 1;
   if (g >= 2 && g <= 7) return 2;
   return 3;
@@ -1371,6 +1376,7 @@ function taskHtml(t) {
   const tools = t.status !== "done" ? '<span class="tools"><button class="tb" data-edit="' + esc(t.id) + '">編輯</button><button class="tb del" data-del="' + esc(t.id) + '">刪除</button></span>' : "";
   return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + (on ? " sel" : "") + '"' + (open ? ' data-sel="' + esc(t.id) + '"' : "") + ">" +
     (open ? '<div class="t1"><input type="checkbox" class="pk" aria-label="選取 ' + esc(t.title) + '"' + (on ? " checked" : "") + ">" + tools + "</div><h3>" + esc(t.title) + "</h3>"
+      : t.status !== "done" ? '<div class="t1 t1c">' + tools + "</div><h3>" + esc(t.title) + "</h3>"
       : '<div class="t1"><h3>' + esc(t.title) + "</h3>" + tools + "</div>") + meta + state +
     (t.status !== "done" ? photoRow(t) : "") +
     (t.note ? '<button type="button" class="tnote" data-tnote aria-label="備註，點一下展開"><span>🧴 備註：' + esc(t.note) + "</span></button>" : "") +
@@ -1412,7 +1418,10 @@ function render() {
   [1, 2, 3].forEach((n) => {
     const list = zone[n]; zoneIds[n] = list.map((t) => t.id);
     $("z" + n).classList.toggle("hide", !(n === 1 ? todayN : list.length));
-    $("z" + n + "List").innerHTML = list.map(taskHtml).join("");
+    /* ① 今天：除了還沒人認領的，也列出今天已有人認領／已完成的每日家事，避免以為每日家事不見了 */
+    $("z" + n + "List").innerHTML = list.map(taskHtml).join("") + (n === 1 && todayDoing.length
+      ? '<p class="zsub">已有人認領（' + todayDoing.length + '）</p>' + todayDoing.map(taskHtml).join("") : "") +
+      (n === 1 && todayDone.length ? '<p class="zsub done">今天已完成 ✓ ' + todayDone.map((t) => esc(t.title)).join("、") + "</p>" : "");
     const b = document.querySelector('[data-zclaim="' + n + '"]');
     b.classList.toggle("hide", !list.length); b.textContent = "一鍵認領" + zname[n] + " " + list.length + " 項";
   });
@@ -1906,13 +1915,17 @@ function openEdit(id) {
   $("eDays").value = opt ? "" : days;
   const diff = t.due_on ? Math.round((new Date(t.due_on + "T00:00") - new Date(todayStr() + "T00:00")) / 864e5) : 0;
   $("eStart").value = Math.max(0, diff);
+  eOrig = { rv: $("eRepeat").value, days: $("eDays").value, start: $("eStart").value };
   $("eSteps").value = (t.steps || []).map((x) => x.text).join("\n");
   $("eNote").value = t.note || "";
   { const n = photosOf(t).length; $("ePhotos").textContent = n ? "📷 標準照片（" + n + " 張）・點開看或換" : "📷 ＋標準照・放一張收好的樣子"; }
   $("eErr").textContent = ""; eSync(); $("esheet").classList.remove("hide");
   document.querySelector("#esheet .sheet").scrollTop = 0;
 }
-$("eRepeat").addEventListener("change", eSync);
+/* 改了頻率：開始日重新從今天算（除非自己改過「幾天後開始」） */
+let eOrig = null;
+$("eRepeat").addEventListener("change", () => { if (eOrig && $("eStart").value === eOrig.start) $("eStart").value = 0; eSync(); });
+$("eDays").addEventListener("input", () => { if (eOrig && $("eStart").value === eOrig.start) $("eStart").value = 0; });
 $("eDel").addEventListener("click", () => { const id = editId; $("esheet").classList.add("hide"); askDelete(id); });
 /* 刪除前確認 */
 let cfmId = null;
@@ -1939,7 +1952,10 @@ $("eSave").addEventListener("click", async () => {
   const task = { title, area: $("eArea").value, steps,
     repeat: !days ? "none" : days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom", repeat_days: days || null };
   task.note = noteVal("eNote");
-  if (days && t.status === "open") task.start_in = Math.min(365, Math.max(0, parseInt($("eStart").value, 10) || 0));
+  /* 只有改了頻率或開始日才重排日期；只改名稱、細項、備註時保留原本的下一次日期 */
+  const freqChanged = !eOrig || $("eRepeat").value !== eOrig.rv || ($("eRepeat").value === "c" && $("eDays").value !== eOrig.days);
+  const startChanged = !eOrig || $("eStart").value !== eOrig.start;
+  if (days && t.status === "open" && (freqChanged || startChanged || !t.due_on)) task.start_in = Math.min(365, Math.max(0, parseInt($("eStart").value, 10) || 0));
   $("esheet").classList.add("hide");
   busy = true;
   const noteChanged = task.note !== (t.note || "");
