@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1645">
+<meta name="site-version" content="20261230-1700">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1645";
+  var V = "20261230-1700";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-1645">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-1700">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-1645">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-1700">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-1645">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1645">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1645">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1645">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-1700">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1700">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1700">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1700">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -1070,7 +1070,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1645"></script>
+<script src="config.js?v=20261230-1700"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1745,15 +1745,16 @@ $("qAdd").addEventListener("click", async () => {
   if (days < 0) { toast("自訂天數請填 1 到 365"); $("qDays").focus(); return; }
   const note = noteVal("qNote");
   const task = { title, area: $("qArea").value, steps: [], note, repeat: repeatOf(days), repeat_days: days || null, start_in: days ? 0 : null };
-  busy = true; const btn = $("qAdd"); btn.disabled = true; btn.textContent = "新增中⋯";
+  busy = true; const btn = $("qAdd"); btn.disabled = true; btn.textContent = "新增中⋯"; let ok = false;
   try {
     await addTasks([task]);
-    $("qTitle").value = ""; $("qDays").value = ""; $("qRepeat").value = "0"; $("qDaysWrap").classList.add("hide"); noteReset("qNote");
+    $("qTitle").value = ""; noteReset("qNote"); ok = true; /* 頻率和自訂天數保留，方便連續新增 */
     toast("已加入「" + title + "」");
     if (!days || days > 7) $("z3").open = true;
   } catch (err) { toast(errText(err)); }
   busy = false; await refresh(); noteWarn(note);
   btn.disabled = false; btn.textContent = "新增";
+  if (ok) $("qTitle").focus();
 });
 $("qTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") $("qAdd").click(); });
 
@@ -1956,7 +1957,7 @@ $("aqAdd").addEventListener("click", async () => {
   const task = { title, area: here, steps: [], note,
     repeat: !days ? "none" : days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom",
     repeat_days: days || null, start_in: days ? 0 : null };
-  busy = true; const btn = $("aqAdd"); btn.disabled = true; btn.textContent = "新增中⋯";
+  busy = true; const btn = $("aqAdd"); btn.disabled = true; btn.textContent = "新增中⋯"; let ok = false;
   try {
     try { await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: [task] }); }
     catch (err) {
@@ -1965,11 +1966,12 @@ $("aqAdd").addEventListener("click", async () => {
       await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: [task] });
     }
     areaFresh = { area: here, title };
-    $("aqTitle").value = ""; $("aqDays").value = ""; $("aqRepeat").value = "0"; $("aqDaysWrap").classList.add("hide"); noteReset("aqNote");
+    $("aqTitle").value = ""; noteReset("aqNote"); ok = true; /* 頻率和自訂天數保留，方便連續新增 */
     toast("已加入" + here);
   } catch (err) { toast(errText(err)); }
   busy = false; area = here; await refresh(); noteWarn(note);
   btn.disabled = false; btn.textContent = "新增到" + area;
+  if (ok) $("aqTitle").focus();
 });
 $("thankSend").addEventListener("click", () => {
   const m = $("thankMsg").value.trim(); if (!m) { toast("先寫一句話吧"); return; }
