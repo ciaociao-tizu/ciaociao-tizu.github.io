@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1610">
+<meta name="site-version" content="20261230-1620">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1610";
+  var V = "20261230-1620";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -25,10 +25,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-1610">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1610">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1610">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1610">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-1620">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1620">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1620">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1620">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -481,17 +481,8 @@ textarea.input { min-height: 5rem; resize: vertical; }
     </section>
     <section id="tJj" class="hide">
       <button class="linkbtn" data-view="board">← 回到看板</button>
-      <div class="jj">
-        <img src="../img/d48bddf442885bf7d57e44aea94b2cb8.jpg" alt="淨淨大掃除好幫手" loading="lazy">
-        <div class="in">
-          <p class="kicker">淨淨專區</p>
-          <h2>淨淨｜大掃除好幫手</h2>
-          <p class="muted">洗碗、掃地、浴室、廚房油汙，用對工具家事快一半，誰認領都輕鬆。<span id="jjWhen"></span></p>
-          <a class="btn full" href="https://cclean.tw/SQTJp" target="_blank" rel="noopener" data-jj-btn="去看淨淨團購">去看淨淨團購</a>
-        </div>
-      </div>
       <div class="jjps">
-        <p class="kicker jjps-k">鐵喬推薦 5 樣好幫手</p>
+        <h2 class="jjps-h">鐵喬推薦的 5 樣好幫手</h2>
       <div class="card jjp">
         <div class="jjp-head"><img src="jj-p1.jpg" alt="濃縮萬用家事皂" loading="lazy" width="96" height="96"><div><h3>濃縮萬用家事皂</h3><p class="jjp-vol">700ml</p></div></div>
         <ul>
@@ -859,19 +850,20 @@ h1, h2, h3 { font-weight: 900; }
 .sprow b { color: var(--rose-deep); }
 .spadd { display: inline-block; align-self: flex-start; width: auto; margin: 0.45rem 0 0; border: 1px dashed #D9B9B0; background: transparent; color: var(--mute); border-radius: 999px; padding: 0.2rem 0.65rem; font: inherit; font-size: 0.76rem; cursor: pointer; }
 #ph, #rs { position: fixed; inset: 0; z-index: 60; }
-.jjps { display: grid; gap: 0.8rem; margin-top: 1.2rem; }
-.jjps-k { margin: 0 0 -0.2rem; justify-self: start; }
+.jjps { display: grid; gap: 0.9rem; margin-top: 0.2rem; }
+.jjps-h { font-size: 1.45rem; margin: 0 0 0.1rem; }
 .jjp-head { display: flex; align-items: center; gap: 0.85rem; }
 .jjp-head img { width: 96px; height: 96px; flex: none; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
 .jjp h3 { font-size: 1.1rem; line-height: 1.4; margin: 0; }
 .jjp-vol { margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--mute); }
 .jjp ul { margin: 0.9rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; color: var(--ink-soft); line-height: 1.65; }
-.jjp-price { margin: 0.9rem 0 0; background: #FBE3DF; color: var(--rose-deep); border-radius: 1rem; padding: 0.7rem 0.85rem; font-size: 0.92rem; line-height: 1.6; }
-.jjp-price b { font-size: 1.08rem; font-weight: 900; }
-.jjb { margin-top: 0.9rem; border: 2px solid var(--rose); background: #FFF3EF; }
+.jjp-price { margin: 0.9rem 0 0; background: #F3DDD6; color: var(--ink); border-radius: 1rem; padding: 0.7rem 0.85rem; font-size: 0.92rem; line-height: 1.6; }
+.jjp-price b { font-size: 1.15rem; font-weight: 900; color: var(--rose-deep); }
+.jjb { margin-top: 0.9rem; border: 2px solid var(--rose); }
+.jjb .kicker { background: none; padding: 0; margin: 0; color: var(--rose-deep); font-size: 0.9rem; }
 .jjb h3 { font-size: 1.2rem; margin: 0.3rem 0 0.7rem; }
 .jjb img { display: block; width: 100%; height: auto; border-radius: 1.2rem; background: #fff; }
-.jjb-t { margin: 0.8rem 0 0; font-weight: 700; line-height: 1.6; }
+.jjb-t { margin: 0.8rem 0 0; line-height: 1.7; }
 .jjb-s { margin: 0.4rem 0 0; font-size: 0.82rem; color: var(--mute); line-height: 1.6; }
 .jjb .btn { margin-top: 0.9rem; }
 .restock { margin: 0 0 1rem; }
@@ -1067,7 +1059,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1610"></script>
+<script src="config.js?v=20261230-1620"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1330,7 +1322,7 @@ function renderJj() {
     if (on) a.target = "_blank"; else a.removeAttribute("target");
   });
   $("jjCap").textContent = on ? "淨淨團購 " + span + " →" : JJ_AFTER + " →";
-  $("jjWhen").textContent = on ? "團購期間 " + span + "。" : "";
+  if ($("jjWhen")) $("jjWhen").textContent = on ? "團購期間 " + span + "。" : "";
   document.querySelectorAll("[data-jj-only]").forEach((el) => el.classList.toggle("hide", !on)); /* 團購價算的那行，結團後隱藏 */
 }
 $("jjCap").addEventListener("click", (e) => { if (!jjOn()) { e.stopPropagation(); location.href = "../"; } });
