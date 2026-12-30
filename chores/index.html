@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-2300">
+<meta name="site-version" content="20261230-2310">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-2300";
+  var V = "20261230-2310";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2300">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2310">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2300">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2310">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-2300">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-2300">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-2300">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-2300">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-2310">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-2310">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-2310">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-2310">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -1041,7 +1041,8 @@ h1, h2, h3 { font-weight: 900; }
 .donestats { margin: 0.8rem 0 0.7rem; }
 .donestats .stat { align-items: center; }
 .donestats .stat b { font-size: 2.2rem; color: var(--ink); }
-.donestats .stat small { font-size: 0.8rem; color: var(--mute); }
+.donestats .stat small { font-size: 0.8rem; color: var(--mute); line-height: 1.5; }
+.donestats .stat > div > span:first-child { font-size: 0.82rem; }
 .donestats .stat em { font-style: normal; font-weight: 700; color: var(--ink-soft); }
 .tog { margin-bottom: 0.7rem; }
 .togrow + .togrow { margin-top: 0.9rem; }
@@ -1123,7 +1124,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-2300"></script>
+<script src="config.js?v=20261230-2310"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1808,7 +1809,7 @@ function render() {
   const split = (list) => { const c = { all: list.length, by: {} }; who.forEach((k) => (c.by[k] = list.filter((t) => t.done_by === k).length)); return c; };
   const dT = split(since(dayStart)), dW = split(week), dM = split(monDone);
   $("memStats").innerHTML = who.filter((k) => !(allMembers().find((m) => m.key === k) || {}).removed || dW.by[k]).map((k) =>
-    '<div class="stat">' + avImg(k, "mochi") + "<div><span>" + esc(mName(k)) + "今天完成</span><br><b>" + dT.by[k] + "</b> <span>件</span><br><small>本週 <em>" + dW.by[k] + "</em> 件・本月 " + dM.by[k] + " 件</small></div></div>").join("");
+    '<div class="stat">' + avImg(k, "mochi") + "<div><span>" + esc(mName(k)) + "今天完成</span><br><b>" + dT.by[k] + "</b> <span>件</span><br><small>本週 <em>" + dW.by[k] + "</em> 件<br>本月 " + dM.by[k] + " 件</small></div></div>").join("");
   $("mFaces").innerHTML = activeMembers().slice(0, 6).map((m) => avImg(m.key, "mochi")).join("");
   const bar = (label, c) => '<div class="togh"><span>' + label + "</span><b>" + c.all + "<small>件</small></b></div>" +
     '<div class="tbar" role="img" aria-label="' + label + "：" + who.map((k) => esc(mName(k)) + " " + c.by[k] + " 件").join("、") + '">' +
