@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1700">
+<meta name="site-version" content="20261230-2030">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1700";
+  var V = "20261230-2030";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-1700">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2030">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-1700">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2030">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-1700">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1700">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1700">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1700">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-2030">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-2030">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-2030">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-2030">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -448,6 +448,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     </section>
     <section id="tArea" class="hide">
       <div class="atiles" id="areaTiles"></div>
+      <p class="amng hide" id="areaMngRow"><button class="linkbtn" id="areaMng">管理區域</button></p>
       <div class="h3row"><h3 id="areaTitle"></h3><button class="linkbtn" data-pick="area">全選這區</button></div>
       <div class="aqa">
         <div class="aqrow">
@@ -696,6 +697,16 @@ textarea.input { min-height: 5rem; resize: vertical; }
   </div>
 </div>
 
+<div id="am" class="hide" role="dialog" aria-modal="true" aria-label="區域">
+  <div class="ph-bg" data-amclose></div>
+  <div class="ph-box">
+    <div class="ph-top"><div><p class="ph-k">區域</p><h3 id="amTitle">新增區域</h3></div><button class="ph-x" data-amclose aria-label="關閉">✕</button></div>
+    <div class="am-add"><input class="input" id="amName" maxlength="8" placeholder="例：餐廳、車庫" aria-label="區域名稱"><button class="btn" id="amAddBtn">新增</button></div>
+    <p class="err" id="amErr"></p>
+    <div id="amList" class="am-list"></div>
+  </div>
+</div>
+
 <div id="rs" class="hide" role="dialog" aria-modal="true" aria-label="推薦補貨組合">
   <div class="ph-bg" data-rsclose></div>
   <div class="ph-box">
@@ -860,7 +871,18 @@ h1, h2, h3 { font-weight: 900; }
 .sprow img { width: 2.6rem; height: 2.6rem; object-fit: cover; border-radius: 0.6rem; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(52, 35, 31, 0.15); background: var(--skin-2); flex: none; }
 .sprow b { color: var(--rose-deep); }
 .spadd { display: inline-block; align-self: flex-start; width: auto; margin: 0.45rem 0 0; border: 1px dashed #D9B9B0; background: transparent; color: var(--mute); border-radius: 999px; padding: 0.2rem 0.65rem; font: inherit; font-size: 0.76rem; cursor: pointer; }
-#ph, #rs { position: fixed; inset: 0; z-index: 60; }
+#ph, #rs, #am { position: fixed; inset: 0; z-index: 60; }
+.am-add { display: flex; gap: 0.5rem; }
+.am-add .input { flex: 1; min-width: 0; }
+.am-list { display: grid; gap: 0.4rem; margin-top: 0.6rem; }
+.am-row { display: flex; align-items: center; gap: 0.6rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: 0.45rem 0.6rem; }
+.am-row .ai { width: 2rem; height: 2rem; flex: none; }
+.am-row b { flex: 1; font-size: 0.95rem; }
+.am-row small { color: var(--mute); font-size: 0.78rem; }
+.am-row .tb.del { flex: none; }
+.amng { margin: 0.5rem 0 0; text-align: right; }
+.atile.add { border: 2px dashed #D9B9B0; background: transparent; box-shadow: none; color: var(--rose-deep); align-content: center; }
+.atile.add b { font-size: 0.85rem; }
 .jjps { display: grid; gap: 0.9rem; margin-top: 0.2rem; }
 .jjps-h { font-size: 1.45rem; margin: 0 0 0.1rem; }
 .jjp-head { display: flex; align-items: center; gap: 0.85rem; }
@@ -1070,10 +1092,19 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1700"></script>
+<script src="config.js?v=20261230-2030"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
+/* 每家自己的區域清單：資料庫跑過「更新 5」後由 chores_list 帶回 areas；還沒跑時用預設 10 區、隱藏新增／刪除 */
+const famAreas = () => (Array.isArray(data.areas) && data.areas.length ? data.areas : AREAS);
+const areasReady = () => Array.isArray(data.areas);
+/* 顯示用：這家的清單，加上未完成家事用到、但不在清單裡的區域（家事不會在「依區域」裡消失） */
+function areasShown() {
+  const list = famAreas().slice();
+  data.tasks.forEach((t) => { if (t.status !== "done" && t.area && !list.includes(t.area)) { const i = list.indexOf("其他"); i < 0 ? list.push(t.area) : list.splice(i, 0, t.area); } });
+  return list;
+}
 const gapOf = (t) => t.repeat_days || { daily: 1, weekly: 7, monthly: 30 }[t.repeat] || 0; /* 每幾天一次，0 = 一次性 */
 const everyText = (t) => { const g = gapOf(t); return { 0: "一次性", 1: "每天", 7: "每週", 30: "每月" }[g] || "每 " + g + " 天"; };
 /* 待認領分區：1 今天一定要做完、2 這週要做完、3 不急、4 每天的家事但今天那次已經做過（下次再出現） */
@@ -1212,7 +1243,12 @@ const ERR = {
   image_too_big: "這張照片壓縮後還是太大，請換一張再試。",
   not_image: "這不是照片檔，請選一張照片。",
   decode_failed: "這張照片打不開（格式不支援），請換一張，或先截圖再上傳。",
-  not_found: "找不到這件家事或照片，可能剛被刪除了。"
+  not_found: "找不到這件家事或照片，可能剛被刪除了。",
+  bad_area: "區域名稱請填 1 到 8 個字。",
+  area_exists: "這個區域已經有了。",
+  area_limit: "每個家最多 20 個區域，先刪掉用不到的再加。",
+  area_keep_other: "「其他」要保留，不能刪。",
+  area_not_found: "找不到這個區域，可能已經被刪掉了。"
 };
 const errText = (e) => (e && /Could not find the function/.test(e.message) ? "資料庫還沒設定完成，請稍後再試。" : ERR[e && e.message] || ERR.network);
 
@@ -1262,7 +1298,14 @@ const local = {
         f.tasks.forEach((t) => { if (t.status === "claimed" && isDaily(t) && tpDate(t.claimed_at || t.updated_at || t.created_at) < todayStr()) {
           t.status = "open"; t.claimed_by = null; t.claimed_at = null; t.steps = (t.steps || []).map((x) => ({ text: x.text, done: false })); } });
         this.save(d);
-        return { tasks: f.tasks, thanks: f.thanks.slice().reverse() }; }
+        return { tasks: f.tasks, thanks: f.thanks.slice().reverse(), areas: f.areas || AREAS.slice() }; }
+      case "chores_area_add": { const cur = (f.areas || AREAS.slice()).slice(), nm = String(a.p_name || "").trim();
+        if (!nm || nm.length > 8) throw new Error("bad_area"); if (cur.includes(nm)) throw new Error("area_exists"); if (cur.length >= 20) throw new Error("area_limit");
+        const i = cur.indexOf("其他"); i < 0 ? cur.push(nm) : cur.splice(i, 0, nm); f.areas = cur; r = cur; break; }
+      case "chores_area_delete": { const cur = (f.areas || AREAS.slice()).slice(), nm = String(a.p_name || "").trim();
+        if (nm === "其他") throw new Error("area_keep_other"); if (!cur.includes(nm)) throw new Error("area_not_found");
+        let moved = 0; f.tasks.forEach((t) => { if (t.area === nm && t.status !== "done") { t.area = "其他"; moved++; } });
+        f.areas = cur.filter((x) => x !== nm); if (!f.areas.includes("其他")) f.areas.push("其他"); r = { areas: f.areas, moved }; break; }
       case "chores_add":
         a.p_tasks.forEach((t) => { const nid = this.uid(); f.tasks.push({ id: nid, photo_key: nid, title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, note: (t.note || "").trim().slice(0, 300) || null, status: "open", claimed_by: null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }); });
         r = a.p_tasks.length; break;
@@ -1435,7 +1478,7 @@ $("jSubmit").addEventListener("click", async () => {
 /* ── 任務板 ── */
 function renderMe() {
   if (!me) return;
-  $("qArea").innerHTML = AREAS.map((a) => "<option>" + esc(a) + "</option>").join("");
+  fillAreaSelect("qArea");
   renderInvite();
   $("sCode").textContent = prettyCode(me.code);
   $("sMail").href = mailHref(me.code, "");
@@ -1496,13 +1539,23 @@ async function act(fn, args, okMsg) {
 }
 
 function areaTiles() {
-  const live = data.tasks.filter((t) => t.status !== "done");
-  if (!AREAS.includes(area)) area = (AREAS.find((a) => live.some((t) => t.area === a)) || AREAS[0]);
-  $("areaTiles").innerHTML = AREAS.map((a) => {
+  const live = data.tasks.filter((t) => t.status !== "done"), list = areasShown();
+  if (!list.includes(area)) area = (list.find((a) => live.some((t) => t.area === a)) || list[0]);
+  $("areaTiles").innerHTML = list.map((a) => {
     const n = live.filter((t) => t.area === a).length;
     return '<button class="atile' + (a === area ? " on" : "") + (n ? "" : " zero") + '" data-area="' + esc(a) + '">' + areaIcon(a) + "<b>" + esc(a) + "</b><small>" + n + " 項</small></button>";
-  }).join("");
+  }).join("") + (areasReady() ? '<button class="atile add" id="areaAddTile" aria-label="新增區域"><b>＋ 新增區域</b></button>' : "");
+  $("areaMngRow").classList.toggle("hide", !areasReady());
 }
+/* 區域下拉：用這家的清單，保留原本選的；資料庫更新後最後多一項「＋ 新增區域…」 */
+function fillAreaSelect(sel, want) {
+  const el = $(sel), keep = want || el.value, list = areasShown();
+  if (keep && !list.includes(keep)) list.splice(Math.max(0, list.indexOf("其他")), 0, keep);
+  el.innerHTML = list.map((a) => "<option" + (a === keep ? " selected" : "") + ">" + esc(a) + "</option>").join("") +
+    (areasReady() ? '<option value="__new">＋ 新增區域…</option>' : "");
+  el.dataset.prev = el.value;
+}
+function fillAreaSelects() { ["qArea", "nArea", "eArea"].forEach((id) => { if ($(id).options.length) fillAreaSelect(id); }); }
 function stepsHtml(t, editable) {
   if (!t.steps || !t.steps.length) return "";
   return '<ul class="steps">' + t.steps.map((s, i) => editable
@@ -1592,7 +1645,7 @@ function render() {
   $("laterN").textContent = later.length;
   $("laterList").innerHTML = later.map((t) => '<li><span><b>' + esc(t.title) + '</b><small>' + esc(t.area) + "・" + everyText(t) + "</small></span><em>" + mdText(t.due_on) + '</em><button class="btn small ghost" data-claim="' + esc(t.id) + '">提早做</button></li>').join("");
 
-  areaTiles();
+  areaTiles(); fillAreaSelects();
   const inArea = data.tasks.filter((t) => t.status !== "done" && t.area === area).sort((a, b) => (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1) || byZone(a, b));
   if (areaFresh && areaFresh.area === area) {
     const f = inArea.filter((t) => t.title === areaFresh.title).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0];
@@ -2003,7 +2056,7 @@ function openSheet(first, jump) {
       "<small>" + (p.days ? (p.start ? p.start + " 天後開始" : "今天開始") : "") + (p.steps.length ? (p.days ? "・" : "") + esc(p.steps.join("、")) : "") + (p.note ? "・🧴 " + esc(p.note) : "") +
       (have.has(p.title) ? "<br>（已在任務板上）" : "") + "</small></span></label>").join("") + "</div></div>").join("");
   tpSync();
-  $("nArea").innerHTML = AREAS.map((a) => "<option>" + esc(a) + "</option>").join("");
+  fillAreaSelect("nArea");
   $("sheetErr").textContent = ""; $("sheet").classList.remove("hide");
   document.querySelector('[data-mode="quick"]').click();
   const sh = document.querySelector(".sheet"); sh.scrollTop = 0;
@@ -2077,8 +2130,7 @@ function eSync() {
 function openEdit(id) {
   const t = data.tasks.find((x) => x.id === id); if (!t || t.status === "done") return;
   editId = id;
-  const areas = AREAS.includes(t.area) ? AREAS : AREAS.concat([t.area]);
-  $("eArea").innerHTML = areas.map((a) => "<option" + (a === t.area ? " selected" : "") + ">" + esc(a) + "</option>").join("");
+  fillAreaSelect("eArea", t.area);
   $("eTitle").value = t.title;
   $("eRestock").innerHTML = t.title === RESTOCK ? restockHtml() : "";
   const days = t.repeat_days || { daily: 1, weekly: 7, monthly: 30 }[t.repeat] || 0;
@@ -2140,11 +2192,84 @@ $("eSave").addEventListener("click", async () => {
 });
 
 /* 加入範本：資料庫還沒更新「每 N 天」時，先用最接近的週期加入 */
+/* ── 區域：新增／刪除（每次只做一個操作，兩人同時改也不會互相覆蓋） ── */
+let amFor = null; /* 從哪個下拉打開的（新增後直接選中） */
+function openAreas(mode, forSel) {
+  if (!areasReady()) { toast("要先在 Supabase 執行「資料庫更新 5」才能自己新增區域", 3200); return; }
+  amFor = forSel || null;
+  $("amTitle").textContent = mode === "manage" ? "管理區域" : "新增區域";
+  $("amList").classList.toggle("hide", mode !== "manage");
+  $("amName").value = ""; $("amErr").textContent = "";
+  amRender(); $("am").classList.remove("hide"); setTimeout(() => $("amName").focus(), 50);
+}
+function closeAreas() {
+  $("am").classList.add("hide");
+  if (amFor) { const el = $(amFor); if (el.value === "__new") el.value = el.dataset.prev || famAreas()[0]; amFor = null; }
+}
+function amRender() {
+  const live = data.tasks.filter((t) => t.status !== "done");
+  $("amList").innerHTML = areasShown().map((a) => {
+    const n = live.filter((t) => t.area === a).length;
+    return '<div class="am-row">' + areaIcon(a) + "<b>" + esc(a) + "</b><small>" + n + " 項</small>" +
+      (a === "其他" ? "<small>保留</small>" : '<button class="tb del" data-adel="' + esc(a) + '">刪除</button>') + "</div>";
+  }).join("");
+}
+async function areaAdd(name) {
+  const nm = String(name || "").trim();
+  if (!nm || nm.length > 8) throw new Error("bad_area");
+  if (famAreas().includes(nm)) throw new Error("area_exists");
+  if (famAreas().length >= 20) throw new Error("area_limit");
+  data.areas = await api("chores_area_add", { p_code: me.code, p_name: nm });
+  return nm;
+}
+$("amAddBtn").addEventListener("click", async () => {
+  if (busy) return;
+  $("amErr").textContent = "";
+  try {
+    busy = true; const nm = await areaAdd($("amName").value);
+    toast("已新增區域「" + nm + "」");
+    if (amFor) { const sel = amFor; amFor = null; fillAreaSelect(sel, nm); $("am").classList.add("hide"); }
+    else { $("amName").value = ""; if ($("amList").classList.contains("hide")) { area = nm; $("am").classList.add("hide"); } }
+  } catch (err) { $("amErr").textContent = ERR[err.message] || errText(err); }
+  busy = false; await refresh(); amRender();
+});
+$("amName").addEventListener("keydown", (e) => { if (e.key === "Enter") $("amAddBtn").click(); });
+$("am").addEventListener("click", async (e) => {
+  if (e.target.closest("[data-amclose]")) { closeAreas(); return; }
+  const b = e.target.closest("[data-adel]"); if (!b || busy) return;
+  const nm = b.dataset.adel, n = data.tasks.filter((t) => t.status !== "done" && t.area === nm).length;
+  if (!confirm("確定刪除區域「" + nm + "」嗎？" + (n ? "\n這區的 " + n + " 項家事會移到「其他」。" : ""))) return;
+  busy = true;
+  try {
+    if (!famAreas().includes(nm)) { /* 只有家事在用、不在清單裡的區域：直接把家事移到「其他」 */
+      for (const t of data.tasks.filter((t) => t.status !== "done" && t.area === nm)) await api("chores_edit", { p_code: me.code, p_id: t.id, p_task: { title: t.title, area: "其他", repeat: t.repeat, repeat_days: t.repeat_days, steps: t.steps } });
+    } else {
+      const r = await api("chores_area_delete", { p_code: me.code, p_name: nm }); data.areas = r.areas;
+    }
+    if (area === nm) area = "其他";
+    toast("已刪除區域「" + nm + "」" + (n ? "，" + n + " 項家事移到「其他」" : ""));
+  } catch (err) { toast(ERR[err.message] || errText(err), 3200); }
+  busy = false; await refresh(); amRender();
+});
+$("areaMng").addEventListener("click", () => openAreas("manage"));
+$("areaTiles").addEventListener("click", (e) => { if (e.target.closest("#areaAddTile")) openAreas("add"); });
+["qArea", "nArea", "eArea"].forEach((id) => $(id).addEventListener("change", () => {
+  if ($(id).value === "__new") openAreas("add", id); else $(id).dataset.prev = $(id).value;
+}));
+/* 範本、大掃除加入前：所屬區域如果被這家刪掉了，就加回清單 */
+async function ensureAreas(tasks) {
+  if (!areasReady()) return;
+  for (const a of [...new Set(tasks.map((t) => t.area).filter(Boolean))]) {
+    if (!famAreas().includes(a)) { try { data.areas = await api("chores_area_add", { p_code: me.code, p_name: a }); } catch (e) {} }
+  }
+}
+
 async function addTemplates(picked) {
   const all = picked.length; picked = dedupe(picked);
   if (!picked.length) { toast("勾選的家事都已經在任務板上了"); return; }
   busy = true;
   try {
+    await ensureAreas(picked);
     try { await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: picked.map(tplPayload) }); }
     catch (err) {
       if (!/check constraint|repeat_check/.test(err.message)) throw err;
@@ -2163,6 +2288,8 @@ async function applyTemplate() {
     const now = await api("chores_list", { p_code: code });
     if (!now.tasks.length && !store.get("chores.tplApplied." + code, false)) {
       store.set("chores.tplApplied." + code, true);
+      if (Array.isArray(now.areas)) data.areas = now.areas;
+      await ensureAreas(TIEQIAO_TPL);
       await addTasks(dedupe(TIEQIAO_TPL, now.tasks));
       if (!store.get("chores.tplNote." + code, false)) $("tplNote").classList.remove("hide");
     }
