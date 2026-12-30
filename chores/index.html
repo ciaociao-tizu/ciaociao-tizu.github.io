@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1510">
+<meta name="site-version" content="20261230-1530">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1510";
+  var V = "20261230-1530";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -25,10 +25,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-1510">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1510">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1510">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1510">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-1530">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1530">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1530">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1530">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -168,6 +168,9 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 .lp-url { margin-top: 0.7rem; background: var(--cream); border-radius: 1rem; padding: 0.7rem 0.9rem; font-size: 0.85rem; word-break: break-all; color: var(--ink-soft); }
 .lp-copy { width: 100%; margin-top: 0.7rem; min-height: 3rem; border: 0; border-radius: 999px; background: var(--latte); color: #FFF7EC; font-weight: 900; font-size: 1.05rem; }
 .lp-priv p { line-height: 1.9; }
+.pinboard { margin: 2rem 0 1rem; }
+.pin-tip { font-size: 0.9rem; margin-top: 0.9rem !important; line-height: 1.7; }
+.pin-tip .linkbtn { margin-left: 0.3rem; }
 </style>
 <main id="vHome" class="lp hide">
   <header class="lp-hero"><div class="wrap">
@@ -212,12 +215,12 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
       <h3>📌 釘到桌面，變成 APP</h3>
       <p>釘好之後桌面會有一個圖示，點了直接進任務板， 不用每次找連結。</p>
       <div class="lp-os"><button class="on" data-os="ios">🍎 iPhone</button><button data-os="android">🤖 Android</button></div>
-      <div class="lp-steps" id="osIos">
+      <div class="lp-steps" id="osIos" data-osp="ios">
         <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🧭</span><b>用 Safari 打開</b><small>不要在 IG / LINE 裡面開</small></div>
         <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⬆️</span><b>按分享按鈕</b><small>Safari 底部方框加箭頭那顆</small></div>
         <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加入主畫面</b><small>往下滑找到它，再按「加入」</small></div>
       </div>
-      <div class="lp-steps hide" id="osAndroid">
+      <div class="lp-steps hide" id="osAndroid" data-osp="android">
         <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🌐</span><b>用 Chrome 打開</b><small>不要在 IG / LINE 裡面開</small></div>
         <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⋮</span><b>按右上角選單</b><small>Chrome 右上角三個點那顆</small></div>
         <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加到主畫面</b><small>選「加到主畫面」，再按「新增」</small></div>
@@ -515,11 +518,28 @@ textarea.input { min-height: 5rem; resize: vertical; }
         </div>
         <div class="card">
           <p class="kicker">更多</p>
+          <button class="btn ghost full" id="sPin" style="margin-bottom:0.6rem">📌 釘到桌面，變成 APP</button>
           <div class="row"><button class="btn ghost" data-go="home">看介紹與教學</button><a class="btn ghost" href="../">回到鐵定好用</a></div>
           <button class="x" id="leave" style="margin-top:0.8rem">讓這支手機離開這個家</button>
         </div>
       </div>
     </section>
+    <div class="lp-card pinboard" id="pinBoard">
+      <h3>📌 釘到桌面，變成 APP</h3>
+      <p>釘好之後桌面會多一個「家事合作版」圖示，點了直接打開任務板，不用每次找連結。</p>
+      <div class="lp-os"><button class="on" data-os="ios">🍎 iPhone</button><button data-os="android">🤖 Android</button></div>
+      <div class="lp-steps" data-osp="ios">
+        <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🧭</span><b>用 Safari 打開</b><small>不要在 IG / LINE 裡面開</small></div>
+        <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⬆️</span><b>按分享按鈕</b><small>Safari 底部方框加箭頭那顆</small></div>
+        <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加入主畫面</b><small>往下滑找到它，再按「加入」</small></div>
+      </div>
+      <div class="lp-steps hide" data-osp="android">
+        <div class="lp-step"><span class="n">1</span><span class="ic" aria-hidden="true">🌐</span><b>用 Chrome 打開</b><small>不要在 IG / LINE 裡面開</small></div>
+        <div class="lp-step"><span class="n">2</span><span class="ic" aria-hidden="true">⋮</span><b>按右上角選單</b><small>Chrome 右上角三個點那顆</small></div>
+        <div class="lp-step"><span class="n">3</span><span class="ic" aria-hidden="true">➕</span><b>加到主畫面</b><small>選「加到主畫面」，再按「新增」</small></div>
+      </div>
+      <p class="pin-tip">💡 第一次從桌面圖示打開，如果畫面要你輸入代碼，貼上家庭代碼就好（只要一次）。<button class="linkbtn" id="pinCopy">複製我家代碼</button></p>
+    </div>
   </main>
 </div>
 
@@ -955,7 +975,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1510"></script>
+<script src="config.js?v=20261230-1530"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1923,9 +1943,16 @@ $("addCustom").addEventListener("click", () => {
 });
 
 /* 介紹頁：iPhone / Android 切換 */
+/* 釘到桌面：首頁和任務板各一份，各自切換 iPhone／Android；Android 手機預設顯示 Android */
+function pickOs(card, os) {
+  card.querySelectorAll("[data-os]").forEach((x) => x.classList.toggle("on", x.dataset.os === os));
+  card.querySelectorAll("[data-osp]").forEach((x) => x.classList.toggle("hide", x.dataset.osp !== os));
+}
+if (/Android/i.test(navigator.userAgent)) document.querySelectorAll(".lp-card").forEach((c) => { if (c.querySelector("[data-os]")) pickOs(c, "android"); });
+$("sPin").addEventListener("click", () => $("pinBoard").scrollIntoView({ behavior: "smooth", block: "start" }));
+$("pinCopy").addEventListener("click", () => { if (me) copy(prettyCode(me.code), "家庭代碼已複製"); });
 document.querySelectorAll("[data-os]").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll("[data-os]").forEach((x) => x.classList.toggle("on", x === b));
-  $("osIos").classList.toggle("hide", b.dataset.os !== "ios"); $("osAndroid").classList.toggle("hide", b.dataset.os !== "android");
+  pickOs(b.closest(".lp-card"), b.dataset.os);
 }));
 
 /* 編輯家事 */
