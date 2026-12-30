@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-2030">
+<meta name="site-version" content="20261230-2300">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-2030";
+  var V = "20261230-2300";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2030">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2300">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2030">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2300">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-2030">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-2030">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-2030">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-2030">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-2300">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-2300">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-2300">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-2300">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -297,10 +297,11 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
     <p class="note hide" id="jHint"></p>
     <label class="field"><span>16 碼家庭代碼</span><input class="input" id="jCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：ABCD EFGH JKLM NPQR" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:0.08em"></label>
     <h3 style="margin-top:0.6rem">你是？</h3>
-    <div class="roles">
+    <div class="roles" id="jRoles">
       <button class="role" data-jrole="mom"><img class="mochi" src="chore-board-mom-mochi.png" alt="">媽媽</button>
       <button class="role" data-jrole="dad"><img class="mochi" src="chore-board-dad-mochi.png" alt="">爸爸</button>
     </div>
+    <div class="jnew hide" id="jNewWrap"><input class="input" id="jNewName" maxlength="10" placeholder="你的名字，例：大女兒、阿嬤" aria-label="你的名字"></div>
     <button class="btn full" id="jSubmit" style="margin-top:1rem">加入</button>
     <p class="err" id="jErr"></p>
   </div>
@@ -409,6 +410,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
           <p class="kicker">快速新增</p>
           <div class="qrow"><select class="input" id="qArea" aria-label="區域"></select><select class="input" id="qRepeat" aria-label="頻率"><option value="0">只做一次</option><option value="1">每天</option><option value="2">每 2 天</option><option value="3">每 3 天</option><option value="7">每週</option><option value="30">每月</option><option value="c">自訂幾天</option></select></div>
           <span class="aqdays qdays hide" id="qDaysWrap">每 <input class="input" id="qDays" type="number" min="1" max="365" inputmode="numeric" aria-label="每幾天"> 天</span>
+          <select class="input who hide" id="qWho" aria-label="派給誰" style="margin-top:0.5rem"><option value="">先放待認領</option></select>
           <input class="input" id="qTitle" style="margin-top:0.5rem" maxlength="60" placeholder="例：洗碗">
           <button class="btn full qaddbtn" id="qAdd">新增</button>
           <button class="linkbtn notelink" data-notefor="qNote">＋備註</button>
@@ -455,6 +457,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
           <select class="input" id="aqRepeat" aria-label="頻率"><option value="0">只做一次</option><option value="1">每天</option><option value="2">每 2 天</option><option value="3">每 3 天</option><option value="7">每週</option><option value="30">每月</option><option value="c">自訂幾天</option></select>
           <span class="aqdays hide" id="aqDaysWrap">每 <input class="input" id="aqDays" type="number" min="1" max="365" inputmode="numeric" aria-label="每幾天"> 天</span>
         </div>
+        <select class="input who hide" id="aqWho" aria-label="派給誰"><option value="">先放待認領</option></select>
         <input class="input" id="aqTitle" maxlength="60" placeholder="例：鞋櫃整理" aria-label="家事名稱">
         <button class="btn" id="aqAdd">新增</button>
         <button class="linkbtn notelink" data-notefor="aqNote">＋備註</button>
@@ -465,12 +468,9 @@ textarea.input { min-height: 5rem; resize: vertical; }
     </section>
     <section id="tDone" class="hide">
       <div class="card weekcard"><p class="kicker">這週的成果</p><h2 id="weekTitle">這週一起完成了 0 件</h2></div>
-      <div class="stats donestats">
-        <div class="stat"><img class="mochi" src="chore-board-mom-mochi.png" alt=""><div><span>媽媽今天完成</span><br><b id="sMom">0</b> <span>件</span><br><small>本週 <em id="sMomW">0</em> 件</small></div></div>
-        <div class="stat"><img class="mochi" src="chore-board-dad-mochi.png" alt=""><div><span>爸爸今天完成</span><br><b id="sDad">0</b> <span>件</span><br><small>本週 <em id="sDadW">0</em> 件</small></div></div>
-      </div>
+      <div class="stats donestats" id="memStats"></div>
       <div class="card tog month">
-        <div class="mface"><img class="mochi" src="chore-board-mom-mochi.png" alt=""><img class="mochi" src="chore-board-dad-mochi.png" alt=""></div>
+        <div class="mface" id="mFaces"></div>
         <p class="kicker">這個月</p>
         <h3 id="monthTitle">這個月爸爸媽媽一起完成了 0 件</h3>
         <div class="togrow" id="togMonth"></div>
@@ -483,7 +483,8 @@ textarea.input { min-height: 5rem; resize: vertical; }
       </div>
       <div class="h3row"><h3>感謝留言板</h3></div>
       <div class="card">
-        <label class="field" style="margin-top:0"><span id="thankTo">寫給另一半</span><textarea class="input" id="thankMsg" maxlength="200" placeholder="謝謝你今天洗碗，我可以早點陪孩子睡覺。"></textarea></label>
+        <div class="who-to"><span id="thankTo">寫給</span><div class="who-chips" id="thankToSel"></div></div>
+        <label class="field" style="margin-top:0.4rem"><textarea class="input" id="thankMsg" maxlength="200" placeholder="謝謝你今天洗碗，我可以早點陪孩子睡覺。"></textarea></label>
         <button class="btn full" id="thankSend">送出感謝</button>
       </div>
       <div class="list" id="thankList" style="margin-top:0.8rem"></div>
@@ -576,11 +577,18 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <div class="card">
           <p class="kicker">這支手機是誰在用</p>
           <div>
-          <div class="rswitch" role="group" aria-label="切換身分">
+          <div class="rswitch" role="group" aria-label="切換身分" id="sRoles">
             <button class="rs" data-srole="mom"><img class="mochi" src="chore-board-mom-mochi.png" alt="">媽媽</button>
             <button class="rs" data-srole="dad"><img class="mochi" src="chore-board-dad-mochi.png" alt="">爸爸</button>
           </div>
           </div>
+        </div>
+        <div class="card hide" id="memCard">
+          <p class="kicker">家庭成員</p>
+          <div class="mem-list" id="memList"></div>
+          <div class="am-add" style="margin-top:0.7rem"><input class="input" id="memName" maxlength="10" placeholder="例：大女兒、阿嬤" aria-label="新成員名字"><button class="btn" id="memAddBtn">＋ 新增</button></div>
+          <p class="err" id="memErr"></p>
+          <input type="file" id="memFile" accept="image/*" hidden>
         </div>
         <div class="card">
           <p class="kicker">更多</p>
@@ -630,11 +638,12 @@ textarea.input { min-height: 5rem; resize: vertical; }
       <p class="tp-intro">A 日常 39 件、B 年底大掃除 15 件，勾你家要的就好，不用全部加。</p>
       <div class="tp-bar"><span id="tpCount">已選 0 項</span><button class="tp-all" id="tpAll">全選</button><button class="tp-all" id="tpNone">清除</button></div>
       <div id="presetList"></div>
-      <div class="tp-foot"><button class="btn full" id="addPresets">加入勾選的家事</button></div>
+      <div class="tp-foot"><label class="field who hide" id="tpWhoRow" style="margin:0 0 0.6rem"><span>勾選的家事派給誰</span><select class="input" id="tpWho"><option value="">先放待認領</option></select></label><button class="btn full" id="addPresets">加入勾選的家事</button></div>
     </div>
     <div id="mCustom" class="hide">
       <label class="field"><span>家事名稱</span><input class="input" id="nTitle" maxlength="60" placeholder="例：洗碗"></label>
       <label class="field"><span>區域</span><select class="input" id="nArea"></select></label>
+      <label class="field who hide" id="nWhoRow"><span>派給誰</span><select class="input" id="nWho"><option value="">先放待認領</option></select></label>
       <label class="field"><span>多久做一次</span><select class="input" id="nRepeat"><option value="none">只做一次</option><option value="daily">每天</option><option value="weekly">每週</option><option value="monthly">每月</option></select></label>
       <label class="field"><span>細項（一行一個，可不填）</span><textarea class="input" id="nSteps" placeholder="收碗盤&#10;洗碗&#10;擦流理台"></textarea></label>
       <label class="field"><span>備註（用什麼清潔劑、工具）</span><textarea class="input" id="nNote" maxlength="300" rows="3" placeholder="例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾"></textarea></label>
@@ -651,6 +660,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <div id="eRestock"></div>
     <label class="field"><span>家事名稱</span><input class="input" id="eTitle" maxlength="60"></label>
     <label class="field"><span>區域</span><select class="input" id="eArea"></select></label>
+    <label class="field who hide" id="eWhoRow"><span>誰負責</span><select class="input" id="eWho"><option value="">先放待認領</option></select></label>
     <label class="field"><span>多久做一次</span><select class="input" id="eRepeat">
       <option value="0">只做一次</option><option value="1">每天</option><option value="2">每 2 天</option><option value="3">每 3 天</option>
       <option value="7">每 7 天（每週）</option><option value="14">每 14 天</option><option value="30">每 30 天（每月）</option><option value="c">自訂天數</option></select></label>
@@ -872,6 +882,27 @@ h1, h2, h3 { font-weight: 900; }
 .sprow b { color: var(--rose-deep); }
 .spadd { display: inline-block; align-self: flex-start; width: auto; margin: 0.45rem 0 0; border: 1px dashed #D9B9B0; background: transparent; color: var(--mute); border-radius: 999px; padding: 0.2rem 0.65rem; font: inherit; font-size: 0.76rem; cursor: pointer; }
 #ph, #rs, #am { position: fixed; inset: 0; z-index: 60; }
+.who.hide { display: none !important; }
+.mem-list { display: grid; gap: 0.5rem; }
+.mem-row { display: flex; align-items: center; gap: 0.6rem; background: #fff; border: 1px solid var(--line); border-radius: 1.1rem; padding: 0.5rem 0.6rem; }
+.mem-row .avbtn { border: 0; background: none; padding: 0; position: relative; flex: none; cursor: pointer; }
+.mem-row .avbtn img { width: 2.9rem; height: 2.9rem; border-radius: 50%; object-fit: cover; display: block; }
+.mem-row .avbtn span { position: absolute; right: -0.2rem; bottom: -0.2rem; background: var(--cream); border-radius: 50%; width: 1.25rem; height: 1.25rem; font-size: 0.7rem; display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.mem-row b { flex: 1; min-width: 0; font-size: 1rem; }
+.mem-row b small { display: block; font-weight: 400; color: var(--mute); font-size: 0.75rem; }
+.mem-row .tools { margin-left: 0; }
+.who-to { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.who-to > span { font-weight: 700; color: var(--ink-soft); font-size: 0.9rem; }
+.who-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.who-chips button { display: inline-flex; align-items: center; gap: 0.35rem; border: 2px solid transparent; background: #fff; border-radius: 999px; padding: 0.2rem 0.7rem 0.2rem 0.25rem; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.who-chips button img { width: 1.6rem; height: 1.6rem; border-radius: 50%; object-fit: cover; }
+.who-chips button.on { border-color: var(--rose-deep); color: var(--rose-deep); font-weight: 700; }
+.jnew { margin-top: 0.6rem; }
+.roles .role .ini { width: 3.6rem; height: 3.6rem; }
+.donestats { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+.mface .mochi + .mochi { margin-left: -0.7rem; }
+.tbar i { display: block; height: 100%; }
+.tleg { flex-wrap: wrap; }
 .am-add { display: flex; gap: 0.5rem; }
 .am-add .input { flex: 1; min-width: 0; }
 .am-list { display: grid; gap: 0.4rem; margin-top: 0.6rem; }
@@ -1092,7 +1123,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-2030"></script>
+<script src="config.js?v=20261230-2300"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1147,6 +1178,50 @@ document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="
 const AREA_KEYS = Object.keys(AREA_ART);
 const areaIcon = (a) => { const k = AREA_KEYS.includes(a) ? a : "_"; return '<span class="ai' + (AREA_ART[k][0] ? " lt" : "") + '" aria-hidden="true"><svg><use href="#ia' + AREA_KEYS.indexOf(k) + '"/></svg></span>'; };
 const ROLE = { mom: "媽媽", dad: "爸爸" };
+/* ── 家庭成員：資料庫跑過「更新 6」後由 chores_list 帶回 members；還沒跑時就是媽媽、爸爸兩位 ── */
+const DEF_MEM = [{ key: "mom", name: "媽媽", av: 0 }, { key: "dad", name: "爸爸", av: 0 }];
+const membersReady = () => Array.isArray(data.members) && data.members.length > 0;
+const allMembers = () => (membersReady() ? data.members : DEF_MEM);
+const activeMembers = () => allMembers().filter((m) => !m.removed);
+const mName = (k) => { const m = allMembers().find((x) => x.key === k); return m ? m.name : ROLE[k] || "家人"; };
+const MEM_COLORS = ["#C98A5E", "#7C8F6A", "#6E86A6", "#A07AB0", "#D0A04A", "#5F9C99", "#B9776F", "#8C7B5E"];
+const mColor = (k) => (k === "mom" ? "#B45F68" : k === "dad" ? "#8A6A58" : MEM_COLORS[Math.max(0, allMembers().findIndex((x) => x.key === k)) % MEM_COLORS.length]);
+const avCache = {}; /* key → { v, src }：自訂頭像，用家庭代碼讀取 */
+function avSrc(k) {
+  const m = allMembers().find((x) => x.key === k);
+  if (m && m.av && avCache[k] && avCache[k].v === m.av) return avCache[k].src;
+  if (k === "mom" || k === "dad") return "chore-board-" + k + "-mochi.png";
+  const ch = Array.from(mName(k))[0] || "?";
+  return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="' + mColor(k) + '"/><text x="24" y="31.5" font-size="22" text-anchor="middle" fill="#FFF7EC" font-family="sans-serif" font-weight="700">' + esc(ch) + "</text></svg>");
+}
+const avImg = (k, cls) => '<img class="' + (cls || "av") + '" src="' + avSrc(k) + '" alt="">';
+let avLoading = false;
+async function loadAvatars() {
+  if (!me || !membersReady() || avLoading) return;
+  const need = data.members.filter((m) => m.av && !(avCache[m.key] && avCache[m.key].v === m.av));
+  need.forEach((m) => { const c = store.get("chores.av." + me.code + "." + m.key, null); if (c && c.v === m.av) avCache[m.key] = c; });
+  const still = need.filter((m) => !(avCache[m.key] && avCache[m.key].v === m.av));
+  if (!still.length) { if (need.length) render(); return; }
+  avLoading = true;
+  try {
+    const got = await api("chores_member_avatars", { p_code: me.code, p_keys: still.map((m) => m.key) });
+    got.forEach((x) => { avCache[x.key] = { v: x.v, src: "data:image/jpeg;base64," + x.img }; try { store.set("chores.av." + me.code + "." + x.key, avCache[x.key]); } catch (e) {} });
+    render(); renderMe();
+  } catch (e) {}
+  avLoading = false;
+}
+/* 派工下拉：先放待認領＋每位成員 */
+function fillWho(id, keep) {
+  const el = $(id), v = keep !== undefined ? keep : el.value;
+  el.innerHTML = '<option value="">先放待認領</option>' + activeMembers().map((m) => '<option value="' + esc(m.key) + '">派給 ' + esc(m.name) + (m.key === (me && me.role) ? "（我）" : "") + "</option>").join("");
+  el.value = activeMembers().some((m) => m.key === v) ? v : "";
+}
+function fillWhoAll() {
+  const ready = membersReady();
+  ["qWho", "aqWho"].forEach((id) => { $(id).classList.toggle("hide", !ready); if (ready) fillWho(id); });
+  ["nWhoRow", "tpWhoRow"].forEach((id) => $(id).classList.toggle("hide", !ready));
+  if (ready) { fillWho("nWho"); fillWho("tpWho"); }
+}
 /* 淨淨團購：改檔期只要改這裡。過了結團日，按鈕自動改連到鐵定好用，大掃除卡片上的小字也會隱藏 */
 const JJ_START = "2026-12-28", JJ_END = "2027-01-04", JJ_URL = "https://cclean.tw/SQTJp";
 const JJ_AFTER = "看鐵定好用最新開團";
@@ -1298,7 +1373,21 @@ const local = {
         f.tasks.forEach((t) => { if (t.status === "claimed" && isDaily(t) && tpDate(t.claimed_at || t.updated_at || t.created_at) < todayStr()) {
           t.status = "open"; t.claimed_by = null; t.claimed_at = null; t.steps = (t.steps || []).map((x) => ({ text: x.text, done: false })); } });
         this.save(d);
-        return { tasks: f.tasks, thanks: f.thanks.slice().reverse(), areas: f.areas || AREAS.slice() }; }
+        f.members = f.members || DEF_MEM.map((m) => Object.assign({ removed: false }, m));
+        return { tasks: f.tasks, thanks: f.thanks.slice().reverse(), areas: f.areas || AREAS.slice(), members: f.members.map((m) => ({ key: m.key, name: m.name, removed: !!m.removed, av: m.av || 0 })) }; }
+      case "chores_member_add": { const nm = String(a.p_name || "").trim(); f.members = f.members || DEF_MEM.map((m) => Object.assign({ removed: false }, m));
+        if (!nm || nm.length > 10) throw new Error("bad_member_name"); if (f.members.some((m) => !m.removed && m.name === nm)) throw new Error("member_exists");
+        if (f.members.filter((m) => !m.removed).length >= 12) throw new Error("member_limit");
+        const old = f.members.find((m) => m.removed && m.name === nm); if (old) { old.removed = false; r = old.key; break; }
+        r = "m" + Math.random().toString(16).slice(2, 10); f.members.push({ key: r, name: nm, removed: false, av: 0 }); break; }
+      case "chores_member_rename": { const m = (f.members || []).find((x) => x.key === a.p_key && !x.removed), nm = String(a.p_name || "").trim();
+        if (!nm || nm.length > 10) throw new Error("bad_member_name"); if (f.members.some((x) => !x.removed && x.name === nm && x.key !== a.p_key)) throw new Error("member_exists"); if (m) m.name = nm; r = !!m; break; }
+      case "chores_member_remove": { const act = (f.members || []).filter((x) => !x.removed); if (act.length <= 1) throw new Error("member_last");
+        const m = act.find((x) => x.key === a.p_key); if (m) { m.removed = true; f.tasks.forEach((t) => { if (t.status === "claimed" && t.claimed_by === m.key) { t.status = "open"; t.claimed_by = null; t.claimed_at = null; t.assigned_by = null; } }); } r = !!m; break; }
+      case "chores_member_avatar": { const m = (f.members || []).find((x) => x.key === a.p_key); if (!m) throw new Error("not_found");
+        if (!a.p_img) { m.av = 0; delete m.img; r = 0; break; } if (!/^\/9j\//.test(a.p_img)) throw new Error("bad_image"); m.img = a.p_img; m.av = Date.now(); r = m.av; break; }
+      case "chores_member_avatars": return (f.members || []).filter((m) => a.p_keys.includes(m.key) && m.img).map((m) => ({ key: m.key, v: m.av, img: m.img }));
+      case "chores_thank_to": f.thanks.push({ id: this.uid(), from_role: a.p_role, to_role: a.p_to, message: a.p_message, task_title: a.p_task_title, created_at: now }); break;
       case "chores_area_add": { const cur = (f.areas || AREAS.slice()).slice(), nm = String(a.p_name || "").trim();
         if (!nm || nm.length > 8) throw new Error("bad_area"); if (cur.includes(nm)) throw new Error("area_exists"); if (cur.length >= 20) throw new Error("area_limit");
         const i = cur.indexOf("其他"); i < 0 ? cur.push(nm) : cur.splice(i, 0, nm); f.areas = cur; r = cur; break; }
@@ -1307,10 +1396,10 @@ const local = {
         let moved = 0; f.tasks.forEach((t) => { if (t.area === nm && t.status !== "done") { t.area = "其他"; moved++; } });
         f.areas = cur.filter((x) => x !== nm); if (!f.areas.includes("其他")) f.areas.push("其他"); r = { areas: f.areas, moved }; break; }
       case "chores_add":
-        a.p_tasks.forEach((t) => { const nid = this.uid(); f.tasks.push({ id: nid, photo_key: nid, title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, note: (t.note || "").trim().slice(0, 300) || null, status: "open", claimed_by: null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }); });
+        a.p_tasks.forEach((t) => { const nid = this.uid(); f.tasks.push({ id: nid, photo_key: nid, title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, note: (t.note || "").trim().slice(0, 300) || null, status: t.assign_to ? "claimed" : "open", claimed_by: t.assign_to || null, claimed_at: t.assign_to ? now : null, assigned_by: t.assign_to ? a.p_role : null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }); });
         r = a.p_tasks.length; break;
-      case "chores_claim": r = 0; a.p_ids.forEach((id) => { const t = T(id); if (t && t.status === "open") { t.status = "claimed"; t.claimed_by = a.p_role; t.claimed_at = now; r++; } }); break;
-      case "chores_takeover": { const t = T(a.p_id); if (t && t.status !== "done") { t.status = "claimed"; t.claimed_by = a.p_role; t.claimed_at = now; } break; }
+      case "chores_claim": r = 0; a.p_ids.forEach((id) => { const t = T(id); if (t && t.status === "open") { t.status = "claimed"; t.claimed_by = a.p_role; t.claimed_at = now; t.assigned_by = null; r++; } }); break;
+      case "chores_takeover": { const t = T(a.p_id); if (t && t.status !== "done") { t.status = "claimed"; t.claimed_by = a.p_role; t.claimed_at = now; t.assigned_by = null; } break; }
       case "chores_release": { const t = T(a.p_id); if (t && t.status === "claimed") { t.status = "open"; t.claimed_by = null; t.claimed_at = null; } break; }
       case "chores_complete": {
         const t = T(a.p_id); if (!t || t.status === "done") { r = false; break; }
@@ -1328,6 +1417,8 @@ const local = {
           steps: e.steps.map((x) => ({ text: x.text, done: !!(oldSteps.find((o) => o.text === x.text) || {}).done })),
           due_on: e.repeat === "none" ? null : e.start_in != null ? addDays(e.start_in) : t.due_on || todayStr(),
           note: "note" in e ? (e.note || "").trim().slice(0, 300) || null : t.note || null });
+        if ("assign_to" in e) { if (!e.assign_to) { if (t.status === "claimed") Object.assign(t, { status: "open", claimed_by: null, claimed_at: null, assigned_by: null }); }
+          else if (e.assign_to !== t.claimed_by) Object.assign(t, { status: "claimed", claimed_by: e.assign_to, claimed_at: now, assigned_by: e.assigned_by || null }); }
         break; }
       case "chores_photo_list": return (f.photos || []).map((x) => ({ id: x.id, photo_key: x.photo_key, pos: x.pos, caption: x.caption, v: x.v }));
       case "chores_photo_thumbs": return (f.photos || []).filter((x) => a.p_ids.includes(x.id)).map((x) => ({ id: x.id, thumb: x.thumb, v: x.v }));
@@ -1418,7 +1509,7 @@ document.querySelectorAll("[data-role]").forEach((b) => b.addEventListener("clic
   setMe(createdCode, b.dataset.role); /* 選好就先記住，中途跳去 LINE 貼邀請也不會弄丟 */
   document.querySelectorAll("[data-role]").forEach((x) => x.classList.toggle("on", x === b));
   $("cInvite").disabled = $("cEnter").disabled = false;
-  $("cInvite").textContent = "一鍵複製邀請內文給" + ROLE[other()];
+  $("cInvite").textContent = "一鍵複製邀請內文給家人";
 }));
 $("cEnter").addEventListener("click", () => { firstRun = true; go("board"); });
 
@@ -1430,26 +1521,26 @@ function setMe(code, role) {
 function pickJoinRole(role) {
   pendingRole = role;
   document.querySelectorAll("[data-jrole]").forEach((x) => x.classList.toggle("on", x.dataset.jrole === role));
+  $("jNewWrap").classList.toggle("hide", role !== "__new"); if (role === "__new") $("jNewName").focus();
 }
-document.querySelectorAll("[data-jrole]").forEach((b) => b.addEventListener("click", () => pickJoinRole(b.dataset.jrole)));
 
 /* 專屬邀請連結：#join=16碼代碼&role=dad（放在 # 後面，不會送到伺服器） */
-const joinLink = (code, role) => location.origin + location.pathname + "#join=" + normCode(code) + "&role=" + role;
+const joinLink = (code, role) => location.origin + location.pathname + "#join=" + normCode(code) + (role ? "&role=" + role : "");
 function readJoinHash() {
   const q = new URLSearchParams(location.hash.slice(1));
   if (!q.has("join")) return null;
   const role = q.get("role");
-  return { code: normCode(q.get("join")), role: role === "mom" || role === "dad" ? role : null };
+  return { code: normCode(q.get("join")), role: role && /^[a-z0-9_]{2,20}$/.test(role) ? role : null };
 }
 function clearJoinHash() {
   if (/[#&]join=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 }
 function openJoin(j) {
   go("join");
-  $("jCode").value = prettyCode(j.code); pickJoinRole(j.role);
+  $("jCode").value = prettyCode(j.code); pickJoinRole(j.role); jMemCode = null; joinMembers();
   $("jHead").textContent = "另一半邀請你一起用";
   $("jHint").textContent = j.code.length !== 16 ? "這個連結的代碼不完整，請另一半重新傳一次，或直接輸入 16 碼代碼。"
-    : j.role ? "代碼和身分都幫你填好了，按「加入」就可以。" : "代碼幫你填好了，選你是媽媽還是爸爸，再按「加入」。";
+    : j.role ? "代碼和身分都幫你填好了，按「加入」就可以。" : "代碼幫你填好了，選你是誰，再按「加入」。";
   $("jHint").classList.remove("hide");
 }
 /* 網址帶邀請時回傳 true，代表畫面已經處理好 */
@@ -1465,34 +1556,70 @@ function handleJoinLink() {
   return true;
 }
 window.addEventListener("hashchange", handleJoinLink);
+/* 輸入完整代碼後，列出這個家的成員；也可以「＋ 我是新成員」 */
+let jMemCode = null;
+async function joinMembers() {
+  const code = normCode($("jCode").value);
+  if (code.length !== 16 || code === jMemCode) return;
+  jMemCode = code;
+  try {
+    const got = await api("chores_list", { p_code: code });
+    if (!Array.isArray(got.members) || !got.members.length) return;
+    const act = got.members.filter((m) => !m.removed);
+    const keep = data; data = { tasks: [], thanks: [], members: got.members };
+    $("jRoles").innerHTML = act.map((m) => '<button class="role" data-jrole="' + esc(m.key) + '">' + avImg(m.key, "mochi") + esc(m.name) + "</button>").join("") +
+      '<button class="role" data-jrole="__new"><img class="mochi" src="' + "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#FFF7EC" stroke="#D9B9B0" stroke-width="2" stroke-dasharray="4 3"/><text x="24" y="32" font-size="24" text-anchor="middle" fill="#B45F68" font-family="sans-serif">+</text></svg>') + '" alt="">我是新成員</button>';
+    data = keep;
+    if (pendingRole && pendingRole !== "__new" && !act.some((m) => m.key === pendingRole)) pendingRole = null;
+    pickJoinRole(pendingRole);
+  } catch (e) {}
+}
+$("jCode").addEventListener("input", joinMembers);
+$("jRoles").addEventListener("click", (e) => { const b = e.target.closest("[data-jrole]"); if (b) pickJoinRole(b.dataset.jrole); });
 $("jSubmit").addEventListener("click", async () => {
   const code = normCode($("jCode").value);
   if (code.length !== 16) { $("jErr").textContent = "代碼是 16 碼，請再確認一次。"; return; }
-  if (!pendingRole) { $("jErr").textContent = "請先選你是媽媽還是爸爸。"; return; }
+  if (!pendingRole) { $("jErr").textContent = "請先選你是誰。"; return; }
   const btn = $("jSubmit"); btn.disabled = true; $("jErr").textContent = "";
-  try { await api("chores_join", { p_code: code }); setMe(code, pendingRole); go("board"); }
+  try {
+    await api("chores_join", { p_code: code });
+    let role = pendingRole;
+    if (role === "__new") {
+      const nm = $("jNewName").value.trim();
+      if (!nm) { $("jErr").textContent = "請寫你的名字。"; btn.disabled = false; $("jNewName").focus(); return; }
+      role = await api("chores_member_add", { p_code: code, p_name: nm });
+    }
+    setMe(code, role); go("board");
+  }
   catch (err) { $("jErr").textContent = errText(err); }
   btn.disabled = false;
 });
 
 /* ── 任務板 ── */
+let thankTo = null;
 function renderMe() {
   if (!me) return;
   fillAreaSelect("qArea");
   renderInvite();
   $("sCode").textContent = prettyCode(me.code);
   $("sMail").href = mailHref(me.code, "");
-  $("thankTo").textContent = "寫給" + ROLE[other()];
-  document.querySelectorAll("[data-srole]").forEach((x) => x.classList.toggle("on", x.dataset.srole === me.role));
+  if (!others().some((m) => m.key === thankTo)) thankTo = other();
+  $("thankToSel").innerHTML = others().map((m) => '<button type="button" class="' + (m.key === thankTo ? "on" : "") + '" data-thankto="' + esc(m.key) + '">' + avImg(m.key, "") + esc(m.name) + "</button>").join("");
+  $("sRoles").innerHTML = activeMembers().map((m) => '<button class="rs' + (m.key === me.role ? " on" : "") + '" data-srole="' + esc(m.key) + '">' + avImg(m.key, "mochi") + esc(m.name) + "</button>").join("");
+  renderMembers(); fillWhoAll();
 }
-const other = () => (me && me.role === "mom" ? "dad" : "mom");
+const others = () => activeMembers().filter((m) => m.key !== (me && me.role));
+const other = () => (others()[0] || { key: me && me.role === "mom" ? "dad" : "mom" }).key;
 
 /* 跟上一次同步比，另一半新認領、新完成了幾項 */
 function otherNews(old, now) {
-  const o = other(), was = new Map(old.map((t) => [t.id, t]));
-  const got = now.filter((t) => { const w = was.get(t.id); return t.status === "claimed" && t.claimed_by === o && !(w && w.status === "claimed" && w.claimed_by === o); }).length;
-  const fin = now.filter((t) => { const w = was.get(t.id); return t.status === "done" && t.done_by === o && !(w && w.status === "done"); }).length;
-  return got || fin ? ROLE[o] + [got ? "認領了 " + got + " 項" : "", fin ? "完成了 " + fin + " 項" : ""].filter(Boolean).join("、") : "";
+  const was = new Map(old.map((t) => [t.id, t])), byWho = {};
+  now.forEach((t) => {
+    const w = was.get(t.id);
+    if (t.status === "claimed" && t.claimed_by && t.claimed_by !== me.role && !(w && w.status === "claimed" && w.claimed_by === t.claimed_by)) (byWho[t.claimed_by] = byWho[t.claimed_by] || [0, 0])[0]++;
+    if (t.status === "done" && t.done_by && t.done_by !== me.role && !(w && w.status === "done")) (byWho[t.done_by] = byWho[t.done_by] || [0, 0])[1]++;
+  });
+  return Object.keys(byWho).map((k) => mName(k) + [byWho[k][0] ? "認領了 " + byWho[k][0] + " 項" : "", byWho[k][1] ? "完成了 " + byWho[k][1] + " 項" : ""].filter(Boolean).join("、")).join("；");
 }
 let busy = false, lastSync = 0, syncedCode = null, syncNo = 0;
 /* 每日家事：昨天以前認領、還沒做完的，今天放回待認領（認領人清空、細項重置）。
@@ -1521,8 +1648,8 @@ async function refresh(quiet) {
     data = got; syncedCode = code;
     if (news) setTimeout(() => toast(news, 3000), $("toast").classList.contains("on") ? 2600 : 0);
     lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
-    render();
-    loadPhotos();
+    render(); renderMe();
+    loadPhotos(); loadAvatars();
     if (firstRun) { firstRun = false; if (!data.tasks.length && !store.get("chores.tplApplied." + me.code, false)) applyTemplate(); }
   } catch (err) {
     if (!me || me.code !== code) return;
@@ -1568,19 +1695,20 @@ function taskHtml(t) {
   const meta = '<div class="meta">' + (late ? '<span class="pill late">已過期</span>' : "") + '<span class="pill">' + areaIcon(t.area) + esc(t.area) + '</span><span class="pill">' + everyText(t) + "</span>" +
     (isDaily(t) ? (t.status === "open" && (!t.due_on || t.due_on <= todayStr()) ? '<span class="pill">今天</span>' : "")
       : t.status === "open" && t.due_on && t.due_on !== todayStr() ? '<span class="pill">' + mdText(t.due_on) + " 到期</span>" : "") + "</div>";
-  const av = (r) => '<img class="av" src="' + "chore-board-" + (r === "mom" ? "mom" : "dad") + '-mochi.png" alt="">';
+  const av = (r) => avImg(r);
+  const by = t.assigned_by && t.assigned_by !== t.claimed_by ? t.assigned_by : null;
   let state = "", acts = "";
   if (t.status === "open") {
     acts = '<button class="btn small" data-claim="' + esc(t.id) + '">我來認領</button>';
   } else if (t.status === "claimed" && mine) {
-    state = '<div class="state">' + av(me.role) + "我認領了，做完記得按完成</div>";
+    state = '<div class="state">' + av(me.role) + (by ? esc(mName(by)) + "派給我，做完記得按完成" : "我認領了，做完記得按完成") + "</div>";
     acts = '<button class="btn small" data-done="' + esc(t.id) + '">我完成了</button><button class="btn small ghost" data-release="' + esc(t.id) + '">放回待認領</button>';
   } else if (t.status === "claimed") {
-    state = '<div class="state">' + av(t.claimed_by) + ROLE[t.claimed_by] + "認領中</div>";
+    state = '<div class="state">' + av(t.claimed_by) + (by ? esc(mName(by)) + "派給" + esc(mName(t.claimed_by)) : esc(mName(t.claimed_by)) + "認領中") + "</div>";
     acts = '<button class="btn small ghost" data-take="' + esc(t.id) + '">我來接手</button>';
   } else {
-    state = '<div class="state">' + av(t.done_by) + ROLE[t.done_by] + "完成・" + esc(when(t.done_at)) + "</div>";
-    if (t.done_by !== me.role) acts = '<button class="btn small ghost" data-thank="' + esc(t.title) + '">謝謝' + ROLE[t.done_by] + "</button>";
+    state = '<div class="state">' + av(t.done_by) + esc(mName(t.done_by)) + "完成・" + esc(when(t.done_at)) + "</div>";
+    if (t.done_by !== me.role) acts = '<button class="btn small ghost" data-thank="' + esc(t.title) + '" data-thankwho="' + esc(t.done_by || "") + '">謝謝' + esc(mName(t.done_by)) + "</button>";
   }
   const open = t.status === "open", on = open && picked.has(t.id);
   const tools = t.status !== "done" ? '<span class="tools"><button class="tb" data-edit="' + esc(t.id) + '">編輯</button><button class="tb del" data-del="' + esc(t.id) + '">刪除</button></span>' : "";
@@ -1622,7 +1750,7 @@ function render() {
   const cov = (role) => todayDoing.filter((t) => t.claimed_by === role).length;
   const todayN = zone[1].length + todayDoing.length + todayDone.length;
   $("todayLine").textContent = zone[1].length
-    ? "今天 " + todayN + " 項：爸爸認領 " + cov("dad") + "、媽媽認領 " + cov("mom") + "、還沒人認領 " + zone[1].length + "、已完成 " + todayDone.length
+    ? "今天 " + todayN + " 項：" + activeMembers().filter((m) => cov(m.key) || m.key === "mom" || m.key === "dad").map((m) => m.name + "認領 " + cov(m.key)).join("、") + "、還沒人認領 " + zone[1].length + "、已完成 " + todayDone.length
     : "今天的都有人 cover 了 💛";
   $("todayLine").classList.toggle("ok", !zone[1].length);
   const zname = { 1: "今天的", 2: "這週的", 3: "這些" };
@@ -1657,12 +1785,12 @@ function render() {
   $("claimArea").classList.toggle("hide", !zoneIds.area.length); $("claimArea").textContent = "一鍵認領這區 " + zoneIds.area.length + " 項";
   $("areaList").innerHTML = inArea.length ? inArea.map(taskHtml).join("") : '<div class="empty">這一區目前沒有家事。</div>';
 
-  const face = (role) => "chore-board-" + role + "-mochi.png";
   const mineD = doing.filter((t) => t.claimed_by === me.role), otherD = doing.filter((t) => t.claimed_by !== me.role);
-  $("dMeImg").src = face(me.role); $("dOtImg").src = face(other());
-  $("dOtT").textContent = ROLE[other()] + "的"; $("dMeN").textContent = mineD.length; $("dOtN").textContent = otherD.length;
+  const otName = others().length > 1 ? "其他家人" : mName(other());
+  $("dMeImg").src = avSrc(me.role); $("dOtImg").src = avSrc(otherD.length ? otherD[0].claimed_by : other());
+  $("dOtT").textContent = otName + "的"; $("dMeN").textContent = mineD.length; $("dOtN").textContent = otherD.length;
   $("doingMe").innerHTML = mineD.length ? mineD.map(taskHtml).join("") : '<div class="empty">還沒有認領，挑一項來做吧。</div>';
-  $("doingOther").innerHTML = otherD.length ? otherD.map(taskHtml).join("") : '<div class="empty">' + ROLE[other()] + "目前沒有進行中的家事。</div>";
+  $("doingOther").innerHTML = otherD.length ? otherD.map(taskHtml).join("") : '<div class="empty">' + esc(otName) + "目前沒有進行中的家事。</div>";
   syncPick();
 
   const weekAgo = Date.now() - 7 * 864e5;
@@ -1673,24 +1801,30 @@ function render() {
   const dayStart = Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), tw.getUTCDate()) - 8 * 36e5;
   const monStart = Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), 1) - 8 * 36e5;
   const since = (ms) => done.filter((t) => new Date(t.done_at).getTime() >= ms);
-  const split = (list) => ({ mom: list.filter((t) => t.done_by === "mom").length, dad: list.filter((t) => t.done_by === "dad").length, all: list.length });
-  const dT = split(since(dayStart)), dW = split(week), dM = split(since(monStart));
-  $("sMom").textContent = dT.mom; $("sDad").textContent = dT.dad;
-  $("sMomW").textContent = dW.mom; $("sDadW").textContent = dW.dad;
+  /* 依成員統計：目前的成員都列出來；已移除的成員這個月有完成紀錄也照算 */
+  const monDone = since(monStart);
+  const who = allMembers().filter((m) => !m.removed || monDone.some((t) => t.done_by === m.key)).map((m) => m.key);
+  monDone.forEach((t) => { if (t.done_by && !who.includes(t.done_by)) who.push(t.done_by); });
+  const split = (list) => { const c = { all: list.length, by: {} }; who.forEach((k) => (c.by[k] = list.filter((t) => t.done_by === k).length)); return c; };
+  const dT = split(since(dayStart)), dW = split(week), dM = split(monDone);
+  $("memStats").innerHTML = who.filter((k) => !(allMembers().find((m) => m.key === k) || {}).removed || dW.by[k]).map((k) =>
+    '<div class="stat">' + avImg(k, "mochi") + "<div><span>" + esc(mName(k)) + "今天完成</span><br><b>" + dT.by[k] + "</b> <span>件</span><br><small>本週 <em>" + dW.by[k] + "</em> 件・本月 " + dM.by[k] + " 件</small></div></div>").join("");
+  $("mFaces").innerHTML = activeMembers().slice(0, 6).map((m) => avImg(m.key, "mochi")).join("");
   const bar = (label, c) => '<div class="togh"><span>' + label + "</span><b>" + c.all + "<small>件</small></b></div>" +
-    '<div class="tbar" role="img" aria-label="' + label + "媽媽 " + c.mom + " 件、爸爸 " + c.dad + ' 件">' +
-    (c.all ? '<i class="m" style="width:' + (c.mom / c.all * 100) + '%"></i><i class="d" style="width:' + (c.dad / c.all * 100) + '%"></i>' : "") + "</div>" +
-    '<div class="tleg"><span><i class="m"></i>媽媽 ' + c.mom + '</span><span><i class="d"></i>爸爸 ' + c.dad + "</span></div>";
+    '<div class="tbar" role="img" aria-label="' + label + "：" + who.map((k) => esc(mName(k)) + " " + c.by[k] + " 件").join("、") + '">' +
+    (c.all ? who.map((k) => c.by[k] ? '<i style="width:' + (c.by[k] / c.all * 100) + "%;background:" + mColor(k) + '"></i>' : "").join("") : "") + "</div>" +
+    '<div class="tleg">' + who.filter((k) => c.by[k] || !(allMembers().find((m) => m.key === k) || {}).removed).map((k) => '<span><i style="background:' + mColor(k) + '"></i>' + esc(mName(k)) + " " + c.by[k] + "</span>").join("") + "</div>";
   $("togToday").innerHTML = bar("今天一起完成", dT);
   $("togWeek").innerHTML = bar("本週一起完成", dW);
   $("togMsg").textContent = dT.all ? "今天你們一起照顧了這個家 💛" : dW.all ? "今天還沒打勾也沒關係，挑一件小事一起開始吧 🌱" : "從一件小事開始，一起把家照顧好 🌱";
-  $("monthTitle").innerHTML = "這個月爸爸媽媽一起完成了<b>" + dM.all + "</b>件家事";
+  const onlyMD = activeMembers().map((m) => m.key).sort().join() === "dad,mom";
+  $("monthTitle").innerHTML = "這個月" + (onlyMD ? "爸爸媽媽" : "全家") + "一起完成了<b>" + dM.all + "</b>件家事";
   $("togMonth").innerHTML = bar("這個月", dM);
   $("monthMsg").innerHTML = dM.all ? "這個家的好日子，<br>是我們一起撐起來的。謝謝彼此 💛" : "這個月才剛開始，<br>一件一件，我們一起把家照顧好 🌱";
   $("doneList").innerHTML = done.length ? done.slice(0, 30).map(taskHtml).join("") : '<div class="empty">完成的家事會出現在這裡。</div>';
   $("thankList").innerHTML = data.thanks.length ? data.thanks.slice(0, thanksAll ? undefined : 10).map((h) =>
-    '<div class="msg"><img class="av" src="' + "chore-board-" + (h.from_role === "mom" ? "mom" : "dad") + '-mochi.png" alt=""><div><p>' + esc(h.message) + "</p><small>" +
-    ROLE[h.from_role] + " → " + ROLE[h.to_role] + (h.task_title ? "・" + esc(h.task_title) : "") + "・" + esc(when(h.created_at)) + "</small></div></div>").join("")
+    '<div class="msg">' + avImg(h.from_role) + "<div><p>" + esc(h.message) + "</p><small>" +
+    esc(mName(h.from_role)) + " → " + esc(mName(h.to_role)) + (h.task_title ? "・" + esc(h.task_title) : "") + "・" + esc(when(h.created_at)) + "</small></div></div>").join("")
     : '<div class="empty">還沒有留言。看到對方做的家事，寫一句謝謝吧。</div>';
   const older = data.thanks.length - 10;
   $("thankMore").classList.toggle("hide", thanksAll || older <= 0); $("thankMore").textContent = "看更早的留言（" + older + "）";
@@ -1782,7 +1916,7 @@ $("vBoard").addEventListener("click", (e) => {
   else if (d.take) act("chores_takeover", { p_role: me.role, p_id: d.take }, "你接手了，謝謝你 cover");
   else if (d.edit) openEdit(d.edit);
   else if (d.del) askDelete(d.del);
-  else if (d.thank) { showSec("done"); $("thankMsg").value = "謝謝你完成「" + d.thank + "」！"; $("thankMsg").dataset.task = d.thank; $("thankMsg").focus(); }
+  else if (d.thank) { if (d.thankwho) thankTo = d.thankwho; renderMe(); showSec("done"); $("thankMsg").value = "謝謝你完成「" + d.thank + "」！"; $("thankMsg").dataset.task = d.thank; $("thankMsg").focus(); }
 });
 $("vBoard").addEventListener("change", (e) => {
   const c = e.target; if (!c.dataset.step) return;
@@ -1798,6 +1932,7 @@ $("qAdd").addEventListener("click", async () => {
   if (days < 0) { toast("自訂天數請填 1 到 365"); $("qDays").focus(); return; }
   const note = noteVal("qNote");
   const task = { title, area: $("qArea").value, steps: [], note, repeat: repeatOf(days), repeat_days: days || null, start_in: days ? 0 : null };
+  if (membersReady() && $("qWho").value) task.assign_to = $("qWho").value;
   busy = true; const btn = $("qAdd"); btn.disabled = true; btn.textContent = "新增中⋯"; let ok = false;
   try {
     await addTasks([task]);
@@ -2010,6 +2145,7 @@ $("aqAdd").addEventListener("click", async () => {
   const task = { title, area: here, steps: [], note,
     repeat: !days ? "none" : days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom",
     repeat_days: days || null, start_in: days ? 0 : null };
+  if (membersReady() && $("aqWho").value) task.assign_to = $("aqWho").value;
   busy = true; const btn = $("aqAdd"); btn.disabled = true; btn.textContent = "新增中⋯"; let ok = false;
   try {
     try { await api("chores_add", { p_code: me.code, p_role: me.role, p_tasks: [task] }); }
@@ -2026,9 +2162,11 @@ $("aqAdd").addEventListener("click", async () => {
   btn.disabled = false; btn.textContent = "新增到" + area;
   if (ok) $("aqTitle").focus();
 });
+$("thankToSel").addEventListener("click", (e) => { const b = e.target.closest("[data-thankto]"); if (!b) return; thankTo = b.dataset.thankto; renderMe(); });
 $("thankSend").addEventListener("click", () => {
   const m = $("thankMsg").value.trim(); if (!m) { toast("先寫一句話吧"); return; }
-  act("chores_thank", { p_role: me.role, p_message: m, p_task_title: $("thankMsg").dataset.task || null }, "感謝送出了 💛");
+  if (membersReady()) act("chores_thank_to", { p_role: me.role, p_to: thankTo || other(), p_message: m, p_task_title: $("thankMsg").dataset.task || null }, "感謝送出了 💛");
+  else act("chores_thank", { p_role: me.role, p_message: m, p_task_title: $("thankMsg").dataset.task || null }, "感謝送出了 💛");
   $("thankMsg").value = ""; delete $("thankMsg").dataset.task;
 });
 
@@ -2036,9 +2174,9 @@ $("thankSend").addEventListener("click", () => {
 /* 設定 */
 $("sCopy").addEventListener("click", () => copy(prettyCode(me.code), "代碼已複製"));
 $("sInvite").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給另一半吧"));
-document.querySelectorAll("[data-srole]").forEach((b) => b.addEventListener("click", () => {
-  me.role = b.dataset.srole; store.set("chores.me", me); renderMe(); render(); toast("已切換為" + ROLE[me.role]);
-}));
+$("sRoles").addEventListener("click", (e) => { const b = e.target.closest("[data-srole]"); if (!b) return;
+  me.role = b.dataset.srole; store.set("chores.me", me); renderMe(); render(); toast("已切換為" + mName(me.role));
+});
 $("leave").addEventListener("click", (e) => {
   const el = e.currentTarget;
   if (!el.classList.contains("warn")) { el.classList.add("warn"); el.textContent = "確定離開？請先保存好代碼，再按一次"; return; }
@@ -2063,7 +2201,8 @@ function openSheet(first, jump) {
   if (jump) setTimeout(() => { const g = $("tpg" + jump); if (g) sh.scrollTop = g.offsetTop - 12; }, 30);
 }
 const tplOf = (key) => (key[0] === "A" ? TPL_A : TPL_B)[+key.slice(1)];
-const tplPayload = (p) => ({ title: p.title, area: p.area, steps: p.steps.map((s) => ({ text: s, done: false })),
+const tplPayload = (p) => Object.assign(tplPayload0(p), membersReady() && $("tpWho").value ? { assign_to: $("tpWho").value } : {});
+const tplPayload0 = (p) => ({ title: p.title, area: p.area, steps: p.steps.map((s) => ({ text: s, done: false })),
   repeat: !p.days ? "none" : p.days === 1 ? "daily" : p.days === 7 ? "weekly" : p.days === 30 ? "monthly" : "custom",
   repeat_days: p.days || null, start_in: p.days ? p.start : null, note: p.note || "" });
 const closeSheet = () => $("sheet").classList.add("hide");
@@ -2102,7 +2241,7 @@ $("addCustom").addEventListener("click", () => {
   const steps = $("nSteps").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 12).map((s) => ({ text: s.slice(0, 40), done: false }));
   closeSheet();
   const rv = $("nRepeat").value, note = noteVal("nNote");
-  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("nArea").value, repeat: rv, repeat_days: { daily: 1, weekly: 7, monthly: 30 }[rv] || null, start_in: rv === "none" ? null : 0, steps, note }] }, "已放進待認領").then(() => noteWarn(note)); if (rv === "none") $("z3").open = true;
+  act("chores_add", { p_role: me.role, p_tasks: [{ title, area: $("nArea").value, repeat: rv, repeat_days: { daily: 1, weekly: 7, monthly: 30 }[rv] || null, start_in: rv === "none" ? null : 0, steps, note, assign_to: membersReady() ? $("nWho").value || undefined : undefined }] }, membersReady() && $("nWho").value ? "已派給" + mName($("nWho").value) : "已放進待認領").then(() => noteWarn(note)); if (rv === "none") $("z3").open = true;
   $("nTitle").value = ""; $("nSteps").value = ""; $("nNote").value = "";
 });
 
@@ -2131,6 +2270,8 @@ function openEdit(id) {
   const t = data.tasks.find((x) => x.id === id); if (!t || t.status === "done") return;
   editId = id;
   fillAreaSelect("eArea", t.area);
+  $("eWhoRow").classList.toggle("hide", !membersReady());
+  if (membersReady()) { fillWho("eWho", t.status === "claimed" ? t.claimed_by || "" : ""); $("eWho").options[0].text = "待認領（還沒人負責）"; }
   $("eTitle").value = t.title;
   $("eRestock").innerHTML = t.title === RESTOCK ? restockHtml() : "";
   const days = t.repeat_days || { daily: 1, weekly: 7, monthly: 30 }[t.repeat] || 0;
@@ -2176,6 +2317,7 @@ $("eSave").addEventListener("click", async () => {
   const task = { title, area: $("eArea").value, steps,
     repeat: !days ? "none" : days === 1 ? "daily" : days === 7 ? "weekly" : days === 30 ? "monthly" : "custom", repeat_days: days || null };
   task.note = noteVal("eNote");
+  if (membersReady()) { const cur = t.status === "claimed" ? t.claimed_by || "" : ""; if ($("eWho").value !== cur) { task.assign_to = $("eWho").value; task.assigned_by = me.role; } }
   /* 只有改了頻率或開始日才重排日期；只改名稱、細項、備註時保留原本的下一次日期 */
   const freqChanged = !eOrig || $("eRepeat").value !== eOrig.rv || ($("eRepeat").value === "c" && $("eDays").value !== eOrig.days);
   const startChanged = !eOrig || $("eStart").value !== eOrig.start;
@@ -2192,6 +2334,72 @@ $("eSave").addEventListener("click", async () => {
 });
 
 /* 加入範本：資料庫還沒更新「每 N 天」時，先用最接近的週期加入 */
+/* ── 家庭成員：新增／改名／移除／頭像（每次一個操作） ── */
+function renderMembers() {
+  $("memCard").classList.toggle("hide", !membersReady());
+  if (!membersReady()) return;
+  $("memList").innerHTML = activeMembers().map((m) => '<div class="mem-row"><button class="avbtn" data-memav="' + esc(m.key) + '" aria-label="換' + esc(m.name) + '的頭像">' + avImg(m.key, "") + '<span aria-hidden="true">📷</span></button>' +
+    "<b>" + esc(m.name) + (m.key === me.role ? "<small>這支手機</small>" : "") + '</b><span class="tools"><button class="tb" data-memren="' + esc(m.key) + '">改名</button>' +
+    (activeMembers().length > 1 ? '<button class="tb del" data-memdel="' + esc(m.key) + '">移除</button>' : "") + "</span></div>").join("");
+}
+const MEM_ERR = { bad_member_name: "名字請填 1 到 10 個字。", member_exists: "已經有這個名字的成員了。", member_limit: "每個家最多 12 位成員。", member_last: "至少要留一位成員。" };
+async function memDo(fn, args, ok) {
+  if (busy) return null; busy = true; $("memErr").textContent = "";
+  try { const r = await api(fn, Object.assign({ p_code: me.code }, args)); if (ok) toast(ok); return r === null ? true : r; }
+  catch (err) { $("memErr").textContent = MEM_ERR[err.message] || ERR[err.message] || errText(err); return null; }
+  finally { busy = false; await refresh(); }
+}
+$("memAddBtn").addEventListener("click", async () => {
+  const nm = $("memName").value.trim();
+  if (!nm || nm.length > 10) { $("memErr").textContent = MEM_ERR.bad_member_name; return; }
+  if (activeMembers().some((m) => m.name === nm)) { $("memErr").textContent = MEM_ERR.member_exists; return; }
+  if (await memDo("chores_member_add", { p_name: nm }, "已新增成員「" + nm + "」")) $("memName").value = "";
+});
+$("memName").addEventListener("keydown", (e) => { if (e.key === "Enter") $("memAddBtn").click(); });
+let memAvKey = null;
+$("memList").addEventListener("click", async (e) => {
+  const av = e.target.closest("[data-memav]"), ren = e.target.closest("[data-memren]"), del = e.target.closest("[data-memdel]");
+  if (av) {
+    memAvKey = av.dataset.memav;
+    const m = activeMembers().find((x) => x.key === memAvKey);
+    if (m && m.av && confirm("要換一張新照片嗎？\n按「取消」可以選擇改回預設頭像。") === false) {
+      if (confirm("改回預設頭像嗎？")) { delete avCache[memAvKey]; await memDo("chores_member_avatar", { p_key: memAvKey, p_img: "" }, "已改回預設頭像"); }
+      return;
+    }
+    $("memFile").value = ""; $("memFile").click();
+  } else if (ren) {
+    const m = activeMembers().find((x) => x.key === ren.dataset.memren); if (!m) return;
+    const nm = (prompt("新的名字（1～10 個字）", m.name) || "").trim();
+    if (!nm || nm === m.name) return;
+    await memDo("chores_member_rename", { p_key: m.key, p_name: nm }, "已改名為「" + nm + "」");
+  } else if (del) {
+    const m = activeMembers().find((x) => x.key === del.dataset.memdel); if (!m) return;
+    const n = data.tasks.filter((t) => t.status === "claimed" && t.claimed_by === m.key).length;
+    if (!confirm("確定移除「" + m.name + "」嗎？\n過去完成的紀錄和感謝留言都會保留。" + (n ? "\n他認領中的 " + n + " 項家事會放回待認領。" : ""))) return;
+    if (await memDo("chores_member_remove", { p_key: m.key }, "已移除「" + m.name + "」") && m.key === me.role) {
+      me.role = (activeMembers()[0] || {}).key || "mom"; store.set("chores.me", me); renderMe(); render();
+    }
+  }
+});
+/* 頭像：手機端壓成 256px 小圖（重新編碼，EXIF／定位資訊不會留下），中間裁成正方形 */
+async function compressAvatar(file) {
+  if (!file || (file.type && !/^image\//.test(file.type))) throw new Error("not_image");
+  const src = await decodeImage(file);
+  const w0 = src.width || src.naturalWidth, h0 = src.height || src.naturalHeight; if (!w0) throw new Error("decode_failed");
+  const side = Math.min(w0, h0), c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256);
+  g.drawImage(src, (w0 - side) / 2, (h0 - side) / 2, side, side, 0, 0, 256, 256);
+  if (src.close) src.close();
+  for (const q of [0.8, 0.7, 0.6, 0.5]) { const u = c.toDataURL("image/jpeg", q), b = u.slice(u.indexOf(",") + 1); if (b.length * 0.75 <= 55000) return b; }
+  throw new Error("image_too_big");
+}
+$("memFile").addEventListener("change", async () => {
+  const f = $("memFile").files[0]; if (!f || !memAvKey) return;
+  let b; try { b = await compressAvatar(f); } catch (err) { toast(ERR[err.message] || ERR.decode_failed, 3200); return; }
+  const v = await memDo("chores_member_avatar", { p_key: memAvKey, p_img: b }, "頭像換好了");
+  if (v) { avCache[memAvKey] = { v, src: "data:image/jpeg;base64," + b }; try { store.set("chores.av." + me.code + "." + memAvKey, avCache[memAvKey]); } catch (e) {} render(); renderMe(); }
+});
+
 /* ── 區域：新增／刪除（每次只做一個操作，兩人同時改也不會互相覆蓋） ── */
 let amFor = null; /* 從哪個下拉打開的（新增後直接選中） */
 function openAreas(mode, forSel) {
@@ -2301,8 +2509,9 @@ $("tplNote").addEventListener("click", (e) => { if (e.target.closest("[data-tplc
 
 /* 邀請另一半：一鍵複製整段（說明、連結、家庭代碼、加入步驟） */
 function inviteText(code, role) {
-  const to = role === "dad" ? "媽媽" : "爸爸";
-  return "點這個連結就能直接加入：" + joinLink(code, role === "dad" ? "mom" : "dad") + "\n\n" +
+  const md = role === "mom" || role === "dad", two = activeMembers().length <= 2 && md;
+  const to = two ? (role === "dad" ? "媽媽" : "爸爸") : "你自己";
+  return "點這個連結就能直接加入：" + joinLink(code, two ? (role === "dad" ? "mom" : "dad") : "") + "\n\n" +
     "我們家的家事合作任務板 🏠\n" +
     "家事不是為了追求公平，而是互相 cover。家事都寫在任務板上，看到能做的就自己認領，做完打勾就好，不用再等誰交代。\n\n" +
     "連結打不開的話，也可以自己輸入代碼：\n" +
@@ -2314,15 +2523,15 @@ function inviteText(code, role) {
 }
 function renderInvite() {
   if (!me) return;
-  $("invKicker").textContent = "邀請" + (me.role === "dad" ? "媽媽" : "爸爸") + "加入";
+  $("invKicker").textContent = activeMembers().length <= 2 && (me.role === "mom" || me.role === "dad") ? "邀請" + (me.role === "dad" ? "媽媽" : "爸爸") + "加入" : "邀請家人加入";
   $("invText").textContent = inviteText(me.code, me.role);
   const hidden = store.get("chores.invHidden", false);
   $("invCard").classList.toggle("hide", hidden); $("invShow").classList.toggle("hide", !hidden);
 }
-$("invCopy").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給" + (me.role === "dad" ? "媽媽" : "爸爸") + "吧"));
+$("invCopy").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給家人吧"));
 $("invHide").addEventListener("click", () => { store.set("chores.invHidden", true); renderInvite(); });
 $("invShow").addEventListener("click", () => { store.set("chores.invHidden", false); renderInvite(); });
-$("cInvite").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給" + ROLE[other()] + "吧"));
+$("cInvite").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給家人吧"));
 
 /* 自動同步：畫面在前景時每 15 秒更新一次 */
 setInterval(() => { if (me && !document.hidden && !$("vBoard").classList.contains("hide")) refresh(true); }, 15000);
