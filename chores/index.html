@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1420">
+<meta name="site-version" content="20261230-1440">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1420";
+  var V = "20261230-1440";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -951,7 +951,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1420"></script>
+<script src="config.js?v=20261230-1440"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -968,7 +968,11 @@ function zoneOf(t) {
   if (g >= 2 && g <= 7) return 2;
   return 3;
 }
-const isLate = (t) => !!t.due_on && t.due_on < todayStr();
+const isDaily = (t) => t.repeat_days === 1 || (!t.repeat_days && t.repeat === "daily");
+/* 每日家事不顯示「已過期」：今天沒做，就是今天的那一份 */
+const isLate = (t) => !isDaily(t) && !!t.due_on && t.due_on < todayStr();
+/* 時間戳轉台北日期（Safari 也能解析：微秒截成毫秒、空白換成 T） */
+const tpDate = (ts) => { const ms = Date.parse(String(ts || "").replace(" ", "T").replace(/(\.\d{3})\d+/, "$1")); return isNaN(ms) ? "" : new Date(ms + 8 * 36e5).toISOString().slice(0, 10); };
 const byZone = (a, b) => zoneOf(a) - zoneOf(b) || (a.due_on || "9999").localeCompare(b.due_on || "9999");
 const ymd = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const todayStr = () => ymd(new Date());
@@ -1123,13 +1127,17 @@ const local = {
     let r = true;
     switch (fn) {
       case "chores_join": break;
-      case "chores_list": return { tasks: f.tasks, thanks: f.thanks.slice().reverse() };
+      case "chores_list": {
+        f.tasks.forEach((t) => { if (t.status === "claimed" && isDaily(t) && tpDate(t.claimed_at || t.updated_at || t.created_at) < todayStr()) {
+          t.status = "open"; t.claimed_by = null; t.claimed_at = null; t.steps = (t.steps || []).map((x) => ({ text: x.text, done: false })); } });
+        this.save(d);
+        return { tasks: f.tasks, thanks: f.thanks.slice().reverse() }; }
       case "chores_add":
         a.p_tasks.forEach((t) => { const nid = this.uid(); f.tasks.push({ id: nid, photo_key: nid, title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, note: (t.note || "").trim().slice(0, 300) || null, status: "open", claimed_by: null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }); });
         r = a.p_tasks.length; break;
-      case "chores_claim": r = 0; a.p_ids.forEach((id) => { const t = T(id); if (t && t.status === "open") { t.status = "claimed"; t.claimed_by = a.p_role; r++; } }); break;
-      case "chores_takeover": { const t = T(a.p_id); if (t && t.status !== "done") { t.status = "claimed"; t.claimed_by = a.p_role; } break; }
-      case "chores_release": { const t = T(a.p_id); if (t && t.status === "claimed") { t.status = "open"; t.claimed_by = null; } break; }
+      case "chores_claim": r = 0; a.p_ids.forEach((id) => { const t = T(id); if (t && t.status === "open") { t.status = "claimed"; t.claimed_by = a.p_role; t.claimed_at = now; r++; } }); break;
+      case "chores_takeover": { const t = T(a.p_id); if (t && t.status !== "done") { t.status = "claimed"; t.claimed_by = a.p_role; t.claimed_at = now; } break; }
+      case "chores_release": { const t = T(a.p_id); if (t && t.status === "claimed") { t.status = "open"; t.claimed_by = null; t.claimed_at = null; } break; }
       case "chores_complete": {
         const t = T(a.p_id); if (!t || t.status === "done") { r = false; break; }
         t.status = "done"; t.done_by = a.p_role; t.done_at = now; t.claimed_by = t.claimed_by || a.p_role;
@@ -1312,11 +1320,27 @@ function otherNews(old, now) {
   return got || fin ? ROLE[o] + [got ? "認領了 " + got + " 項" : "", fin ? "完成了 " + fin + " 項" : ""].filter(Boolean).join("、") : "";
 }
 let busy = false, lastSync = 0, syncedCode = null, syncNo = 0;
+/* 每日家事：昨天以前認領、還沒做完的，今天放回待認領（認領人清空、細項重置）。
+   資料庫跑過「更新 4」後由伺服器在讀取時處理（家事會帶 claimed_at 欄位）；還沒跑時由這裡用現有功能代做。 */
+async function dailyResetFallback(code, got) {
+  if (!got.tasks.length || got.tasks.some((t) => "claimed_at" in t)) return false;
+  const today = todayStr();
+  const stale = got.tasks.filter((t) => t.status === "claimed" && isDaily(t) && tpDate(t.updated_at) && tpDate(t.updated_at) < today);
+  if (!stale.length) return false;
+  for (const t of stale) {
+    try {
+      await api("chores_release", { p_code: code, p_id: t.id });
+      for (let i = 0; i < (t.steps || []).length; i++) if (t.steps[i].done) await api("chores_step", { p_code: code, p_id: t.id, p_index: i, p_done: false });
+    } catch (e) {}
+  }
+  return true;
+}
 async function refresh(quiet) {
   if (!me || busy) return;
   const code = me.code, no = ++syncNo;
   try {
-    const got = await api("chores_list", { p_code: code });
+    let got = await api("chores_list", { p_code: code });
+    if (await dailyResetFallback(code, got)) got = await api("chores_list", { p_code: code });
     if (!me || me.code !== code || no !== syncNo || busy) return; /* 等待時換了家、或已有更新的操作，舊資料不要用 */
     const news = syncedCode === code ? otherNews(data.tasks, got.tasks) : "";
     data = got; syncedCode = code;
@@ -1357,7 +1381,8 @@ function taskHtml(t) {
   const mine = t.claimed_by === me.role;
   const late = t.status !== "done" && isLate(t);
   const meta = '<div class="meta">' + (late ? '<span class="pill late">已過期</span>' : "") + '<span class="pill">' + areaIcon(t.area) + esc(t.area) + '</span><span class="pill">' + everyText(t) + "</span>" +
-    (t.status === "open" && t.due_on && t.due_on !== todayStr() ? '<span class="pill">' + mdText(t.due_on) + " 到期</span>" : "") + "</div>";
+    (isDaily(t) ? (t.status === "open" && (!t.due_on || t.due_on <= todayStr()) ? '<span class="pill">今天</span>' : "")
+      : t.status === "open" && t.due_on && t.due_on !== todayStr() ? '<span class="pill">' + mdText(t.due_on) + " 到期</span>" : "") + "</div>";
   const av = (r) => '<img class="av" src="' + "chore-board-" + (r === "mom" ? "mom" : "dad") + '-mochi.png" alt="">';
   let state = "", acts = "";
   if (t.status === "open") {
