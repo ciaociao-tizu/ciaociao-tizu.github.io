@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1530">
+<meta name="site-version" content="20261230-1545">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1530";
+  var V = "20261230-1545";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -25,10 +25,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-1530">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1530">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1530">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1530">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-1545">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1545">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1545">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -167,7 +167,7 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 .lp-warn p { margin: 0.4rem 0 0; font-size: 0.95rem; }
 .lp-url { margin-top: 0.7rem; background: var(--cream); border-radius: 1rem; padding: 0.7rem 0.9rem; font-size: 0.85rem; word-break: break-all; color: var(--ink-soft); }
 .lp-copy { width: 100%; margin-top: 0.7rem; min-height: 3rem; border: 0; border-radius: 999px; background: var(--latte); color: #FFF7EC; font-weight: 900; font-size: 1.05rem; }
-.lp-priv p { line-height: 1.9; }
+.lp-priv p { font-size: 0.78rem; line-height: 1.75; color: var(--mute); }
 .pinboard { margin: 2rem 0 1rem; }
 .pin-tip { font-size: 0.9rem; margin-top: 0.9rem !important; line-height: 1.7; }
 .pin-tip .linkbtn { margin-left: 0.3rem; }
@@ -405,7 +405,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         </div>
         <div class="card bc">
           <p class="kicker">年底大掃除清單</p>
-          <h3>14 項，挑要的放進待認領</h3>
+          <h3>15 項，挑要的放進待認領</h3>
           <p class="muted bci"></p>
           <button class="btn full" data-bigclean>挑選大掃除</button>
         </div>
@@ -492,7 +492,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
       </div>
       <div class="card" style="margin-top:1rem">
         <p class="kicker">大掃除清單</p>
-        <h3>年底大掃除 14 項，平常掃不到的地方</h3>
+        <h3>年底大掃除 15 項，平常掃不到的地方</h3>
         <p class="muted bci"></p>
         <button class="btn full" data-bigclean>挑選大掃除清單</button>
       </div>
@@ -561,7 +561,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <div class="bar" style="margin-top:0"><h2>新增家事</h2><button class="linkbtn" data-close>關閉</button></div>
     <div class="seg"><button class="on" data-mode="quick">範本家事</button><button data-mode="custom">自己寫</button></div>
     <div id="mQuick">
-      <p class="tp-intro">A 日常 39 件、B 年底大掃除 14 件，勾你家要的就好，不用全部加。</p>
+      <p class="tp-intro">A 日常 39 件、B 年底大掃除 15 件，勾你家要的就好，不用全部加。</p>
       <div class="tp-bar"><span id="tpCount">已選 0 項</span><button class="tp-all" id="tpAll">全選</button><button class="tp-all" id="tpNone">清除</button></div>
       <div id="presetList"></div>
       <div class="tp-foot"><button class="btn full" id="addPresets">加入勾選的家事</button></div>
@@ -582,6 +582,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
   <div class="sheet-bg" data-eclose></div>
   <div class="sheet" role="dialog" aria-label="編輯家事"><div class="wrap">
     <div class="bar" style="margin-top:0"><h2>編輯家事</h2><button class="linkbtn" data-eclose>關閉</button></div>
+    <div id="eRestock"></div>
     <label class="field"><span>家事名稱</span><input class="input" id="eTitle" maxlength="60"></label>
     <label class="field"><span>區域</span><select class="input" id="eArea"></select></label>
     <label class="field"><span>多久做一次</span><select class="input" id="eRepeat">
@@ -627,6 +628,14 @@ textarea.input { min-height: 5rem; resize: vertical; }
     </div>
     <p class="ph-busy hide" id="phBusy">處理中⋯</p>
     <input type="file" id="phFile" accept="image/*" hidden>
+  </div>
+</div>
+
+<div id="rs" class="hide" role="dialog" aria-modal="true" aria-label="推薦補貨組合">
+  <div class="ph-bg" data-rsclose></div>
+  <div class="ph-box">
+    <div class="ph-top"><div><p class="ph-k">清潔劑補貨</p></div><button class="ph-x" data-rsclose aria-label="關閉">✕</button></div>
+    <div id="rsBody"></div>
   </div>
 </div>
 
@@ -786,7 +795,12 @@ h1, h2, h3 { font-weight: 900; }
 .sprow img { width: 2.6rem; height: 2.6rem; object-fit: cover; border-radius: 0.6rem; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(52, 35, 31, 0.15); background: var(--skin-2); flex: none; }
 .sprow b { color: var(--rose-deep); }
 .spadd { display: inline-block; align-self: flex-start; width: auto; margin: 0.45rem 0 0; border: 1px dashed #D9B9B0; background: transparent; color: var(--mute); border-radius: 999px; padding: 0.2rem 0.65rem; font: inherit; font-size: 0.76rem; cursor: pointer; }
-#ph { position: fixed; inset: 0; z-index: 60; }
+#ph, #rs { position: fixed; inset: 0; z-index: 60; }
+.restock { margin: 0 0 1rem; }
+.restock .kicker { margin: 0 0 0.5rem; }
+.restock img { display: block; width: 100%; height: auto; border-radius: 1.2rem; background: #fff; }
+.restock .btn { margin-top: 0.7rem; }
+.restock-btn { align-self: flex-start; margin-top: 0.5rem; }
 .ph-bg { position: absolute; inset: 0; background: rgba(32, 20, 17, 0.72); }
 .ph-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(30rem, calc(100% - 1.6rem)); max-height: calc(100% - 1.6rem); overflow: auto; background: var(--cream); border-radius: 1.5rem; padding: 0.9rem 0.9rem 1rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
 .ph-top { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.6rem; }
@@ -975,7 +989,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1530"></script>
+<script src="config.js?v=20261230-1545"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1025,7 +1039,14 @@ const ROLE = { mom: "媽媽", dad: "爸爸" };
 const JJ_START = "2026-12-28", JJ_END = "2027-01-04", JJ_URL = "https://cclean.tw/SQTJp";
 const JJ_AFTER = "看鐵定好用最新開團";
 const jjOn = () => todayStr() <= JJ_END;
-const TPL_B = [ /* B 年底大掃除 14 件：一次性 */
+/* 「清潔劑補貨」：推薦迎新大掃除組（檔期內）；過了結團日只留按鈕，連到鐵定好用最新開團 */
+const RESTOCK = "清潔劑補貨";
+const restockHtml = () => jjOn()
+  ? '<div class="restock"><p class="kicker">推薦：迎新大掃除組</p><img src="jj-restock.jpg" alt="淨淨迎新大掃除組" loading="lazy">' +
+    '<a class="btn full" href="' + JJ_URL + '" target="_blank" rel="noopener">去補貨</a></div>'
+  : '<div class="restock"><a class="btn full" href="../" target="_blank" rel="noopener">' + JJ_AFTER + "</a></div>";
+function openRestock() { $("rsBody").innerHTML = restockHtml(); $("rs").classList.remove("hide"); }
+const TPL_B = [ /* B 年底大掃除 15 件：一次性 */
   { title: "冰箱後面與底下", area: "廚房", days: 0, start: 0, steps: ["把冰箱拉出來", "吸掉散熱網和地上和冰箱上的灰塵"] },
   { title: "冰箱", area: "廚房", days: 0, start: 0, steps: ["擦冰箱膠條", "若有黴斑用淨淨除黴凝膠"] },
   { title: "櫥櫃內雜物移出擦拭", area: "廚房", days: 0, start: 0, steps: ["櫥櫃內雜物移出擦拭櫃體", "檢視囤積物要丟要留", "重新收納內容物"] },
@@ -1040,6 +1061,7 @@ const TPL_B = [ /* B 年底大掃除 14 件：一次性 */
   { title: "牆角天花板蜘蛛網", area: "其他", days: 0, start: 0, steps: ["長柄除塵撢掃牆角與天花板", "燈具周邊一起掃", "掉落的灰塵吸乾淨"] },
   { title: "鞋櫃深處", area: "玄關", days: 0, start: 0, steps: ["鞋子全部拿出來", "吸掉沙土", "層板擦拭｜淨淨萬用家事皂稀釋", "角落黴斑｜淨淨除黴凝膠", "晾乾再放回鞋子"] },
   { title: "窗簾拆洗", area: "其他", days: 0, start: 0, steps: [] },
+  { title: "清潔劑補貨", area: "其他", days: 0, start: 0, steps: [] },
 ];
 /* 鐵喬家模板：新家庭第一次進任務板自動套用 */
 const TIEQIAO_RAW = [ /* 名稱／區域／每 N 天／步驟／備註：任務板唯一的日常範本來源 */
@@ -1435,6 +1457,7 @@ function taskHtml(t) {
     (t.note ? '<button type="button" class="tnote" data-tnote aria-label="備註，點一下展開"><span>🧴 備註：' + esc(t.note) + "</span></button>" : "") +
     (t.status === "open" ? (t.steps && t.steps.length ? '<p class="sc">' + t.steps.length + " 個細項</p>" : "") : stepsHtml(t, t.status === "claimed" && mine)) +
     (acts ? '<div class="acts">' + acts + "</div>" : "") +
+    (t.status !== "done" && t.title === RESTOCK ? '<button type="button" class="btn small ghost restock-btn" data-restock>看推薦補貨組合</button>' : "") +
     (t.status !== "done" && jjOn() && usesJj(t) ? '<a class="jjlink" href="' + JJ_URL + '" target="_blank" rel="noopener">用的清潔劑 → 淨淨團購</a>' : "") + "</article>";
 }
 function when(iso) {
@@ -1601,6 +1624,7 @@ $("vBoard").addEventListener("click", (e) => {
   }
   const d = el.dataset;
   if (d.tnote !== undefined) { el.classList.toggle("open"); return; }
+  if (d.restock !== undefined) { openRestock(); return; }
   if (d.photos) { openPhotos(d.photos); return; }
   if (d.notefor) { const n = $(d.notefor); n.classList.remove("hide"); el.classList.add("hide"); n.focus(); return; }
   if (d.pick) {
@@ -1768,6 +1792,7 @@ $("phStrip").addEventListener("scroll", () => {
     [...$("phDots").children].forEach((d, k) => d.classList.toggle("on", k === i)); }
 }, { passive: true });
 $("ph").addEventListener("click", (e) => { if (e.target.closest("[data-phclose]")) closePhotos(); });
+$("rs").addEventListener("click", (e) => { if (e.target.closest("[data-rsclose]")) $("rs").classList.add("hide"); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ph").classList.contains("hide")) closePhotos(); });
 let phMode = "add";
 function phPick(mode) { phMode = mode; $("phFile").value = ""; $("phFile").click(); }
@@ -1969,6 +1994,7 @@ function openEdit(id) {
   const areas = AREAS.includes(t.area) ? AREAS : AREAS.concat([t.area]);
   $("eArea").innerHTML = areas.map((a) => "<option" + (a === t.area ? " selected" : "") + ">" + esc(a) + "</option>").join("");
   $("eTitle").value = t.title;
+  $("eRestock").innerHTML = t.title === RESTOCK ? restockHtml() : "";
   const days = t.repeat_days || { daily: 1, weekly: 7, monthly: 30 }[t.repeat] || 0;
   const opt = [...$("eRepeat").options].some((o) => o.value === String(days));
   $("eRepeat").value = opt ? String(days) : "c";
