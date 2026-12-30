@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1630">
+<meta name="site-version" content="20261230-1645">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1630";
+  var V = "20261230-1645";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -21,14 +21,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>家事合作任務板｜鐵定好用</title>
 <meta name="description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="鐵定好用">
+<meta property="og:title" content="家事合作任務板">
+<meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
+<meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-1645">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-1645">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-1630">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1630">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1630">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1630">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-1645">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1645">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1645">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1645">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -484,7 +495,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
       <div class="jjps">
         <h2 class="jjps-h">鐵喬推薦的 5 樣好幫手</h2>
       <div class="card jjp">
-        <div class="jjp-head"><img src="jj-p1.jpg" alt="濃縮萬用家事皂" loading="lazy" width="96" height="96"><div><h3>濃縮萬用家事皂</h3><p class="jjp-vol">700ml</p></div></div>
+        <div class="jjp-head"><img data-jjsrc="jj-p1.jpg" alt="濃縮萬用家事皂" loading="lazy" width="96" height="96"><div><h3>濃縮萬用家事皂</h3><p class="jjp-vol">700ml</p></div></div>
         <ul>
           <li>植萃成分，有毛孩、寶寶的家庭都安心</li>
           <li>中性洗劑，溫和不咬手</li>
@@ -493,7 +504,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <p class="jjp-price" data-jj-only>💰 1 瓶可稀釋成 14 瓶 300ml，用團購價算，稀釋後<b>每瓶約 30 元</b></p>
       </div>
       <div class="card jjp">
-        <div class="jjp-head"><img src="jj-p2.jpg" alt="速效除垢慕斯" loading="lazy" width="96" height="96"><div><h3>速效除垢慕斯</h3><p class="jjp-vol">500ml</p></div></div>
+        <div class="jjp-head"><img data-jjsrc="jj-p2.jpg" alt="速效除垢慕斯" loading="lazy" width="96" height="96"><div><h3>速效除垢慕斯</h3><p class="jjp-vol">500ml</p></div></div>
         <ul>
           <li>水垢、鏽斑、皂垢、尿垢一次搞定</li>
           <li>綿密泡沫會附著，靜置 1～3 分鐘再刷，不用費力</li>
@@ -502,7 +513,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         </ul>
       </div>
       <div class="card jjp">
-        <div class="jjp-head"><img src="jj-p3.jpg" alt="速效除黴凝膠" loading="lazy" width="96" height="96"><div><h3>速效除黴凝膠</h3><p class="jjp-vol">150ml</p></div></div>
+        <div class="jjp-head"><img data-jjsrc="jj-p3.jpg" alt="速效除黴凝膠" loading="lazy" width="96" height="96"><div><h3>速效除黴凝膠</h3><p class="jjp-vol">150ml</p></div></div>
         <ul>
           <li>深入黴根，不只擦掉表面</li>
           <li>尖嘴設計，縫隙、角落、膠條都塗得到</li>
@@ -512,7 +523,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         </ul>
       </div>
       <div class="card jjp">
-        <div class="jjp-head"><img src="jj-p4.jpg" alt="真濃縮洗衣精 清新棉花香" loading="lazy" width="96" height="96"><div><h3>真濃縮洗衣精 清新棉花香</h3><p class="jjp-vol">800ml</p></div></div>
+        <div class="jjp-head"><img data-jjsrc="jj-p4.jpg" alt="真濃縮洗衣精 清新棉花香" loading="lazy" width="96" height="96"><div><h3>真濃縮洗衣精 清新棉花香</h3><p class="jjp-vol">800ml</p></div></div>
         <ul>
           <li>超濃縮，5 公斤衣物只要按 2 下（10ml），1 瓶可以洗 80 次</li>
           <li>專利去污因子加酵素，奶垢、汗垢都洗得掉</li>
@@ -523,7 +534,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         </ul>
       </div>
       <div class="card jjp">
-        <div class="jjp-head"><img src="jj-p5.jpg" alt="剋菌液 10 倍濃縮瓶" loading="lazy" width="96" height="96"><div><h3>剋菌液 10 倍濃縮瓶</h3><p class="jjp-vol">500ml</p></div></div>
+        <div class="jjp-head"><img data-jjsrc="jj-p5.jpg" alt="剋菌液 10 倍濃縮瓶" loading="lazy" width="96" height="96"><div><h3>剋菌液 10 倍濃縮瓶</h3><p class="jjp-vol">500ml</p></div></div>
         <ul>
           <li>環境和物品都能用，殺菌也能除臭、分解異味</li>
           <li>品牌標示經 SGS 及台美抗菌檢驗，抗菌率達 99.99% 以上</li>
@@ -538,7 +549,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <div data-jj-only>
           <p class="kicker">第一次購買淨淨？</p>
           <h3>直接帶「迎新大掃除組」大全套</h3>
-          <img src="jj-restock.jpg" alt="淨淨迎新大掃除組" loading="lazy">
+          <img data-jjsrc="jj-restock.jpg" alt="淨淨迎新大掃除組" loading="lazy">
           <p class="jjb-t">洗衣、除油、除水垢、除黴一次備齊，就是你年底大掃除的好幫手！</p>
           <p class="jjb-s">內含洗衣精 2 瓶、濃縮家事皂 1 瓶、速效除垢慕斯 2 瓶、速效除黴凝膠 1 瓶、家事皂專用泡沫噴瓶 1 支</p>
         </div>
@@ -1059,7 +1070,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1630"></script>
+<script src="config.js?v=20261230-1645"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1679,6 +1690,8 @@ async function claimOne(id) {
 
 function showSec(k) {
   tab = k; syncPick();
+  /* 淨淨商品圖打開淨淨專區時才載入，分享連結時就不會被抓去當預覽圖 */
+  if (k === "jj") document.querySelectorAll("img[data-jjsrc]").forEach((im) => { im.src = im.dataset.jjsrc; im.removeAttribute("data-jjsrc"); });
   document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x.dataset.tab === k));
   ["board", "area", "done", "jj", "set"].forEach((n) => $("t" + n[0].toUpperCase() + n.slice(1)).classList.toggle("hide", n !== k));
   const top = document.querySelector(".board").getBoundingClientRect().top + scrollY - 10;
