@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-1500">
+<meta name="site-version" content="20261230-1510">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-1500";
+  var V = "20261230-1510";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -25,10 +25,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-1500">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1500">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1500">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1500">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-1510">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-1510">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-1510">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-1510">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -402,7 +402,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         </div>
         <div class="card bc">
           <p class="kicker">年底大掃除清單</p>
-          <h3>10 項，挑要的放進待認領</h3>
+          <h3>14 項，挑要的放進待認領</h3>
           <p class="muted bci"></p>
           <button class="btn full" data-bigclean>挑選大掃除</button>
         </div>
@@ -489,7 +489,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
       </div>
       <div class="card" style="margin-top:1rem">
         <p class="kicker">大掃除清單</p>
-        <h3>年底大掃除 10 項，平常掃不到的地方</h3>
+        <h3>年底大掃除 14 項，平常掃不到的地方</h3>
         <p class="muted bci"></p>
         <button class="btn full" data-bigclean>挑選大掃除清單</button>
       </div>
@@ -541,7 +541,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <div class="bar" style="margin-top:0"><h2>新增家事</h2><button class="linkbtn" data-close>關閉</button></div>
     <div class="seg"><button class="on" data-mode="quick">範本家事</button><button data-mode="custom">自己寫</button></div>
     <div id="mQuick">
-      <p class="tp-intro">A 日常 39 件、B 年底大掃除 10 件，勾你家要的就好，不用全部加。</p>
+      <p class="tp-intro">A 日常 39 件、B 年底大掃除 14 件，勾你家要的就好，不用全部加。</p>
       <div class="tp-bar"><span id="tpCount">已選 0 項</span><button class="tp-all" id="tpAll">全選</button><button class="tp-all" id="tpNone">清除</button></div>
       <div id="presetList"></div>
       <div class="tp-foot"><button class="btn full" id="addPresets">加入勾選的家事</button></div>
@@ -955,7 +955,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-1500"></script>
+<script src="config.js?v=20261230-1510"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1005,17 +1005,21 @@ const ROLE = { mom: "媽媽", dad: "爸爸" };
 const JJ_START = "2026-12-28", JJ_END = "2027-01-04", JJ_URL = "https://cclean.tw/SQTJp";
 const JJ_AFTER = "看鐵定好用最新開團";
 const jjOn = () => todayStr() <= JJ_END;
-const TPL_B = [ /* B 年底大掃除 10 件：平常掃不到的地方，一次性 */
-  { title: "冰箱後面與底下", area: "廚房", days: 0, start: 0, steps: ["拔插頭、把冰箱拉出來", "吸掉散熱網和地上的灰塵", "地板擦拭｜濃縮萬用家事皂稀釋", "推回原位、插回插頭"] },
-  { title: "沙發底下與後面", area: "客廳", days: 0, start: 0, steps: ["移開沙發或用扁吸頭", "吸出灰塵與掉落的小東西", "地板擦拭｜濃縮萬用家事皂稀釋"] },
-  { title: "櫃子上面灰塵", area: "客廳", days: 0, start: 0, steps: ["先用乾抹布或除塵撢帶走灰塵", "油膩處擦拭｜濃縮萬用家事皂稀釋", "最後擦乾"] },
-  { title: "窗溝與紗窗", area: "客廳", days: 0, start: 0, steps: ["吸掉窗溝灰塵與沙土", "窗溝刷洗｜濃縮萬用家事皂稀釋", "窗溝黴斑｜速效除黴凝膠", "拆紗窗沖洗、擦乾裝回"] },
+const TPL_B = [ /* B 年底大掃除 14 件：一次性 */
+  { title: "冰箱後面與底下", area: "廚房", days: 0, start: 0, steps: ["把冰箱拉出來", "吸掉散熱網和地上和冰箱上的灰塵"] },
+  { title: "冰箱", area: "廚房", days: 0, start: 0, steps: ["擦冰箱膠條", "若有黴斑用淨淨除黴凝膠"] },
+  { title: "櫥櫃內雜物移出擦拭", area: "廚房", days: 0, start: 0, steps: ["櫥櫃內雜物移出擦拭櫃體", "檢視囤積物要丟要留", "重新收納內容物"] },
+  { title: "沙發底下與櫃子後面", area: "客廳", days: 0, start: 0, steps: ["移開沙發跟櫥櫃", "吸出灰塵與掉落的小東西"] },
+  { title: "櫃子上面灰塵", area: "客廳", days: 0, start: 0, steps: ["先用靜電毛刷帶走灰塵", "擦不掉的髒污用家事皂稀釋"] },
+  { title: "窗溝與紗窗", area: "客廳", days: 0, start: 0, steps: ["吸掉窗溝灰塵與沙土", "窗溝刷洗｜濃縮萬用家事皂稀釋", "拆紗窗沖洗、擦乾裝回"] },
+  { title: "清理客廳抽屜", area: "客廳", days: 0, start: 0, steps: ["抽屜內物品移出擦拭櫃體", "重新分類、收納物品"] },
   { title: "排油煙機裡面", area: "廚房", days: 0, start: 0, steps: ["關電源，拆下濾網與油杯", "濾網浸泡刷洗｜濃縮萬用家事皂", "機體內部油垢擦拭｜濃縮萬用家事皂", "擦乾後裝回"] },
   { title: "冷氣出風口與濾網深處", area: "臥室", days: 0, start: 0, steps: ["關電源，拆下濾網", "濾網沖洗、陰乾", "出風口葉片擦拭｜剋菌液", "裝回濾網"] },
   { title: "床底下", area: "臥室", days: 0, start: 0, steps: ["移出床底收納物", "吸地", "地板擦拭｜濃縮萬用家事皂稀釋", "收納物分類放回"] },
-  { title: "門框與櫃門上面", area: "其他", days: 0, start: 0, steps: ["用除塵撢帶走上緣灰塵", "擦拭｜濃縮萬用家事皂稀釋", "門把噴剋菌液後擦乾"] },
+  { title: "門框與櫃門上面", area: "其他", days: 0, start: 0, steps: ["用除塵撢帶走上緣灰塵", "擦拭｜濃縮萬用家事皂稀釋", "門把噴剋菌液"] },
   { title: "牆角天花板蜘蛛網", area: "其他", days: 0, start: 0, steps: ["長柄除塵撢掃牆角與天花板", "燈具周邊一起掃", "掉落的灰塵吸乾淨"] },
-  { title: "鞋櫃深處", area: "玄關", days: 0, start: 0, steps: ["鞋子全部拿出來", "吸掉沙土", "層板擦拭｜濃縮萬用家事皂稀釋", "角落黴斑｜速效除黴凝膠", "晾乾再放回鞋子"] },
+  { title: "鞋櫃深處", area: "玄關", days: 0, start: 0, steps: ["鞋子全部拿出來", "吸掉沙土", "層板擦拭｜淨淨萬用家事皂稀釋", "角落黴斑｜淨淨除黴凝膠", "晾乾再放回鞋子"] },
+  { title: "窗簾拆洗", area: "其他", days: 0, start: 0, steps: [] },
 ];
 /* 鐵喬家模板：新家庭第一次進任務板自動套用 */
 const TIEQIAO_RAW = [ /* 名稱／區域／每 N 天／步驟／備註：任務板唯一的日常範本來源 */
@@ -1065,7 +1069,7 @@ const TIEQIAO_TPL = TIEQIAO_RAW.map(([title, area, days, steps, note]) => ({ tit
 const TPL_A = TIEQIAO_RAW.map(([title, area, days, steps, note]) => ({ title, area, days, start: 0, steps: steps || [], note: note || "" }));
 const TPLS = [{ key: "A", name: "A 日常家事", list: TPL_A }, { key: "B", name: "B 年底大掃除（一次性）", list: TPL_B }];
 
-const JJ_ITEMS = /濃縮萬用家事皂|速效除黴凝膠|剋菌液/;
+const JJ_ITEMS = /家事皂|除黴凝膠|剋菌液/;
 const TPL_B_NAMES = new Set(TPL_B.map((t) => t.title));
 const usesJj = (t) => TPL_B_NAMES.has(t.title) && (t.steps || []).some((x) => JJ_ITEMS.test(x.text));
 
