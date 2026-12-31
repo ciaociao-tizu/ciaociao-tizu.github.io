@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261231-1140">
+<meta name="site-version" content="20261231-1420">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261231-1140";
+  var V = "20261231-1420";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-1140">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-1420">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-1140">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-1420">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-1140">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261231-1140">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261231-1140">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261231-1140">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-1420">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261231-1420">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261231-1420">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261231-1420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -592,6 +592,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         </div>
         <div class="card">
           <p class="kicker">更多</p>
+          <button class="btn ghost full hide" id="sAreas" style="margin-bottom:0.6rem">🏷️ 區域管理（新增、改名、換圖像）</button>
           <button class="btn ghost full" id="sPin" style="margin-bottom:0.6rem">📌 釘到桌面，變成 APP</button>
           <div class="row"><button class="btn ghost" data-go="home">看介紹與教學</button><a class="btn ghost" href="../">回到鐵定好用</a></div>
           <button class="x" id="leave" style="margin-top:0.8rem">讓這支手機離開這個家</button>
@@ -716,6 +717,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
     <div class="am-add"><input class="input" id="amName" maxlength="8" placeholder="例：餐廳、車庫" aria-label="區域名稱"><button class="btn" id="amAddBtn">新增</button></div>
     <p class="err" id="amErr"></p>
     <div id="amList" class="am-list"></div>
+    <input type="file" id="amFile" accept="image/*" hidden>
   </div>
 </div>
 
@@ -1014,6 +1016,22 @@ h1, h2, h3 { font-weight: 900; }
 .ai { display: inline-grid; place-items: center; flex: none; border-radius: 50%; background: #E39A91; }
 .ai.lt { background: #B27E5C; }
 .ai svg { display: block; width: 62%; height: 62%; }
+.ai.ai-emo { background: #F3DDD6; font-size: 0.95em; line-height: 1; }
+.atile .ai.ai-emo { font-size: 1.7rem; }
+.am-row .ai.ai-emo { font-size: 1.1rem; }
+.pill .ai.ai-emo { font-size: 0.75rem; }
+.ai.ai-img { background: #fff; overflow: hidden; }
+.ai.ai-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.am-row { flex-wrap: wrap; }
+.am-row .am-tools { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-left: auto; }
+.am-row .am-tools .tb { padding: 0.25rem 0.5rem; }
+.am-pick { flex-basis: 100%; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.3rem; padding-top: 0.5rem; }
+.am-pick button { border: 1px solid var(--line); background: #fff; border-radius: 0.7rem; font-size: 1.25rem; padding: 0.3rem 0; cursor: pointer; }
+.am-pick .wide { grid-column: span 4; font-size: 0.82rem; padding: 0.45rem 0; color: var(--ink-soft); }
+.selai { display: inline-flex; vertical-align: middle; margin-right: 0.35rem; }
+.selai .ai { width: 1.6rem; height: 1.6rem; }
+.qrow .selai { align-self: center; margin-right: 0; }
+.qrow .selai .ai { width: 2.2rem; height: 2.2rem; }
 .pill .ai { width: 1.35rem; height: 1.35rem; margin: 0 0.3rem 0 -0.35rem; vertical-align: -0.32rem; }
 .pill .ai svg { width: 72%; height: 72%; }
 .atile b { font-size: 0.85rem; }
@@ -1169,7 +1187,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261231-1140"></script>
+<script src="config.js?v=20261231-1420"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1222,7 +1240,17 @@ const AREA_ART = {
 document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
   Object.values(AREA_ART).map((a, i) => '<symbol id="ia' + i + '" viewBox="0 0 48 48">' + a[1] + "</symbol>").join("") + "</svg>");
 const AREA_KEYS = Object.keys(AREA_ART);
-const areaIcon = (a) => { const k = AREA_KEYS.includes(a) ? a : "_"; return '<span class="ai' + (AREA_ART[k][0] ? " lt" : "") + '" aria-hidden="true"><svg><use href="#ia' + AREA_KEYS.indexOf(k) + '"/></svg></span>'; };
+/* 區域圖像：資料庫跑過「更新 8」後可以自訂（emoji 或照片）；沒設定就用內建圖示 */
+const areaMetaReady = () => Array.isArray(data.area_meta);
+const areaMeta = (a) => (areaMetaReady() ? data.area_meta.find((m) => m.name === a) : null);
+const areaImgCache = {};
+const areaIcon = (a) => {
+  const m = areaMeta(a);
+  if (m && m.v && areaImgCache[a] && areaImgCache[a].v === m.v) return '<span class="ai ai-img" aria-hidden="true"><img src="' + areaImgCache[a].src + '" alt=""></span>';
+  if (m && m.emoji) return '<span class="ai ai-emo" aria-hidden="true">' + esc(m.emoji) + "</span>";
+  return areaIconBase(a);
+};
+const areaIconBase = (a) => { const k = AREA_KEYS.includes(a) ? a : "_"; return '<span class="ai' + (AREA_ART[k][0] ? " lt" : "") + '" aria-hidden="true"><svg><use href="#ia' + AREA_KEYS.indexOf(k) + '"/></svg></span>'; };
 const ROLE = { mom: "媽媽", dad: "爸爸" };
 /* ── 家庭成員：資料庫跑過「更新 6」後由 chores_list 帶回 members；還沒跑時就是媽媽、爸爸兩位 ── */
 const DEF_MEM = [{ key: "mom", name: "媽媽", av: 0 }, { key: "dad", name: "爸爸", av: 0 }];
@@ -1420,7 +1448,7 @@ const local = {
           t.status = "open"; t.claimed_by = null; t.claimed_at = null; t.steps = (t.steps || []).map((x) => ({ text: x.text, done: false })); } });
         this.save(d);
         f.members = f.members || DEF_MEM.map((m) => Object.assign({ removed: false }, m));
-        return { tasks: f.tasks, thanks: f.thanks.slice().reverse(), areas: f.areas || AREAS.slice(), members: f.members.map((m) => ({ key: m.key, name: m.name, removed: !!m.removed, av: m.av || 0 })) }; }
+        return { area_meta: (f.area_meta || []).map((m) => ({ name: m.name, emoji: m.emoji || null, v: m.v || 0 })), tasks: f.tasks, thanks: f.thanks.slice().reverse(), areas: f.areas || AREAS.slice(), members: f.members.map((m) => ({ key: m.key, name: m.name, removed: !!m.removed, av: m.av || 0 })) }; }
       case "chores_member_add": { const nm = String(a.p_name || "").trim(); f.members = f.members || DEF_MEM.map((m) => Object.assign({ removed: false }, m));
         if (!nm || nm.length > 10) throw new Error("bad_member_name"); if (f.members.some((m) => !m.removed && m.name === nm)) throw new Error("member_exists");
         if (f.members.filter((m) => !m.removed).length >= 12) throw new Error("member_limit");
@@ -1437,10 +1465,21 @@ const local = {
       case "chores_area_add": { const cur = (f.areas || AREAS.slice()).slice(), nm = String(a.p_name || "").trim();
         if (!nm || nm.length > 8) throw new Error("bad_area"); if (cur.includes(nm)) throw new Error("area_exists"); if (cur.length >= 20) throw new Error("area_limit");
         const i = cur.indexOf("其他"); i < 0 ? cur.push(nm) : cur.splice(i, 0, nm); f.areas = cur; r = cur; break; }
+      case "chores_area_rename": { const cur = (f.areas || AREAS.slice()).slice(), o = String(a.p_old || "").trim(), n = String(a.p_new || "").trim();
+        if (o === "其他") throw new Error("area_keep_other"); if (!n || n.length > 8) throw new Error("bad_area"); if (!cur.includes(o)) throw new Error("area_not_found");
+        if (o !== n) { if (cur.includes(n)) throw new Error("area_exists"); cur[cur.indexOf(o)] = n; f.areas = cur; f.tasks.forEach((t) => { if (t.area === o) t.area = n; });
+          f.area_meta = (f.area_meta || []).filter((m) => m.name !== n); (f.area_meta.find((m) => m.name === o) || {}).name = n; }
+        r = f.areas || cur; break; }
+      case "chores_area_move": { const cur = (f.areas || AREAS.slice()).slice(), i = cur.indexOf(a.p_name), j = i + (a.p_dir < 0 ? -1 : 1);
+        if (i < 0) throw new Error("area_not_found"); if (j >= 0 && j < cur.length && cur[i] !== "其他" && cur[j] !== "其他") { [cur[i], cur[j]] = [cur[j], cur[i]]; f.areas = cur; } r = f.areas || cur; break; }
+      case "chores_area_icon": { f.area_meta = (f.area_meta || []).filter((m) => m.name !== a.p_name); const e = String(a.p_emoji || "").trim();
+        if (!e && !a.p_img) { r = 0; break; } if (a.p_img && !/^\/9j\//.test(a.p_img)) throw new Error("bad_image");
+        const v = a.p_img ? Date.now() : 0; f.area_meta.push({ name: a.p_name, emoji: e || null, img: a.p_img || null, v }); r = v; break; }
+      case "chores_area_icons": return (f.area_meta || []).filter((m) => a.p_names.includes(m.name) && m.img).map((m) => ({ name: m.name, v: m.v, img: m.img }));
       case "chores_area_delete": { const cur = (f.areas || AREAS.slice()).slice(), nm = String(a.p_name || "").trim();
         if (nm === "其他") throw new Error("area_keep_other"); if (!cur.includes(nm)) throw new Error("area_not_found");
         let moved = 0; f.tasks.forEach((t) => { if (t.area === nm && t.status !== "done") { t.area = "其他"; moved++; } });
-        f.areas = cur.filter((x) => x !== nm); if (!f.areas.includes("其他")) f.areas.push("其他"); r = { areas: f.areas, moved }; break; }
+        f.areas = cur.filter((x) => x !== nm); if (!f.areas.includes("其他")) f.areas.push("其他"); f.area_meta = (f.area_meta || []).filter((m) => m.name !== nm); r = { areas: f.areas, moved }; break; }
       case "chores_add":
         a.p_tasks.forEach((t) => { const nid = this.uid(); f.tasks.push({ id: nid, photo_key: nid, title: t.title, area: t.area || "其他", steps: t.steps || [], repeat: t.repeat || "none", repeat_days: t.repeat_days || null, due_on: t.repeat_days || t.start_in != null ? addDays(t.start_in || 0) : null, note: (t.note || "").trim().slice(0, 300) || null, status: t.assign_to ? "claimed" : "open", claimed_by: t.assign_to || null, claimed_at: t.assign_to ? now : null, assigned_by: t.assign_to ? a.p_role : null, done_by: null, done_at: null, created_by: a.p_role, created_at: now }); });
         r = a.p_tasks.length; break;
@@ -1695,7 +1734,7 @@ async function refresh(quiet) {
     if (news) setTimeout(() => toast(news, 3000), $("toast").classList.contains("on") ? 2600 : 0);
     lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
     render(); renderMe(); if (tmId && !$("tm").classList.contains("hide")) tmRender();
-    loadPhotos(); loadAvatars();
+    loadPhotos(); loadAvatars(); loadAreaIcons();
     if (firstRun) { firstRun = false; if (!data.tasks.length && !store.get("chores.tplApplied." + me.code, false)) applyTemplate(); }
   } catch (err) {
     if (!me || me.code !== code) return;
@@ -1719,14 +1758,25 @@ function areaTiles() {
     return '<button class="atile' + (a === area ? " on" : "") + (n ? "" : " zero") + '" data-area="' + esc(a) + '">' + areaIcon(a) + "<b>" + esc(a) + "</b><small>" + n + " 項</small></button>";
   }).join("") + (areasReady() ? '<button class="atile add" id="areaAddTile" aria-label="新增區域"><b>＋ 新增區域</b></button>' : "");
   $("areaMngRow").classList.toggle("hide", !areasReady());
+  $("sAreas").classList.toggle("hide", !areasReady());
 }
 /* 區域下拉：用這家的清單，保留原本選的；資料庫更新後最後多一項「＋ 新增區域…」 */
 function fillAreaSelect(sel, want) {
   const el = $(sel), keep = want || el.value, list = areasShown();
   if (keep && !list.includes(keep)) list.splice(Math.max(0, list.indexOf("其他")), 0, keep);
-  el.innerHTML = list.map((a) => "<option" + (a === keep ? " selected" : "") + ">" + esc(a) + "</option>").join("") +
+  el.innerHTML = list.map((a) => { const m = areaMeta(a); return '<option value="' + esc(a) + '"' + (a === keep ? " selected" : "") + ">" + (m && m.emoji ? esc(m.emoji) + " " : "") + esc(a) + "</option>"; }).join("") +
     (areasReady() ? '<option value="__new">＋ 新增區域…</option>' : "");
   el.dataset.prev = el.value;
+  selIcon(sel);
+}
+/* 選區域的地方旁邊顯示這區的圖像 */
+function selIcon(sel) {
+  const el = $(sel); let ic = el.parentNode.querySelector('.selai[data-for="' + sel + '"]');
+  if (!ic) {
+    ic = document.createElement("span"); ic.className = "selai"; ic.dataset.for = sel;
+    const lab = el.closest("label.field"); if (lab && lab.querySelector("span")) lab.querySelector("span").prepend(ic); else el.before(ic);
+  }
+  ic.innerHTML = el.value && el.value !== "__new" ? areaIcon(el.value) : "";
 }
 function fillAreaSelects() { ["qArea", "nArea", "eArea"].forEach((id) => { if ($(id).options.length) fillAreaSelect(id); }); }
 function stepsHtml(t, editable) {
@@ -2526,15 +2576,16 @@ $("memList").addEventListener("click", async (e) => {
   }
 });
 /* 頭像：手機端壓成 256px 小圖（重新編碼，EXIF／定位資訊不會留下），中間裁成正方形 */
-async function compressAvatar(file) {
+async function compressAvatar(file, size, maxBytes) {
+  size = size || 256; maxBytes = maxBytes || 55000;
   if (!file || (file.type && !/^image\//.test(file.type))) throw new Error("not_image");
   const src = await decodeImage(file);
   const w0 = src.width || src.naturalWidth, h0 = src.height || src.naturalHeight; if (!w0) throw new Error("decode_failed");
-  const side = Math.min(w0, h0), c = document.createElement("canvas"); c.width = c.height = 256;
-  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256);
-  g.drawImage(src, (w0 - side) / 2, (h0 - side) / 2, side, side, 0, 0, 256, 256);
+  const side = Math.min(w0, h0), c = document.createElement("canvas"); c.width = c.height = size;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, size, size);
+  g.drawImage(src, (w0 - side) / 2, (h0 - side) / 2, side, side, 0, 0, size, size);
   if (src.close) src.close();
-  for (const q of [0.8, 0.7, 0.6, 0.5]) { const u = c.toDataURL("image/jpeg", q), b = u.slice(u.indexOf(",") + 1); if (b.length * 0.75 <= 55000) return b; }
+  for (const q of [0.8, 0.7, 0.6, 0.5]) { const u = c.toDataURL("image/jpeg", q), b = u.slice(u.indexOf(",") + 1); if (b.length * 0.75 <= maxBytes) return b; }
   throw new Error("image_too_big");
 }
 $("memFile").addEventListener("change", async () => {
@@ -2558,12 +2609,19 @@ function closeAreas() {
   $("am").classList.add("hide");
   if (amFor) { const el = $(amFor); if (el.value === "__new") el.value = el.dataset.prev || famAreas()[0]; amFor = null; }
 }
+let amIconFor = null;
+const AREA_EMOJI = ["🍳", "🍽️", "🛁", "🚿", "🛏️", "🛋️", "🚪", "🧺", "👕", "🧸", "🛒", "📦", "🚗", "🌿", "🪴", "🐱", "🐶", "📚", "💻", "🧹", "🧽", "🗑️", "🏠", "⭐"];
 function amRender() {
   const live = data.tasks.filter((t) => t.status !== "done");
   $("amList").innerHTML = areasShown().map((a) => {
     const n = live.filter((t) => t.area === a).length;
+    const inList = famAreas().includes(a), full = areaMetaReady() && inList;
     return '<div class="am-row">' + areaIcon(a) + "<b>" + esc(a) + "</b><small>" + n + " 項</small>" +
-      (a === "其他" ? "<small>保留</small>" : '<button class="tb del" data-adel="' + esc(a) + '">刪除</button>') + "</div>";
+      '<span class="am-tools">' + (full ? '<button class="tb" data-aicon="' + esc(a) + '">🖼 圖像</button>' : "") +
+      (full && a !== "其他" ? '<button class="tb" data-aren="' + esc(a) + '">改名</button><button class="tb" data-aup="' + esc(a) + '" aria-label="往前">↑</button><button class="tb" data-adown="' + esc(a) + '" aria-label="往後">↓</button>' : "") +
+      (a === "其他" ? "<small>保留</small>" : '<button class="tb del" data-adel="' + esc(a) + '">刪除</button>') + "</span>" +
+      (amIconFor === a ? '<div class="am-pick">' + AREA_EMOJI.map((e) => '<button data-aemo="' + e + '">' + e + "</button>").join("") +
+        '<button class="wide" data-aphoto>📷 上傳照片</button><button class="wide" data-areset>用回預設圖示</button></div>' : "") + "</div>";
   }).join("");
 }
 async function areaAdd(name) {
@@ -2588,6 +2646,21 @@ $("amAddBtn").addEventListener("click", async () => {
 $("amName").addEventListener("keydown", (e) => { if (e.key === "Enter") $("amAddBtn").click(); });
 $("am").addEventListener("click", async (e) => {
   if (e.target.closest("[data-amclose]")) { closeAreas(); return; }
+  const ex = e.target.closest("[data-aicon],[data-aren],[data-aup],[data-adown],[data-aemo],[data-aphoto],[data-areset]");
+  if (ex && !busy) {
+    const d = ex.dataset;
+    if (d.aicon) { amIconFor = amIconFor === d.aicon ? null : d.aicon; amRender(); return; }
+    if (d.aren) {
+      const nm = (prompt("區域的新名字（1～8 個字）", d.aren) || "").trim();
+      if (!nm || nm === d.aren) return;
+      await areaOp("chores_area_rename", { p_old: d.aren, p_new: nm }, "已改名為「" + nm + "」", (r) => { data.areas = r; if (area === d.aren) area = nm; if (areaImgCache[d.aren]) { areaImgCache[nm] = areaImgCache[d.aren]; } });
+      return;
+    }
+    if (d.aup || d.adown) { await areaOp("chores_area_move", { p_name: d.aup || d.adown, p_dir: d.aup ? -1 : 1 }, "", (r) => (data.areas = r)); return; }
+    if (d.aemo) { const a = amIconFor; amIconFor = null; await areaOp("chores_area_icon", { p_name: a, p_emoji: d.aemo, p_img: "" }, "圖像換好了"); return; }
+    if (d.areset !== undefined) { const a = amIconFor; amIconFor = null; delete areaImgCache[a]; await areaOp("chores_area_icon", { p_name: a, p_emoji: "", p_img: "" }, "已用回預設圖示"); return; }
+    if (d.aphoto !== undefined) { $("amFile").value = ""; $("amFile").click(); return; }
+  }
   const b = e.target.closest("[data-adel]"); if (!b || busy) return;
   const nm = b.dataset.adel, n = data.tasks.filter((t) => t.status !== "done" && t.area === nm).length;
   if (!confirm("確定刪除區域「" + nm + "」嗎？" + (n ? "\n這區的 " + n + " 項家事會移到「其他」。" : ""))) return;
@@ -2604,9 +2677,39 @@ $("am").addEventListener("click", async (e) => {
   busy = false; await refresh(); amRender();
 });
 $("areaMng").addEventListener("click", () => openAreas("manage"));
+$("sAreas").addEventListener("click", () => openAreas("manage"));
+async function areaOp(fn, args, ok, after) {
+  busy = true;
+  try { const r = await api(fn, Object.assign({ p_code: me.code }, args)); if (after) after(r); if (ok) toast(ok); }
+  catch (err) { toast(/Could not find the function/.test(err.message) ? "要先在 Supabase 執行「資料庫更新 8」" : ERR[err.message] || errText(err), 3200); }
+  busy = false; await refresh(); amRender();
+}
+$("amFile").addEventListener("change", async () => {
+  const f = $("amFile").files[0], a = amIconFor; if (!f || !a) return;
+  let b; try { b = await compressAvatar(f, 160, 40000); } catch (err) { toast(ERR[err.message] || ERR.decode_failed, 3200); return; }
+  amIconFor = null;
+  await areaOp("chores_area_icon", { p_name: a, p_emoji: "", p_img: b }, "區域照片換好了", (v) => { if (v) areaImgCache[a] = { v, src: "data:image/jpeg;base64," + b }; });
+});
+/* 區域照片：用家庭代碼讀取，存在這支手機上，換過才重讀 */
+let aiLoading = false;
+async function loadAreaIcons() {
+  if (!me || !areaMetaReady() || aiLoading) return;
+  const need = data.area_meta.filter((m) => m.v && !(areaImgCache[m.name] && areaImgCache[m.name].v === m.v));
+  need.forEach((m) => { const c = store.get("chores.ai." + me.code + "." + m.name, null); if (c && c.v === m.v) areaImgCache[m.name] = c; });
+  const still = need.filter((m) => !(areaImgCache[m.name] && areaImgCache[m.name].v === m.v));
+  if (!still.length) { if (need.length) render(); return; }
+  aiLoading = true;
+  try {
+    const got = await api("chores_area_icons", { p_code: me.code, p_names: still.map((m) => m.name) });
+    got.forEach((x) => { areaImgCache[x.name] = { v: x.v, src: "data:image/jpeg;base64," + x.img }; try { store.set("chores.ai." + me.code + "." + x.name, areaImgCache[x.name]); } catch (e) {} });
+    render(); if (!$("am").classList.contains("hide")) amRender();
+  } catch (e) {}
+  aiLoading = false;
+}
 $("areaTiles").addEventListener("click", (e) => { if (e.target.closest("#areaAddTile")) openAreas("add"); });
 ["qArea", "nArea", "eArea"].forEach((id) => $(id).addEventListener("change", () => {
   if ($(id).value === "__new") openAreas("add", id); else $(id).dataset.prev = $(id).value;
+  selIcon(id);
 }));
 /* 範本、大掃除加入前：所屬區域如果被這家刪掉了，就加回清單 */
 async function ensureAreas(tasks) {
