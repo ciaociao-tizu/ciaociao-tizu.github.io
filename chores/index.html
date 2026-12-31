@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261231-2210">
+<meta name="site-version" content="20261231-2320">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261231-2210";
+  var V = "20261231-2320";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-2210">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-2320">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-2210">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-2320">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-2210">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261231-2210">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261231-2210">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261231-2210">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-2320">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261231-2320">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261231-2320">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261231-2320">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -127,6 +127,12 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 <style>
 /* ── 介紹頁：照 Muse 版逐段復刻 ── */
 .lp { background: var(--skin); padding-bottom: 3rem; }
+.lp-hero { position: relative; }
+html[lang="en"] .lp-h2 { white-space: normal; font-size: clamp(1.35rem, 6.4vw, 2rem); }
+.lang-btn { position: absolute; top: calc(0.8rem + env(safe-area-inset-top)); right: 0.9rem; z-index: 2; border: 1.5px solid rgba(255, 247, 236, 0.7); background: rgba(255, 247, 236, 0.15); color: #FFF7EC; border-radius: 999px; padding: 0.35rem 0.85rem; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; cursor: pointer; }
+.langrow { display: flex; gap: 0.3rem; padding: 0.25rem; border-radius: 999px; background: var(--skin); }
+.langrow .rs { flex: 1; justify-content: center; padding: 0.55rem 0.8rem; color: var(--ink-soft); }
+#tSet .langrow .rs.on { background: var(--rose-deep); color: #fff; }
 .lp-hero { background: var(--latte); text-align: center; padding: calc(1.2rem + env(safe-area-inset-top)) 0 2.6rem; }
 .lp-pill { display: inline-block; padding: 0.3rem 1rem; border-radius: 999px; background: rgba(255, 247, 236, 0.18); color: #FFF0E8; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; }
 .lp-pill i { font-style: normal; opacity: 0.6; margin: 0 0.4rem; }
@@ -185,6 +191,7 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 </style>
 <main id="vHome" class="lp hide">
   <header class="lp-hero"><div class="wrap">
+    <button class="lang-btn" data-langtoggle data-raw aria-label="Switch language / 切換語言"></button>
     <a class="lp-pill" href="../">鐵定好用<i>|</i>媽媽外掛</a>
     <div class="lp-faces"><img src="chore-board-mom-mochi.png" alt="媽媽"><img src="chore-board-dad-mochi.png" alt="爸爸"></div>
     <h1>家事合作任務板</h1>
@@ -593,6 +600,10 @@ textarea.input { min-height: 5rem; resize: vertical; }
             <button class="rs" data-srole="dad"><img class="mochi" src="chore-board-dad-mochi.png" alt="">爸爸</button>
           </div>
           </div>
+        </div>
+        <div class="card">
+          <p class="kicker">語言</p>
+          <div class="langrow" data-raw role="group" aria-label="Language"><button class="rs" data-lang="zh">中文</button><button class="rs" data-lang="en">English</button></div>
         </div>
         <div class="card hide" id="memCard">
           <p class="kicker">家庭成員</p>
@@ -1237,7 +1248,415 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261231-2210"></script>
+<script>
+/* ── 語言：跟著這支手機走（不是跟著家庭）。預設中文；切英文時把介面文字對照翻譯。
+   自己新增的家事、區域、成員名稱和感謝留言保持原文；內建範本家事和預設區域有對照才翻。 ── */
+const LANG = (() => { try { return JSON.parse(localStorage.getItem("chores.lang")) === "en" ? "en" : "zh"; } catch (e) { return "zh"; } })();
+function setLang(l) { try { localStorage.setItem("chores.lang", JSON.stringify(l)); } catch (e) {} location.reload(); }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-langtoggle],[data-lang]"); if (!b) return;
+  const l = b.dataset.lang || (LANG === "en" ? "zh" : "en"); if (l !== LANG) setLang(l);
+});
+document.querySelectorAll("[data-langtoggle]").forEach((b) => (b.textContent = LANG === "en" ? "中文" : "EN"));
+document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === LANG));
+const EN = {}, ENP = []; /* EN：整句對照；ENP：[正規式, 英文（$1 $2 會先查 EN 再放進去）] */
+Object.assign(EN, {
+  /* 成員、區域預設名稱 */
+  "媽媽": "Mom", "爸爸": "Dad", "家人": "Family member", "其他家人": "Others", "你自己": "you", "我": "me",
+  "廚房": "Kitchen", "浴室": "Bathroom", "臥室": "Bedroom", "客廳": "Living room", "玄關": "Entrance", "後陽臺": "Back balcony",
+  "洗衣": "Laundry", "孩子": "Kids", "採買補貨": "Shopping", "其他": "Other", "全部": "All",
+  /* 品牌 */
+  "鐵定好用": "鐵定好用", "媽媽外掛": "Mom's Helper", "← 鐵定好用": "← 鐵定好用", "回到鐵定好用": "Back to 鐵定好用",
+  "家事合作任務板｜鐵定好用": "Family Chore Board | 鐵定好用", "家事合作任務板": "Family Chore Board",
+  /* 介紹頁 */
+  "任務板看板畫面：待認領和進行中的家事": "Chore board: chores to claim and chores in progress",
+  "任務板成果畫面：這週一起完成的件數和感謝留言": "Results: chores done together this week and thank-you notes",
+  "洗碗、掃地、倒垃圾，就覺得做了很多家事？": "Washed the dishes, swept, took out the trash… and feel like you did a lot of chores?",
+  "免費建立我家": "Create my family board (free)", "🧽 淨淨團購": "🧽 淨淨 group buy",
+  "家事，也不用都記在媽媽腦袋": "Mom doesn't have to remember every chore",
+  "「我有洗碗、掃地、倒垃圾啊」": "\"But I washed the dishes, swept and took out the trash!\"",
+  "做完這三件，就覺得自己做了很多家事": "Do these three and feel like you did a lot",
+  "隱形勞務都在媽媽腦袋": "The invisible work is all in Mom's head",
+  "記得、交代、監督、驗收善後，全是媽媽在扛": "Remembering, asking, checking and cleaning up after — Mom carries it all",
+  "連爸爸的行程都要媽媽排": "Mom even has to plan Dad's to-do list",
+  "腦袋已經要記太多事，不想再幫他安排": "Too much to remember already — no more planning for him",
+  "自己看、自己認領": "See it, claim it yourself", "一起完成、互相感謝": "Finish together, thank each other",
+  "最重要的不是公平，": "It's not about being fair,", "而是彼此互相 cover、互相支援。": "it's about covering for each other and helping each other.",
+  "家事寫在任務板上，兩個人自己看、自己認領， 媽媽不用再當家事經理。": "Chores are on the board. Everyone looks and claims their own, so Mom doesn't have to be the chore manager.",
+  "家事寫在任務板上，兩個人自己看、自己認領，媽媽不用再當家事經理。": "Chores are on the board. Everyone looks and claims their own, so Mom doesn't have to be the chore manager.",
+  "爸爸自己撿來做": "Dad picks chores himself", "什麼還沒做一眼看清楚，不用媽媽交代、不用幫他排行程": "See what's not done at a glance. No need for Mom to ask or plan for him.",
+  "互相 cover": "Cover for each other", "誰有空誰接手，做到一半也能接著做完": "Whoever is free takes over, even halfway through",
+  "成果看得見": "See the results", "爸爸幫了多少都看得到，互相感謝、互相鼓勵，也能看到「原來媽媽做了那麼多」": "See how much Dad helped, thank and cheer each other, and see how much Mom really does",
+  "細項拆好照著勾": "Small steps to tick off", "大家事拆成小步，照著勾就完成，不用想": "Big chores are split into small steps. Just tick them off — no thinking needed.",
+  "我也要建立我的家！": "Create my family board!", "另一半已經建立了，用代碼加入": "My family already made one — join with a code",
+  "📌 釘到桌面，變成 APP": "📌 Add to home screen (like an app)",
+  "釘好之後桌面會有一個圖示，點了直接進任務板， 不用每次找連結。": "You'll get an icon on your home screen. Tap it to open the board — no need to find the link.",
+  "釘好之後桌面會有一個圖示，點了直接進任務板，不用每次找連結。": "You'll get an icon on your home screen. Tap it to open the board — no need to find the link.",
+  "釘好之後桌面會多一個「家事合作版」圖示，點了直接打開任務板，不用每次找連結。": "You'll get a \"家事合作版\" icon on your home screen. Tap it to open the board — no need to find the link.",
+  "💡 第一次從桌面圖示打開，如果畫面要你輸入代碼，貼上家庭代碼就好（只要一次）。": "💡 The first time you open it from the icon, it may ask for the family code. Just paste it in (only once).",
+  "用 Safari 打開": "Open in Safari", "不要在 IG / LINE 裡面開": "Not inside IG / LINE", "按分享按鈕": "Tap the Share button",
+  "Safari 底部方框加箭頭那顆": "The square with an arrow at the bottom of Safari", "加入主畫面": "Add to Home Screen",
+  "往下滑找到它，再按「加入」": "Scroll down to find it, then tap \"Add\"", "用 Chrome 打開": "Open in Chrome", "按右上角選單": "Tap the menu at the top right",
+  "Chrome 右上角三個點那顆": "The three dots at the top right of Chrome", "加到主畫面": "Add to Home screen", "選「加到主畫面」，再按「新增」": "Choose \"Add to Home screen\", then tap \"Add\"",
+  "隱私說明": "Privacy",
+  "這是給每個家庭自己的家事合作任務板。用家庭代碼進入，只有知道代碼的家人看得到你們家的家事，其他家庭看不到，我也不會查看你們的資料。建立時填的 email 只用來確認一個 email 開一個家，不會拿來行銷，我們也只保存它的雜湊、看不到原信箱。家庭代碼會顯示在畫面上，請自己截圖或複製保存，也可以按「開啟郵件程式，寄給自己備份」寄給自己（需在郵件程式再按寄送）。請不要在上面填身分證、地址、電話這類敏感資訊。": "Each family has its own board. You enter with the family code. Only family members who know the code can see your chores — other families can't, and I won't look at your data. The email is only used to make sure one email makes one family. It's not used for marketing, and we only keep a hash of it, not the email itself. The family code is shown on screen — take a screenshot or copy it, or tap \"Open email app and send it to myself\" (then press send in your email app). Please don't put ID numbers, addresses or phone numbers on the board.",
+  "標準照片也一樣，只有知道你們家庭代碼的家人看得到，上傳前會在手機上先壓縮、去掉拍攝地點等資訊。照片存在網站的資料庫裡，沒有公開網址；請不要拍到身分證、門牌地址、信件這類敏感內容。": "Example photos are the same: only family members with your code can see them. Before uploading, the phone makes them smaller and removes location info. Photos are kept in the site's database with no public link. Please don't take photos of ID cards, house numbers or letters.",
+  "← 返回": "← Back", "建立我家": "Create my family", "先拿一組家庭代碼": "Get a family code first",
+  "一個 email 只能建立一個家。我們不會寄信，email 只用來確認你沒有重複建立，而且只存加密後的雜湊值。": "One email can make one family. We won't send you emails. The email only checks you don't make two, and we only keep an encrypted hash.",
+  "你的 email": "Your email", "建立完成": "Done!", "這是你家的 16 碼代碼": "This is your 16-character family code", "一鍵複製": "Copy",
+  "開啟郵件程式，寄給自己備份": "Open email app and send it to myself",
+  "請務必先複製或寄給自己保存。代碼只會顯示這一次，我們沒有存原始代碼，弄丟了就找不回來。另一半要用這組代碼加入。": "Please copy it or email it to yourself now. The code is shown only once. We don't keep it, so if you lose it, it can't be found again. Your family joins with this code.",
+  "你是？": "Who are you?", "先選你是媽媽還是爸爸": "First choose: Mom or Dad", "拿到這個連結的人都能加入你們家，請只傳給另一半。": "Anyone with this link can join your family. Only send it to your family.",
+  "進入任務板": "Open the board", "用代碼加入": "Join with a code", "輸入另一半給你的代碼": "Enter the code your family gave you", "16 碼家庭代碼": "16-character family code",
+  "例：ABCD EFGH JKLM NPQR": "e.g. ABCD EFGH JKLM NPQR", "你的名字，例：大女兒、阿嬤": "Your name, e.g. Ana, Grandma", "你的名字": "Your name", "加入": "Join",
+  "我是新成員": "I'm new here", "請先選你是誰。": "Please choose who you are first.", "請寫你的名字。": "Please write your name.",
+  "另一半邀請你一起用": "Your family invited you", "代碼和身分都幫你填好了，按「加入」就可以。": "The code and your name are filled in. Just tap \"Join\".",
+  "代碼幫你填好了，選你是誰，再按「加入」。": "The code is filled in. Choose who you are, then tap \"Join\".",
+  "這個連結的代碼不完整，請另一半重新傳一次，或直接輸入 16 碼代碼。": "The code in this link is incomplete. Ask your family to send it again, or type the 16-character code.",
+  "代碼是 16 碼，請再確認一次。": "The code has 16 characters. Please check again.",
+  "要換到這個新的家嗎？": "Switch to this new family?", "這支手機已經加入另一個家。換過去之後，要用原本的代碼才能回來，請先記下來：": "This phone is already in another family. To come back later you'll need the old code, so write it down first:",
+  "先不要": "Not now", "確定，換過去": "Yes, switch",
+  /* 看板 */
+  "設定": "Settings", "自己看、自己認領，做完打勾就好。": "Look, claim a chore, and tick it when done.", "今天到期": "Due today", "待認領": "To claim", "今天完成": "Done today",
+  "淨淨團購 →": "淨淨 group buy →", "看板": "Board", "依區域": "By area", "成果": "Results",
+  "邀請爸爸加入": "Invite Dad", "收起": "Hide", "一鍵複製邀請內文": "Copy invite message", "一鍵複製邀請內文給家人": "Copy invite message for family",
+  "＋ 邀請另一半加入": "＋ Invite your family", "邀請": "Invite", "邀請家人加入": "Invite family",
+  "快速新增": "Quick add", "只做一次": "Just once", "每天": "Every day", "每週": "Every week", "每月": "Every month", "自訂幾天": "Custom days", "每": "Every", "天": "days",
+  "每幾天": "Every how many days", "區域": "Area", "頻率": "How often", "派給誰": "Assign to", "先放待認領": "No one yet", "新增": "Add", "＋備註": "＋ Note",
+  "例：洗碗": "e.g. Wash dishes", "例：鞋櫃整理": "e.g. Tidy shoe cabinet", "家事名稱": "Chore name", "一句話備註，例：遙控器放茶几左邊": "Short note, e.g. remote goes on the left of the coffee table",
+  "年底大掃除清單": "Year-end deep clean list", "15 項，挑要的放進待認領": "15 tasks — pick the ones you want", "挑選大掃除": "Pick deep-clean tasks",
+  "今天一定要做完": "Must finish today", "全選這區": "Select all here", "取消全選": "Unselect all", "這週要做完": "Finish this week",
+  "每天的家事，下次再出現": "Daily chores (will come back next time)", "進行中": "In progress", "我的": "Mine", "管理區域": "Manage areas",
+  "這週的成果": "This week", "這個月": "This month", "感謝留言板": "Thank-you board", "寫給": "To", "送出感謝": "Send thanks", "最近完成": "Recently done", "← 回到看板": "← Back to board",
+  "已同步": "Synced", "離線中": "Offline", "今天的都有人 cover 了 💛": "Today's chores are all covered 💛",
+  "任務板還沒有家事，用上面的「快速新增」加第一項吧。": "No chores yet. Use \"Quick add\" above to add the first one.",
+  "目前沒有待認領的家事，辛苦了！": "Nothing to claim right now. Great job!", "辛苦了！": "Great job!",
+  "＋ 新增區域": "＋ New area", "＋ 新增區域…": "＋ New area…", "新增區域": "New area", "這一區目前沒有家事。": "No chores in this area.",
+  "還沒有認領，挑一項來做吧。": "Nothing claimed yet. Pick one to do!", "今天": "Today", "處理": "Actions", "已過期": "Overdue", "提早做": "Do it early",
+  "備註，點一下展開": "Note, tap to open", "看推薦補貨組合": "See the restock set", "用的清潔劑 → 淨淨團購": "Cleaners used → 淨淨 group buy",
+  "件": "", "本週": "This week", "今天一起完成": "Done together today", "本週一起完成": "Done together this week",
+  "從一件小事開始，一起把家照顧好 🌱": "Start with one small thing. Let's take care of home together 🌱",
+  "今天還沒打勾也沒關係，挑一件小事一起開始吧 🌱": "Nothing ticked yet today? That's OK. Pick one small thing to start 🌱",
+  "今天你們一起照顧了這個家 💛": "You took care of home together today 💛",
+  "這個月爸爸媽媽一起完成了": "This month, Mom and Dad finished", "這個月全家一起完成了": "This month, the family finished", "件家事": "chores",
+  "這個月才剛開始，": "The month has just started,", "一件一件，我們一起把家照顧好 🌱": "one by one, let's take care of home together 🌱",
+  "這個家的好日子，": "The good days in this home", "是我們一起撐起來的。謝謝彼此 💛": "are made by all of us. Thank you, everyone 💛",
+  "完成的家事會出現在這裡。": "Finished chores show up here.", "還沒有留言。看到對方做的家事，寫一句謝謝吧。": "No notes yet. When someone finishes a chore, say thank you!",
+  "這週一起完成了 0 件": "Done together this week: 0", "這個月爸爸媽媽一起完成了 0 件": "This month, Mom and Dad finished 0 chores",
+  /* 淨淨 */
+  "鐵喬推薦的 5 樣好幫手": "5 helpers 鐵喬 recommends", "濃縮萬用家事皂": "Concentrated all-purpose cleaning soap", "速效除垢慕斯": "Fast descaling mousse",
+  "速效除黴凝膠": "Fast mold-removing gel", "真濃縮洗衣精 清新棉花香": "Concentrated laundry detergent (fresh cotton)", "剋菌液 10 倍濃縮瓶": "Sanitizer, 10x concentrate",
+  "淨淨迎新大掃除組": "淨淨 new-year cleaning set", "推薦：迎新大掃除組": "Recommended: new-year cleaning set", "去補貨": "Restock", "推薦補貨組合": "Recommended restock set",
+  "植萃成分，有毛孩、寶寶的家庭都安心": "Plant-based. Safe for homes with pets and babies", "中性洗劑，溫和不咬手": "Neutral cleaner, gentle on hands",
+  "一瓶抵多瓶：廚房重油污、地毯、沙發、玻璃、鏡子都能用": "One bottle does many jobs: greasy kitchens, carpets, sofas, glass and mirrors",
+  "💰 1 瓶可稀釋成 14 瓶 300ml，用團購價算，稀釋後": "💰 1 bottle makes 14 bottles of 300ml. At the group-buy price, after mixing", "每瓶約 30 元": "about NT$30 a bottle",
+  "水垢、鏽斑、皂垢、尿垢一次搞定": "Removes water stains, rust, soap scum and urine stains", "綿密泡沫會附著，靜置 1～3 分鐘再刷，不用費力": "Thick foam sticks. Wait 1–3 minutes, then scrub — easy",
+  "食品級檸檬酸加植物來源配方": "Food-grade citric acid with plant-based formula", "適合水龍頭、蓮蓬頭軟管、玻璃、鏡子、不鏽鋼、磁磚、陶瓷": "For taps, shower hoses, glass, mirrors, steel, tiles and ceramic",
+  "深入黴根，不只擦掉表面": "Goes deep into mold, not just the surface", "尖嘴設計，縫隙、角落、膠條都塗得到": "Thin tip reaches gaps, corners and rubber seals",
+  "塗上靜置約 30 分鐘再沖掉，不用刷也不用搓": "Apply, wait about 30 minutes, rinse — no scrubbing", "低氣味、低揮發，沒有用香精蓋味道": "Low smell, no perfume to cover it",
+  "適合矽利康、膠條、塑膠、磁磚縫": "For silicone, rubber seals, plastic and tile grout",
+  "超濃縮，5 公斤衣物只要按 2 下（10ml），1 瓶可以洗 80 次": "Super concentrated: 2 pumps (10ml) for 5kg of clothes, 80 washes per bottle",
+  "專利去污因子加酵素，奶垢、汗垢都洗得掉": "Patented cleaning formula with enzymes removes milk and sweat stains", "能除臭，室內陰乾也不容易有悶味": "Removes smells, even when drying indoors",
+  "不含增稠劑，好沖洗，手洗也不咬手": "No thickeners, rinses easily, gentle for hand washing", "植萃來源，不含石化洗劑": "Plant-based, no petroleum cleaners",
+  "不含定香劑，無環境荷爾蒙引發性早熟疑慮": "No fragrance fixatives (no hormone-disrupting worries)", "環境和物品都能用，殺菌也能除臭、分解異味": "For rooms and things — kills germs and removes smells",
+  "品牌標示經 SGS 及台美抗菌檢驗，抗菌率達 99.99% 以上": "Brand says it passed SGS and Taiwan/US tests: kills 99.99%+ of germs", "成分單純，主要成分是次氯酸": "Simple ingredients, mainly hypochlorous acid",
+  "濃縮液和水 1:9 調配就能用": "Mix 1 part concentrate with 9 parts water", "適合居家環境、床單、玩偶、車內和鞋包": "For home, bed sheets, soft toys, cars, shoes and bags",
+  "💰 1 瓶可稀釋成 5 公升，約 16 瓶半的 300ml，用團購價算，稀釋後": "💰 1 bottle makes 5 liters (about 16.5 bottles of 300ml). At the group-buy price, after mixing", "每瓶約 36 元": "about NT$36 a bottle",
+  "第一次購買淨淨？": "First time buying 淨淨?", "直接帶「迎新大掃除組」大全套": "Get the full \"new-year cleaning set\"",
+  "洗衣、除油、除水垢、除黴一次備齊，就是你年底大掃除的好幫手！": "Laundry, grease, water stains and mold — all in one set for your year-end cleaning!",
+  "內含洗衣精 2 瓶、濃縮家事皂 1 瓶、速效除垢慕斯 2 瓶、速效除黴凝膠 1 瓶、家事皂專用泡沫噴瓶 1 支": "Includes 2 laundry detergents, 1 concentrated cleaning soap, 2 descaling mousses, 1 mold gel and 1 foam spray bottle",
+  "去看淨淨團購": "See the 淨淨 group buy", "看鐵定好用最新開團": "See the latest 鐵定好用 group buys", "看鐵定好用最新開團 →": "See the latest 鐵定好用 group buys →",
+  "大掃除清單": "Deep-clean list", "年底大掃除 15 項，平常掃不到的地方": "15 year-end tasks for places you don't usually clean", "挑選大掃除清單": "Pick from the deep-clean list",
+  /* 設定 */
+  "家庭代碼": "Family code", "寄給自己": "Email to myself", "複製邀請訊息給另一半": "Copy invite message for your family", "這支手機是誰在用": "Who uses this phone?",
+  "切換身分": "Switch person", "語言": "Language", "家庭成員": "Family members", "＋ 新增": "＋ Add", "例：大女兒、阿嬤": "e.g. Ana, Grandma", "新成員名字": "New member's name",
+  "更多": "More", "💡 功能說明": "💡 How it works", "🏷️ 區域管理（新增、改名、換圖像）": "🏷️ Manage areas (add, rename, change picture)",
+  "看介紹與教學": "See intro and how-to", "讓這支手機離開這個家": "Remove this phone from this family", "複製我家代碼": "Copy our family code",
+  "這支手機": "This phone", "改名": "Rename", "移除": "Remove", "已複製": "Copied", "請長按複製": "Long-press to copy",
+  "代碼已複製": "Code copied", "家庭代碼已複製": "Family code copied", "代碼已複製，記得貼到備忘錄保存": "Code copied. Paste it in your notes to keep it safe.",
+  "邀請內文已複製，貼給另一半吧": "Invite message copied. Paste it to your family!", "邀請內文已複製，貼給家人吧": "Invite message copied. Paste it to your family!",
+  "確定離開？請先保存好代碼，再按一次": "Leave? Save the code first, then tap again.", "這支手機已離開，代碼還在的話隨時可以再加入": "This phone has left. You can join again anytime with the code.",
+  /* 範本挑選 */
+  "範本家事": "Chore list", "自己寫": "Write my own", "A 日常 39 件、B 年底大掃除 15 件，勾你家要的就好，不用全部加。": "A: 39 daily chores, B: 15 year-end tasks. Tick only what you need.",
+  "全選": "Select all", "清除": "Clear", "勾選的家事派給誰": "Assign the ticked chores to", "加入勾選的家事": "Add ticked chores", "先勾選要加入的家事。": "Tick the chores to add first.",
+  "A 日常家事": "A: Daily chores", "B 年底大掃除（一次性）": "B: Year-end deep clean (one time)", "一次性": "One time", "今天開始": "Starts today", "（已在任務板上）": "(already on the board)",
+  "勾選的家事都已經在任務板上了": "The ticked chores are already on the board",
+  /* 新增、編輯 */
+  "新增家事": "New chore", "編輯家事": "Edit chore", "多久做一次": "How often", "細項（一行一個，可不填）": "Steps (one per line, optional)", "備註（用什麼清潔劑、工具）": "Note (which cleaner or tool)",
+  "放進待認領池": "Put in To claim", "誰負責": "Who does it", "每 7 天（每週）": "Every 7 days (weekly)", "每 14 天": "Every 14 days", "每 30 天（每月）": "Every 30 days (monthly)",
+  "自訂天數": "Custom days", "自訂：每幾天一次": "Custom: every how many days", "什麼時候開始": "When to start", "天後（填 0 = 今天）": "days from now (0 = today)",
+  "細項文字沒改的，已打勾的會保留。": "Ticked steps stay ticked if you don't change their text.", "標準照片（收好的樣子）": "Example photos (how it looks when done)",
+  "📷 標準照片": "📷 Example photos", "儲存修改": "Save", "刪除這項家事": "Delete this chore", "先寫家事名稱": "Write the chore name first", "請寫家事名稱。": "Please write the chore name.",
+  "自訂天數請填 1 到 365": "Custom days must be 1 to 365", "自訂天數請填 1 到 365。": "Custom days must be 1 to 365.", "新增中⋯": "Adding…", "已放進待認領": "Added to To claim",
+  "已儲存修改": "Saved", "已刪除": "Deleted", "要先在 Supabase 執行資料庫更新，才能編輯": "The database needs an update before you can edit",
+  /* 多選、處理選單 */
+  "多選操作": "Multi-select actions", "取消選取": "Cancel", "🙋 一鍵認領": "🙋 Claim", "👉 指派給誰": "👉 Assign to…", "✅ 我已完成": "✅ I did it",
+  "處理家事": "Chore actions", "一鍵認領": "Claim it", "指派給誰": "Assign to…", "點了選一位家人": "Tap to choose a family member", "我已完成": "I did it",
+  "我完成了": "I'm done", "✅ 我完成了": "✅ I'm done", "改派給別人": "Give it to someone else", "放回待認領": "Put back to To claim", "讓別人可以認領": "So someone else can claim it",
+  "我來接手": "I'll take over", "改由我來做": "I'll do it instead", "還沒人認領": "Not claimed yet", "派給我": "Assigned to me", "我認領中": "I'm on it",
+  "已放回待認領池": "Put back to To claim", "你接手了，謝謝你 cover": "You took over. Thanks for covering!", "完成了，辛苦了！": "Done. Great job!",
+  "指派中⋯⋯": "Assigning…", "完成中⋯⋯": "Finishing…", "認領中⋯⋯": "Claiming…", "這項另一半已經認領了": "Someone already claimed this one",
+  "認領了，到「進行中」看細項": "Claimed! See the steps in \"In progress\"", "我認領了，做完記得按完成": "I claimed it. Tap Done when finished.",
+  "待認領（還沒人負責）": "To claim (no one yet)", "編輯或刪除": "Edit or delete", "✏️ 編輯（含標準照）": "✏️ Edit (and example photos)", "🗑 刪除": "🗑 Delete",
+  "刪除後就找不回來了。": "Once deleted, it can't be brought back.", "取消": "Cancel", "刪除": "Delete", "處理中⋯": "Working…",
+  /* 標準照片 */
+  "標準照片": "Example photos", "關閉": "Close", "標準照片・收好的樣子": "Example photos · how it looks when done", "存備註": "Save note", "換一張": "Replace", "刪除這張": "Delete this one",
+  "＋ 加一張": "＋ Add one", "放一張收好的樣子": "Add a photo of how it looks when done", "＋ 放一張收好的樣子": "＋ Add a photo of how it looks when done",
+  "拍下「整理好」時的樣子，另一半就知道標準在哪、東西放哪裡。每件最多 3 張。": "Take a photo when it's done, so everyone knows how it should look and where things go. Up to 3 per chore.",
+  "📷 ＋標準照・放一張收好的樣子": "📷 ＋ Example photo · how it looks when done", "（沒有備註）": "(no note)", "壓縮照片中⋯": "Making photo smaller…", "上傳中⋯": "Uploading…",
+  "已換成新照片": "Photo replaced", "已加入標準照片，可以補一句備註": "Photo added. You can add a short note.", "備註已存": "Note saved", "確定刪除這張標準照片嗎？": "Delete this example photo?",
+  "已刪除這張": "Photo deleted", "備註沒存到：要先執行資料庫更新 2": "Note not saved: the database needs update 2", "要先在 Supabase 執行「資料庫更新 3」才能用標準照片": "The database needs update 3 for example photos",
+  "試用模式的手機空間不夠，照片可能沒存到": "Not enough space in trial mode — the photo may not be saved",
+  /* 區域 */
+  "例：餐廳、車庫": "e.g. Dining room, Garage", "區域名稱": "Area name", "往前": "Move up", "往後": "Move down", "🖼 圖像": "🖼 Picture", "保留": "Kept",
+  "📷 上傳照片": "📷 Upload photo", "用回預設圖示": "Use default icon", "區域的新名字（1～8 個字）": "New area name (1–8 characters)", "圖像換好了": "Picture changed",
+  "已用回預設圖示": "Back to default icon", "區域照片換好了": "Area photo changed", "要先在 Supabase 執行「資料庫更新 8」": "The database needs update 8 first",
+  "要先在 Supabase 執行「資料庫更新 5」才能自己新增區域": "The database needs update 5 to add areas",
+  /* 成員 */
+  "新的名字（1～10 個字）": "New name (1–10 characters)", "過去完成的紀錄和感謝留言都會保留。": "Past records and thank-you notes will stay.",
+  "已經有這個名字的成員了。": "There is already a member with this name.", "名字請填 1 到 10 個字。": "Name must be 1 to 10 characters.", "每個家最多 12 位成員。": "Up to 12 members per family.",
+  "至少要留一位成員。": "At least one member must stay.", "要換一張新照片嗎？": "Change to a new photo?", "按「取消」可以選擇改回預設頭像。": "Tap \"Cancel\" to go back to the default picture.",
+  "改回預設頭像嗎？": "Go back to the default picture?", "已改回預設頭像": "Back to default picture", "頭像換好了": "Picture changed",
+  /* 模板提示、公告 */
+  "鐵喬家的家事模板": "鐵喬's family chore list", "這是鐵喬家的家事模板": "This is 鐵喬's family chore list", "你可以自行修改成自己家的版本": "You can change it to fit your family",
+  "開始使用": "Start", "試用模式：資料只存在這支手機，還不會和另一半同步": "Trial mode: data is only on this phone and won't sync with your family yet",
+  "歡迎來到家事任務版 👋": "Welcome to the Chore Board 👋",
+  "我們先幫你放了一些常見家事，不用照單全收。花幾分鐘到「依區域」逛一圈，把項目新增、刪減成符合家庭真正需要的樣子。": "We added some common chores to start. You don't need all of them. Take a few minutes in \"By area\" to add or delete chores so the list fits your family.",
+  "每個項目都能寫細項": "Every chore can have steps",
+  "點卡片右上角「⋯ → 編輯」，可以寫子步驟，也可以上傳完成範例照，讓家人一看就知道標準，或交代工具放在哪裡。": "Tap \"⋯ → Edit\" at the top right of a card. Write small steps, add a photo of how it looks when done so everyone knows the standard, or say where the tools are.",
+  "編輯、刪除在右上角": "Edit and delete are at the top right", "每張卡片右上角的「⋯」點下去，就能編輯或刪除這個項目。": "Tap \"⋯\" at the top right of any card to edit or delete that chore.",
+  "成員自己設定": "Set up your members", "右上角「設定」可以新增、編輯家庭成員的稱謂和頭像，兒女、阿嬤、室友都能加。": "In \"Settings\" at the top right, add or edit family members' names and pictures — kids, grandma, roommates, anyone.",
+  "刪區域，家事不會不見": "Deleting an area won't lose chores", "刪除一個區域時，裡面的家事會自動移到「其他」，不會被刪掉，放心整理。": "When you delete an area, its chores move to \"Other\". Nothing is deleted, so don't worry.",
+  "開始分工": "Share the work", "卡片點「處理」就能認領、指派給誰，或直接按我已完成。": "Tap \"Actions\" on a card to claim it, assign it to someone, or mark it done.",
+  "好，開始整理": "OK, let's start",
+  /* 感謝 */
+  "先寫一句話吧": "Write a short message first", "感謝送出了 💛": "Thanks sent 💛",
+  /* 錯誤 */
+  "email 格式好像不對，再檢查一下。": "That email doesn't look right. Please check it.",
+  "這個 email 已經建立過一個家了。請用當初的代碼加入；代碼不見的話，換一個 email 重新建立。": "This email already made a family. Join with that code. If you lost the code, use another email to make a new one.",
+  "找不到這組代碼，請確認是 16 碼、沒有打錯。": "Can't find this code. Check it has 16 characters and no typos.", "任務太多了，先完成或刪掉一些再加。": "Too many chores. Finish or delete some first.",
+  "連線不穩，請稍後再試。": "Connection problem. Please try again later.", "每件家事最多 3 張標準照片，先刪掉一張再加。": "Up to 3 example photos per chore. Delete one first.",
+  "這個家的照片已經很多了，先刪掉一些用不到的再上傳。": "This family has many photos. Delete some you don't need first.", "這個檔案不是可以用的照片，請換一張照片。": "This file can't be used. Please choose another photo.",
+  "這張照片壓縮後還是太大，請換一張再試。": "This photo is still too big. Please try another one.", "這不是照片檔，請選一張照片。": "This isn't a photo. Please choose a photo.",
+  "這張照片打不開（格式不支援），請換一張，或先截圖再上傳。": "Can't open this photo (format not supported). Choose another, or take a screenshot and upload that.",
+  "找不到這件家事或照片，可能剛被刪除了。": "Can't find this chore or photo. It may have just been deleted.", "區域名稱請填 1 到 8 個字。": "Area name must be 1 to 8 characters.",
+  "這個區域已經有了。": "This area already exists.", "每個家最多 20 個區域，先刪掉用不到的再加。": "Up to 20 areas per family. Delete one you don't need first.",
+  "「其他」要保留，不能刪。": "\"Other\" must stay. It can't be deleted.", "找不到這個區域，可能已經被刪掉了。": "Can't find this area. It may have been deleted.",
+  "資料庫還沒設定完成，請稍後再試。": "The database isn't ready yet. Please try again later.", "這組代碼已失效，請重新加入": "This code no longer works. Please join again.",
+  /* 範本家事名稱 */
+  "洗碗": "Wash the dishes", "洗流理台": "Clean the kitchen counter", "沒用到的保鮮盒收抽屜": "Put unused food boxes in the drawer", "清冰箱過期食品": "Throw out old food in the fridge",
+  "抽油煙機濾網清洗": "Wash the range hood filter", "地板掃拖": "Sweep and mop the floor", "沙發枕頭玩具歸位": "Put sofa pillows and toys back", "清貓沙": "Clean the cat litter",
+  "書桌雜物清除": "Clear the desk", "沙發枕頭消毒": "Sanitize sofa pillows", "檯面、跳台、電視框、窗台灰塵": "Dust counters, cat tower, TV frame and windowsills",
+  "玻璃、門片紗網擦拭": "Wipe glass, doors and screens", "書包和聯絡簿檢查": "Check school bags and notebooks", "刷馬桶": "Scrub the toilet", "鏡子水垢、洗手台": "Clean the mirror and sink",
+  "濕區地板刷洗": "Scrub the shower floor", "替換浴巾": "Change the bath towels", "地板防滑保養液": "Apply anti-slip floor treatment", "折衣服檯面維持整齊": "Keep the folding table tidy",
+  "放書區維持整齊": "Keep the book area tidy", "地板推放雜物、玩具歸位": "Pick up things and toys from the floor", "小床下吸拖": "Vacuum and mop under the small bed",
+  "床墊吸塵蟎": "Vacuum the mattress for dust mites", "床頭櫃垃圾清除": "Clear trash from the bedside table", "地板清潔": "Clean the floor", "檯面灰塵擦拭": "Dust the counter",
+  "澆花": "Water the plants", "窗台細利康霉斑": "Remove mold on the windowsill silicone", "洗衣服晾衣服": "Wash and hang the laundry", "摺衣服收衣櫃": "Fold clothes and put them away",
+  "回收物管理整齊": "Keep the recycling tidy", "洗衣機集塵盒": "Clean the washing machine lint filter", "後陽臺地板沖洗": "Wash the back balcony floor", "循環扇拆洗": "Take apart and wash the fan",
+  "擦檯面灰塵、物品擺放整齊": "Dust the counter and tidy things", "檢查日用品庫存": "Check household supplies", "買菜補食材": "Buy groceries", "外套區整理": "Tidy the coat area",
+  "冷氣、暖風機濾網清洗": "Wash the air conditioner and heater filters",
+  "冰箱後面與底下": "Behind and under the fridge", "冰箱": "Fridge", "櫥櫃內雜物移出擦拭": "Empty and wipe the cabinets", "沙發底下與櫃子後面": "Under the sofa and behind cabinets",
+  "櫃子上面灰塵": "Dust on top of cabinets", "窗溝與紗窗": "Window tracks and screens", "清理客廳抽屜": "Clean out living room drawers", "排油煙機裡面": "Inside the range hood",
+  "冷氣出風口與濾網深處": "Air conditioner vents and filters", "床底下": "Under the bed", "門框與櫃門上面": "Tops of door frames and cabinet doors", "牆角天花板蜘蛛網": "Cobwebs in corners and ceiling",
+  "鞋櫃深處": "Deep inside the shoe cabinet", "窗簾拆洗": "Take down and wash curtains", "清潔劑補貨": "Restock cleaning supplies",
+  /* 範本細項、備註 */
+  "把冰箱拉出來": "Pull the fridge out", "吸掉散熱網和地上和冰箱上的灰塵": "Vacuum dust from the back grill, the floor and the top", "擦冰箱膠條": "Wipe the fridge door seals",
+  "若有黴斑用淨淨除黴凝膠": "If there is mold, use 淨淨 mold gel", "櫥櫃內雜物移出擦拭櫃體": "Take things out and wipe inside", "檢視囤積物要丟要留": "Decide what to keep or throw away",
+  "重新收納內容物": "Put things back neatly", "移開沙發跟櫥櫃": "Move the sofa and cabinets", "吸出灰塵與掉落的小東西": "Vacuum dust and small things that fell",
+  "先用靜電毛刷帶走灰塵": "Dust with a static duster first", "擦不掉的髒污用家事皂稀釋": "For dirt that stays, use diluted cleaning soap", "吸掉窗溝灰塵與沙土": "Vacuum dust and sand from window tracks",
+  "窗溝刷洗｜濃縮萬用家事皂稀釋": "Scrub window tracks | diluted all-purpose cleaning soap", "拆紗窗沖洗、擦乾裝回": "Take off screens, rinse, dry and put back",
+  "抽屜內物品移出擦拭櫃體": "Take things out of drawers and wipe inside", "重新分類、收納物品": "Sort and put things back", "關電源，拆下濾網與油杯": "Turn off power, remove filter and oil cup",
+  "濾網浸泡刷洗｜濃縮萬用家事皂": "Soak and scrub the filter | all-purpose cleaning soap", "機體內部油垢擦拭｜濃縮萬用家事皂": "Wipe grease inside | all-purpose cleaning soap",
+  "擦乾後裝回": "Dry and put back", "關電源，拆下濾網": "Turn off power, remove the filter", "濾網沖洗、陰乾": "Rinse the filter, air dry", "出風口葉片擦拭｜剋菌液": "Wipe the vent blades | sanitizer",
+  "裝回濾網": "Put the filter back", "移出床底收納物": "Take things out from under the bed", "吸地": "Vacuum", "地板擦拭｜濃縮萬用家事皂稀釋": "Wipe the floor | diluted all-purpose cleaning soap",
+  "收納物分類放回": "Sort things and put them back", "用除塵撢帶走上緣灰塵": "Dust the top edges with a duster", "擦拭｜濃縮萬用家事皂稀釋": "Wipe | diluted all-purpose cleaning soap",
+  "門把噴剋菌液": "Spray sanitizer on door handles", "長柄除塵撢掃牆角與天花板": "Use a long duster on corners and ceiling", "燈具周邊一起掃": "Dust around the lights too",
+  "掉落的灰塵吸乾淨": "Vacuum up the fallen dust", "鞋子全部拿出來": "Take all the shoes out", "吸掉沙土": "Vacuum sand and dirt", "層板擦拭｜淨淨萬用家事皂稀釋": "Wipe shelves | diluted 淨淨 cleaning soap",
+  "角落黴斑｜淨淨除黴凝膠": "Mold in corners | 淨淨 mold gel", "晾乾再放回鞋子": "Let it dry, then put shoes back",
+  "記得洗孩子的學校的餐具水壺": "Remember to wash the kids' school lunch box and water bottle", "用淨淨水垢慕斯清": "Use 淨淨 descaling mousse", "用家事清潔皂除油": "Use cleaning soap for grease",
+  "洗地機水箱按兩下家事清潔皂（已稀釋噴瓶）": "Floor washer tank: 2 sprays of cleaning soap (the diluted spray bottle)", "物品擺放整齊": "Put things neatly", "通知書不要的紙回收": "Recycle school notes you don't need",
+  "用淨淨剋菌液噴擦": "Spray and wipe with 淨淨 sanitizer", "用靜電布擦（在電視後面那包藍色的）": "Wipe with a static cloth (the blue pack behind the TV)", "刷地": "Scrub the floor",
+  "乾濕分離溝槽": "Shower screen track", "細利康發霉要用淨淨除黴凝膠": "For mold on silicone, use 淨淨 mold gel", "排鞋子（不常穿的收起來）": "Line up shoes (put away ones you don't wear often)",
+  "地板用家事清潔皂擦/拖": "Wipe/mop the floor with cleaning soap", "用淨淨除黴凝膠": "Use 淨淨 mold gel", "洗衣機擦灰塵": "Dust the washing machine", "洗集塵盒": "Wash the lint filter",
+  "用淨淨除水垢慕斯清": "Use 淨淨 descaling mousse", "用家事清潔皂洗地": "Wash the floor with cleaning soap", "衛生紙": "Toilet paper", "濕紙巾": "Wet wipes", "貓飼料": "Cat food",
+  "貓砂": "Cat litter", "木": "Wood litter", "淨淨剋菌液": "淨淨 sanitizer", "淨淨家事清潔皂": "淨淨 cleaning soap", "淨淨除水垢慕斯": "淨淨 descaling mousse", "淨淨洗衣精": "淨淨 laundry detergent",
+  "淨淨食器清潔皂": "淨淨 dish soap", "不常穿的外套洗完收起來": "Wash coats you don't wear often and put them away", "掛整齊": "Hang neatly"
+});
+(() => {
+  const n = (x) => +x, nm = (x) => trName(x);
+  const items = (k) => (x) => x + " " + (+x === 1 ? k : k + "s");
+  /* 「、」串起來的清單：盡量把相連的片段合起來對照（有些細項本身就含「、」） */
+  const trList = (s, sep) => {
+    const tail = /⋯+$/.test(s) ? s.match(/⋯+$/)[0] : ""; if (tail) s = s.slice(0, -tail.length);
+    const ps = s.split("、"), out = [];
+    for (let i = 0; i < ps.length;) {
+      let j = ps.length, hit = null;
+      for (; j > i; j--) { const k = ps.slice(i, j).join("、"); if (EN[k] !== undefined) { hit = EN[k]; break; } }
+      if (hit == null) { out.push(ps[i]); i++; } else { out.push(hit); i = j; }
+    }
+    return out.join(sep || ", ") + (tail ? "…" : "");
+  };
+  window.trList = trList;
+  const tpMeta = (s) => s.split("・").map((p) => (p.startsWith("🧴 ") ? "🧴 " + trName(p.slice(2)) : /天後開始$/.test(p) ? "Starts in " + p.replace(/\D/g, "") + " days" : EN[p] !== undefined ? EN[p] : trList(p))).join(" · ");
+  const who = (s) => s.split("、").map((p) => { let x;
+    if ((x = p.match(/^還沒人認領 (\d+)$/))) return "not claimed " + x[1];
+    if ((x = p.match(/^已完成 (\d+)$/))) return "done " + x[1];
+    if ((x = p.match(/^(.+)認領 (\d+)$/))) return nm(x[1]) + " claimed " + x[2];
+    if ((x = p.match(/^(.+) (\d+) 件$/))) return nm(x[1]) + " " + x[2];
+    return p; }).join(", ");
+  const whenT = (s) => s.replace(/^今天 /, "today ").replace(/^昨天 /, "yesterday ");
+  ENP.push(
+    [/^(\d+) 項$/, (a) => items("task")(a)],
+    [/^(\d+) 件$/, (a) => items("task")(a)],
+    [/^(\d+) 個細項$/, (a) => items("step")(a)],
+    [/^已選 (\d+) 項$/, (a) => a + " selected"],
+    [/^加入勾選的 (\d+) 項$/, (a) => "Add " + items("ticked chore")(a)],
+    [/^每 (\d+) 天$/, (a) => "Every " + a + " days"],
+    [/^🔁 (.+)$/, (a) => "🔁 " + (trCore(a) ?? a)],
+    [/^今天開始・(.+)$/, (a) => "Starts today · " + tpMeta(a)],
+    [/^・(.+)$/, (a) => " · " + tpMeta(a)],
+    [/^(\d+) 天後開始(・(.+))?$/, (a, b, c) => "Starts in " + a + " days" + (c ? " · " + tpMeta(c) : "")],
+    [/^一鍵認領今天的 (\d+) 項$/, (a) => "Claim all " + a + " for today"],
+    [/^一鍵認領這週的 (\d+) 項$/, (a) => "Claim all " + a + " for this week"],
+    [/^一鍵認領這些 (\d+) 項$/, (a) => "Claim these " + a],
+    [/^一鍵認領這區 (\d+) 項$/, (a) => "Claim all " + a + " here"],
+    [/^一鍵認領這區$/, () => "Claim all here"],
+    [/^不急，但要找時間做（(\d+)）$/, (a) => "No rush, but do it soon (" + a + ")"],
+    [/^已有人認領（(\d+)）$/, (a) => "Already claimed (" + a + ")"],
+    [/^看更早的留言（(-?\d+)）$/, (a) => "See older notes (" + a + ")"],
+    [/^今天已完成 ✓ (.+)$/, (a) => "Done today ✓ " + nm(a)],
+    [/^今天 (\d+) 項：(.+)$/, (a, b) => "Today " + items("task")(a) + ": " + who(b)],
+    [/^今天一起完成：(.+)$/, (a) => "Done together today: " + who(a)],
+    [/^本週一起完成：(.+)$/, (a) => "Done together this week: " + who(a)],
+    [/^這個月：(.+)$/, (a) => "This month: " + who(a)],
+    [/^這週一起完成了 (\d+) 件$/, (a) => "Done together this week: " + a],
+    [/^這個月(爸爸媽媽|全家)一起完成了 (\d+) 件$/, (a, b) => "This month, " + (a === "全家" ? "the family" : "Mom and Dad") + " finished " + b + " chores"],
+    [/^本月 (\d+) 件$/, (a) => "This month " + a],
+    [/^編輯或刪除「(.+)」$/, (a) => "Edit or delete \"" + nm(a) + "\""],
+    [/^選取 (.+)$/, (a) => "Select " + nm(a)],
+    [/^看標準照片 (.+) (\d+) 張$/, (a, b) => "See " + b + " example photos of " + nm(a)],
+    [/^標準照片 (\d+)$/, (a) => "Example photo " + a],
+    [/^標準照$/, () => "Photos"],
+    [/^張$/, () => ""],
+    [/^📷 標準照片（(\d+) 張）・點開看或換$/, (a) => "📷 Example photos (" + a + ") · tap to see or change"],
+    [/^🧴 備註：(.+)$/, (a) => "🧴 Note: " + nm(a)],
+    [/^換(.+)的頭像$/, (a) => "Change " + nm(a) + "'s picture"],
+    [/^派給 (.+)（我）$/, (a) => "Assign to " + nm(a) + " (me)"],
+    [/^派給 (.+)$/, (a) => "Assign to " + nm(a)],
+    [/^(.+)（我）$/, (a) => nm(a) + " (me)"],
+    [/^新增到(.+)$/, (a) => "Add to " + nm(a)],
+    [/^由(.+)來做$/, (a) => nm(a) + " will do it"],
+    [/^已經做好了，直接記在(.+)的成果$/, (a) => "Already done — count it for " + nm(a)],
+    [/^接手並記在(.+)的成果$/, (a) => "Take over and count it for " + nm(a)],
+    [/^改由(.+)來做$/, (a) => "Let " + nm(a) + " do it instead"],
+    [/^已改派給(.+)$/, (a) => "Given to " + nm(a)],
+    [/^(.+)派給我，做完記得按完成$/, (a) => nm(a) + " gave this to you. Tap Done when finished."],
+    [/^(.+)今天完成$/, (a) => nm(a) + " today"],
+    [/^(.+)目前沒有進行中的家事。$/, (a) => nm(a) + " has nothing in progress."],
+    [/^(.+)的$/, (a) => nm(a) + "'s"],
+    [/^(.+)完成・(.+)$/, (a, b) => nm(a) + " finished · " + whenT(b)],
+    [/^(.+)派給(.+)$/, (a, b) => nm(a) + " gave it to " + nm(b)],
+    [/^(.+)認領中$/, (a) => nm(a) + " is on it"],
+    [/^謝謝你完成「(.+)」！$/, (a) => "Thanks for doing \"" + nm(a) + "\"!"],
+    [/^謝謝(.+)$/, (a) => "Thank " + nm(a)],
+    [/^邀請(.+)加入$/, (a) => "Invite " + nm(a)],
+    [/^已改名為「(.+)」$/, (a) => "Renamed to \"" + a + "\""],
+    [/^確定刪除區域「(.+)」嗎？$/, (a) => "Delete the area \"" + nm(a) + "\"?"],
+    [/^這區的 (\d+) 項家事會移到「其他」。$/, (a) => "Its " + items("chore")(a) + " will move to \"Other\"."],
+    [/^已刪除區域「(.+)」(，(\d+) 項家事移到「其他」)?$/, (a, b, c) => "Deleted area \"" + nm(a) + "\"" + (c ? ". " + items("chore")(c) + " moved to \"Other\"" : "")],
+    [/^已新增區域「(.+)」$/, (a) => "Added area \"" + a + "\""],
+    [/^確定移除「(.+)」嗎？$/, (a) => "Remove \"" + nm(a) + "\"?"],
+    [/^他認領中的 (\d+) 項家事會放回待認領。$/, (a) => "Their " + items("claimed chore")(a) + " will go back to To claim."],
+    [/^已新增成員「(.+)」$/, (a) => "Added \"" + a + "\""],
+    [/^已移除「(.+)」$/, (a) => "Removed \"" + nm(a) + "\""],
+    [/^已切換為(.+)$/, (a) => "Now using as " + nm(a)],
+    [/^確定刪除『(.+)』嗎？$/, (a) => "Delete \"" + nm(a) + "\"?"],
+    [/^(.*)已經有『(.+)』了。?$/, (a, b) => "\"" + nm(b) + "\" is already there" + (a ? " (" + nm(a) + ")" : "")],
+    [/^已加入「(.+)」$/, (a) => "Added \"" + nm(a) + "\""],
+    [/^已加入 (\d+) 項(（(\d+) 項已經有了，跳過）)?$/, (a, b, c) => "Added " + items("chore")(a) + (c ? " (" + c + " already there, skipped)" : "")],
+    [/^已加入(.+)$/, (a) => "Added to " + nm(a)],
+    [/^已認領 (\d+) 項(，今晚加油！)?$/, (a, b) => "Claimed " + items("chore")(a) + (b ? ". You got this!" : "")],
+    [/^已派給(.+) (\d+) 項$/, (a, b) => "Gave " + items("chore")(b) + " to " + nm(a)],
+    [/^(\d+) 項已經有人認領了，跳過$/, (a) => a + " already claimed, skipped"],
+    [/^完成 (\d+) 項，辛苦了！$/, (a) => "Finished " + items("chore")(a) + ". Great job!"],
+    [/^有 (\d+) 項另一半已經認領了$/, (a) => a + " already claimed by someone else"],
+    [/^剩下 (\d+) 項沒認領到。(.*)$/, (a, b) => a + " not claimed. " + (trCore(b) ?? b)],
+    [/^(\d+)\/(\d+) 到期$/, (a, b) => "Due " + a + "/" + b],
+    [/^(.+)：(https?:\/\/\S+)$/, (a, b) => ({ "點這個連結就能直接加入": "Tap this link to join", "1. 打開任務板": "1. Open the board" }[a] || nm(a)) + ": " + b],
+    [/^我們家的家事合作任務板 🏠$/, () => "Our family chore board 🏠"],
+    [/^家事不是為了追求公平，而是互相 cover。家事都寫在任務板上，看到能做的就自己認領，做完打勾就好，不用再等誰交代。$/, () => "Chores aren't about being fair — we cover for each other. Everything is on the board. If you see something you can do, claim it and tick it when done. No need to wait to be asked."],
+    [/^連結打不開的話，也可以自己輸入代碼：$/, () => "If the link doesn't open, you can type the code:"],
+    [/^2\. 按「另一半已經建立了，用代碼加入」$/, () => "2. Tap \"My family already made one — join with a code\""],
+    [/^3\. 輸入家庭代碼：(.+)$/, (a) => "3. Enter the family code: " + a],
+    [/^4\. 選「(.+)」，就能看到我們家的任務板$/, (a) => "4. Choose \"" + nm(a) + "\" to see our board"],
+    [/^建議用 Safari 或 Chrome 打開，再「加入主畫面」，以後點圖示就能直接進來。$/, () => "Open it in Safari or Chrome and \"Add to Home Screen\" — then just tap the icon next time."],
+    [/^🧽 淨淨團購 (.+)$/, (a) => "🧽 淨淨 group buy " + a],
+    [/^淨淨團購 (.+) →$/, (a) => "淨淨 group buy " + a + " →"],
+    [/^團購期間 (.+)。$/, (a) => "Group buy: " + a + "."],
+    [/^(.+?)((認領了 \d+ 項)?(、)?(完成了 \d+ 項)?)(；.+)?$/, (a, b, c, d, e, f) => {
+      if (!b) return null;
+      const one = (s) => { const x = s.match(/^(.+?)(?:認領了 (\d+) 項)?(?:、)?(?:完成了 (\d+) 項)?$/); return nm(x[1]) + [x[2] ? " claimed " + x[2] : "", x[3] ? " finished " + x[3] : ""].filter(Boolean).join(" and "); };
+      return (a + b + (f || "")).split("；").map(one).join("; ");
+    }],
+    [/^(.+) (\d+)$/, (a, b) => (EN[a] !== undefined || !/[\u3400-\u9fff]/.test(a) || true ? nm(a) + " " + b : null)],
+    [/^.+・.+$/, (s) => s.split("・").map((p) => (EN[p] !== undefined ? EN[p] : trName(p))).join(" · ")],
+    [/^.+、.+$/, (s) => { const o = trList(s); return /[\u3400-\u9fff]/.test(o) && o === s ? null : o; }]
+  );
+})();
+
+const CJK = /[\u3400-\u9fff\uff08\uff09\u3001\u3002\uff0c\uff1a\uff1f\uff01\u300c\u300d]/;
+const trMiss = new Set();
+const trName = (x) => (x == null ? "" : EN[x] !== undefined ? EN[x] : x);
+function trCore(c) {
+  if (EN[c] !== undefined) return EN[c];
+  for (const [re, f] of ENP) {
+    const x = c.match(re);
+    if (x) { const r = typeof f === "function" ? f(...(x.length > 1 ? x.slice(1) : [x[0]])) : f.replace(/\$(\d)/g, (_, i) => trName(x[+i])); if (r != null) return r; }
+  }
+  if (c.includes("\n")) { const ps = c.split("\n"); if (ps.length > 1) return ps.map((q) => (q.trim() ? tr(q) : q)).join("\n"); }
+  return null;
+}
+function tr(s) {
+  if (LANG !== "en" || s == null) return s;
+  s = String(s); if (!CJK.test(s)) return s;
+  const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/), out = trCore(m[2]);
+  if (out == null) { trMiss.add(m[2]); return s; }
+  return m[1] + out + m[3];
+}
+if (LANG === "en") {
+  document.documentElement.lang = "en";
+  const done = new WeakMap(), SKIP = "script,style,textarea,[data-raw]";
+  const ATTRS = ["placeholder", "aria-label", "title", "alt"];
+  const tText = (n) => {
+    const v = n.nodeValue; if (!v || done.get(n) === v || !CJK.test(v)) return;
+    const p = n.parentElement; if (!p || p.closest(SKIP)) return;
+    if (p.tagName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.textContent);
+    const o = tr(v); done.set(n, o); if (o !== v) n.nodeValue = o;
+  };
+  const tEl = (el) => {
+    if (el.closest(SKIP)) return;
+    ATTRS.forEach((a) => { const v = el.getAttribute(a); if (v && CJK.test(v)) { const o = tr(v); if (o !== v) el.setAttribute(a, o); } });
+  };
+  const tTree = (root) => {
+    if (root.nodeType === 3) return tText(root);
+    if (root.nodeType !== 1) return;
+    if (root.closest && root.closest(SKIP)) return;
+    tEl(root);
+    root.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(tEl);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) tText(n);
+  };
+  tTree(document.body); document.title = tr(document.title);
+  new MutationObserver((ms) => ms.forEach((m) => {
+    if (m.type === "characterData") tText(m.target);
+    else if (m.type === "attributes") tEl(m.target);
+    else m.addedNodes.forEach(tTree);
+  })).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  const c0 = window.confirm.bind(window), p0 = window.prompt.bind(window);
+  window.confirm = (msg) => c0(tr(msg));
+  window.prompt = (msg, d) => p0(tr(msg), d);
+}
+</script>
+<script src="config.js?v=20261231-2320"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1971,7 +2390,7 @@ function render() {
   $("monthMsg").innerHTML = dM.all ? "這個家的好日子，<br>是我們一起撐起來的。謝謝彼此 💛" : "這個月才剛開始，<br>一件一件，我們一起把家照顧好 🌱";
   $("doneList").innerHTML = done.length ? done.slice(0, 30).map(taskHtml).join("") : '<div class="empty">完成的家事會出現在這裡。</div>';
   $("thankList").innerHTML = data.thanks.length ? data.thanks.slice(0, thanksAll ? undefined : 10).map((h) =>
-    '<div class="msg">' + avImg(h.from_role) + "<div><p>" + esc(h.message) + "</p><small>" +
+    '<div class="msg">' + avImg(h.from_role) + "<div><p data-raw>" + esc(h.message) + "</p><small>" +
     esc(mName(h.from_role)) + " → " + esc(mName(h.to_role)) + (h.task_title ? "・" + esc(h.task_title) : "") + "・" + esc(when(h.created_at)) + "</small></div></div>").join("")
     : '<div class="empty">還沒有留言。看到對方做的家事，寫一句謝謝吧。</div>';
   const older = data.thanks.length - 10;
@@ -2180,7 +2599,7 @@ $("vBoard").addEventListener("click", (e) => {
   else if (d.take) act("chores_takeover", { p_role: me.role, p_id: d.take }, "你接手了，謝謝你 cover");
   else if (d.edit) openEdit(d.edit);
   else if (d.del) askDelete(d.del);
-  else if (d.thank) { if (d.thankwho) thankTo = d.thankwho; renderMe(); showSec("done"); $("thankMsg").value = "謝謝你完成「" + d.thank + "」！"; $("thankMsg").dataset.task = d.thank; $("thankMsg").focus(); }
+  else if (d.thank) { if (d.thankwho) thankTo = d.thankwho; renderMe(); showSec("done"); $("thankMsg").value = tr("謝謝你完成「" + d.thank + "」！"); $("thankMsg").dataset.task = d.thank; $("thankMsg").focus(); }
 });
 $("vBoard").addEventListener("change", (e) => {
   const c = e.target; if (!c.dataset.step) return;
