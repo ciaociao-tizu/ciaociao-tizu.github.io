@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261231-2330">
+<meta name="site-version" content="20261231-2355">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261231-2330";
+  var V = "20261231-2355";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-2330">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-2355">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-2330">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-2355">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-2330">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261231-2330">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261231-2330">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261231-2330">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-2355">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261231-2355">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261231-2355">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261231-2355">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -129,6 +129,15 @@ footer.foot { text-align: center; color: var(--mute); font-size: 0.8rem; padding
 .lp { background: var(--skin); padding-bottom: 3rem; }
 .lp-hero { position: relative; }
 html[lang="en"] .lp-h2 { white-space: normal; font-size: clamp(1.35rem, 6.4vw, 2rem); }
+.push-intro { margin: 0 0 0.8rem; color: var(--ink-soft); font-size: 0.9rem; }
+.push-ios { background: var(--skin-2); border-radius: 1rem; padding: 0.8rem 0.9rem; margin-bottom: 0.8rem; font-size: 0.88rem; }
+.push-ios ol { margin: 0.4rem 0 0.3rem; padding-left: 1.2rem; color: var(--ink-soft); }
+.push-sw { display: flex; gap: 0.7rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: 0.7rem 0.85rem; margin-bottom: 0.5rem; cursor: pointer; }
+.push-sw input { width: 1.3rem; height: 1.3rem; accent-color: var(--rose-deep); flex: none; }
+.push-sw b { display: block; font-size: 0.95rem; }
+.push-sw small { color: var(--mute); font-size: 0.8rem; }
+.push-note { margin: 0.5rem 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+.push-note:empty { display: none; }
 .lang-btn { position: absolute; top: calc(0.8rem + env(safe-area-inset-top)); right: 0.9rem; z-index: 2; border: 1.5px solid rgba(255, 247, 236, 0.7); background: rgba(255, 247, 236, 0.15); color: #FFF7EC; border-radius: 999px; padding: 0.35rem 0.85rem; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; cursor: pointer; }
 .langrow { display: flex; gap: 0.3rem; padding: 0.25rem; border-radius: 999px; background: var(--skin); }
 .langrow .rs { flex: 1; justify-content: center; padding: 0.55rem 0.8rem; color: var(--ink-soft); }
@@ -499,7 +508,7 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <div class="togrow" id="togWeek"></div>
         <p class="togmsg" id="togMsg"></p>
       </div>
-      <div class="h3row"><h3>感謝留言板</h3></div>
+      <div class="h3row" id="thanksBoard"><h3>感謝留言板</h3></div>
       <div class="card">
         <div class="who-to"><span id="thankTo">寫給</span><div class="who-chips" id="thankToSel"></div></div>
         <label class="field" style="margin-top:0.4rem"><textarea class="input" id="thankMsg" maxlength="200" placeholder="謝謝你今天洗碗，我可以早點陪孩子睡覺。"></textarea></label>
@@ -604,6 +613,22 @@ textarea.input { min-height: 5rem; resize: vertical; }
         <div class="card">
           <p class="kicker">語言</p>
           <div class="langrow" data-raw role="group" aria-label="Language"><button class="rs" data-lang="zh">中文</button><button class="rs" data-lang="en">English</button></div>
+        </div>
+        <div class="card hide" id="pushCard">
+          <p class="kicker">通知</p>
+          <p class="push-intro">有人派家事給你、或感謝留言板有新留言時，這支手機會跳通知。</p>
+          <div id="pushIos" class="push-ios hide">
+            <b>iPhone 要先加入主畫面</b>
+            <ol><li>用 Safari 打開任務板</li><li>按下方分享按鈕 → 「加入主畫面」</li><li>從桌面的「家事合作版」圖示打開，再回到這裡按「開啟通知」</li></ol>
+            <button class="linkbtn" id="pushIosGo">看圖解步驟</button>
+          </div>
+          <button class="btn full" id="pushOn">🔔 開啟通知</button>
+          <div id="pushPrefs" class="hide">
+            <label class="push-sw"><input type="checkbox" id="pushAssign"><span><b>指派通知</b><small>有人派家事給我</small></span></label>
+            <label class="push-sw"><input type="checkbox" id="pushThanks"><span><b>留言通知</b><small>感謝留言板有新留言（自己留的不會通知）</small></span></label>
+            <button class="linkbtn" id="pushOff">關閉這支手機的通知</button>
+          </div>
+          <p class="push-note" id="pushNote"></p>
         </div>
         <div class="card hide" id="memCard">
           <p class="kicker">家庭成員</p>
@@ -1429,6 +1454,21 @@ Object.assign(EN, {
   "刪區域，家事不會不見": "Deleting an area won't lose chores", "刪除一個區域時，裡面的家事會自動移到「其他」，不會被刪掉，放心整理。": "When you delete an area, its chores move to \"Other\". Nothing is deleted, so don't worry.",
   "開始分工": "Share the work", "卡片點「處理」就能認領、指派給誰，或直接按我已完成。": "Tap \"Actions\" on a card to claim it, assign it to someone, or mark it done.",
   "好，開始整理": "OK, let's start",
+  "備註": "Note", "通知": "Notifications", "有人派家事給你、或感謝留言板有新留言時，這支手機會跳通知。": "Get a notification on this phone when someone assigns you a chore or leaves a thank-you note.",
+  "iPhone 要先加入主畫面": "On iPhone, add it to your Home Screen first", "用 Safari 打開任務板": "Open the board in Safari",
+  "按下方分享按鈕 → 「加入主畫面」": "Tap the Share button → \"Add to Home Screen\"",
+  "從桌面的「家事合作版」圖示打開，再回到這裡按「開啟通知」": "Open it from the \"家事合作版\" icon, then come back here and tap \"Turn on notifications\"",
+  "看圖解步驟": "See the steps with pictures", "🔔 開啟通知": "🔔 Turn on notifications", "指派通知": "Chore assigned", "有人派家事給我": "When someone gives me a chore",
+  "留言通知": "Thank-you notes", "感謝留言板有新留言（自己留的不會通知）": "When there's a new note (not my own)", "關閉這支手機的通知": "Turn off notifications on this phone",
+  "這個瀏覽器不支援通知，請用 Chrome 或 Safari 打開。": "This browser can't show notifications. Please use Chrome or Safari.",
+  "通知被這支手機擋住了：請到手機的設定（或瀏覽器網站設定）允許通知，再回來按一次。": "Notifications are blocked on this phone. Allow them in your phone (or browser site) settings, then tap again.",
+  "這支手機已開啟通知。": "Notifications are on for this phone.", "要先在 Supabase 執行「資料庫更新 9」": "The database needs update 9 first",
+  "iPhone 要先加入主畫面，從桌面圖示打開才能開通知": "On iPhone, add it to your Home Screen and open it from the icon first",
+  "沒有允許通知，之後想開再按一次就好": "Notifications not allowed. Tap again anytime to turn them on.", "通知開好了 🔔": "Notifications are on 🔔",
+  "通知沒開成功，請稍後再試": "Couldn't turn on notifications. Please try again later.", "這支手機的通知關掉了": "Notifications are off on this phone",
+  "指派通知開了": "Chore notifications on", "指派通知關了": "Chore notifications off", "留言通知開了": "Note notifications on", "留言通知關了": "Note notifications off",
+  "謝謝你今天洗碗，我可以早點陪孩子睡覺。": "Thanks for washing the dishes today!", "例：用淨淨萬用家事皂稀釋擦，再用超細纖維布擦乾": "e.g. Wipe with diluted 淨淨 soap, then dry with a microfiber cloth",
+  "收碗盤\n洗碗\n擦流理台": "Clear the dishes\nWash the dishes\nWipe the counter",
   /* 感謝 */
   "先寫一句話吧": "Write a short message first", "感謝送出了 💛": "Thanks sent 💛",
   /* 錯誤 */
@@ -1634,7 +1674,7 @@ if (LANG === "en") {
     const o = tr(v); done.set(n, o); if (o !== v) n.nodeValue = o;
   };
   const tEl = (el) => {
-    if (el.closest(SKIP)) return;
+    if (el.closest("[data-raw]")) return;
     ATTRS.forEach((a) => { const v = el.getAttribute(a); if (v && CJK.test(v)) { const o = tr(v); if (o !== v) el.setAttribute(a, o); } });
   };
   const tTree = (root) => {
@@ -1656,7 +1696,7 @@ if (LANG === "en") {
   window.prompt = (msg, d) => p0(tr(msg), d);
 }
 </script>
-<script src="config.js?v=20261231-2330"></script>
+<script src="config.js?v=20261231-2355"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -2205,7 +2245,8 @@ async function refresh(quiet) {
     render(); renderMe(); if (tmId && !$("tm").classList.contains("hide")) tmRender();
     loadPhotos(); loadAvatars(); loadAreaIcons();
     if (firstRun) { firstRun = false; if (!data.tasks.length && !store.get("chores.tplApplied." + me.code, false)) applyTemplate(); }
-    if (!busy && !guideChecked) { guideChecked = true; if (!store.get("chores.guideSeen", false)) openGuide(); }
+    if (!busy && !guideChecked) { guideChecked = true; if (!store.get("chores.guideSeen", false) && !pushHash) openGuide(); }
+    pushInit(); if (pushHash) { const h = pushHash; pushHash = ""; goHash(h); }
   } catch (err) {
     if (!me || me.code !== code) return;
     if (err.message === "bad_code") { store.del("chores.me"); me = null; toast("這組代碼已失效，請重新加入"); go("home"); return; }
@@ -2860,11 +2901,12 @@ $("thankSend").addEventListener("click", () => {
 $("sCopy").addEventListener("click", () => copy(prettyCode(me.code), "代碼已複製"));
 $("sInvite").addEventListener("click", () => copy(inviteText(me.code, me.role), "邀請內文已複製，貼給另一半吧"));
 $("sRoles").addEventListener("click", (e) => { const b = e.target.closest("[data-srole]"); if (!b) return;
-  me.role = b.dataset.srole; store.set("chores.me", me); renderMe(); render(); toast("已切換為" + mName(me.role));
+  me.role = b.dataset.srole; store.set("chores.me", me); renderMe(); render(); toast("已切換為" + mName(me.role)); pushSync(true);
 });
 $("leave").addEventListener("click", (e) => {
   const el = e.currentTarget;
   if (!el.classList.contains("warn")) { el.classList.add("warn"); el.textContent = "確定離開？請先保存好代碼，再按一次"; return; }
+  pushLeave(me.code);
   store.del("chores.me"); me = null; go("home"); toast("這支手機已離開，代碼還在的話隨時可以再加入");
 });
 
@@ -3243,6 +3285,97 @@ async function applyTemplate() {
   } catch (err) { store.del("chores.tplApplied." + code); toast(errText(err)); }
   busy = false; await refresh();
 }
+
+/* ── 推播通知：設定裡自己開（opt-in）。指派通知、留言通知可以分開關。
+   iPhone 要加入主畫面、從桌面圖示打開才能開通知；Android 直接允許就好。 ── */
+const VAPID_PUB = "BL2Z4d1vzAFIrS-G-xXlAPtdRzJNiEvv8pXn8i9zKsCfXyFegQP_EKQbfK7myPBYkCq98KyJtZADS1iltS0aFiA";
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const pushCan = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+let pushSub = null, pushInited = false, pushBusy = false;
+let pushHash = /^#(thanks|mine)$/.test(location.hash) ? location.hash : "";
+if (pushHash) history.replaceState(null, "", location.pathname + location.search);
+const pushPrefs = () => Object.assign({ assign: true, thanks: true }, store.get("chores.push.prefs", {}));
+const b64u8 = (s) => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); };
+function goHash(h) {
+  if (!me) return;
+  if (h === "#thanks") { showSec("done"); setTimeout(() => { const el = $("thanksBoard"); if (el) el.scrollIntoView({ block: "start" }); }, 60); }
+  else { showSec("board"); window.scrollTo(0, 0); }
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "chores-go") goHash(e.data.hash); });
+function pushUi() {
+  const ready = !!(data && data.push_ready) && REMOTE;
+  $("pushCard").classList.toggle("hide", !ready);
+  if (!ready) return;
+  const iosNeedsHome = isIOS && !isStandalone(), on = !!pushSub;
+  $("pushIos").classList.toggle("hide", !iosNeedsHome || on);
+  $("pushOn").classList.toggle("hide", on);
+  $("pushPrefs").classList.toggle("hide", !on);
+  const pr = pushPrefs(); $("pushAssign").checked = pr.assign; $("pushThanks").checked = pr.thanks;
+  let note = "";
+  if (!on && !iosNeedsHome && !pushCan()) note = "這個瀏覽器不支援通知，請用 Chrome 或 Safari 打開。";
+  else if (!on && pushCan() && Notification.permission === "denied") note = "通知被這支手機擋住了：請到手機的設定（或瀏覽器網站設定）允許通知，再回來按一次。";
+  else if (on) note = "這支手機已開啟通知。";
+  $("pushNote").textContent = note;
+}
+async function pushInit() {
+  if (pushInited || !me || !REMOTE || !(data && data.push_ready)) { pushUi(); return; }
+  pushInited = true;
+  try {
+    if (pushCan() && Notification.permission === "granted") {
+      const reg = await navigator.serviceWorker.getRegistration("./");
+      pushSub = reg ? await reg.pushManager.getSubscription() : null;
+      if (pushSub) await pushSync(false);
+    }
+  } catch (e) {}
+  pushUi();
+}
+async function pushSync(loud) {
+  if (!pushSub || !me) return;
+  const j = pushSub.toJSON(), pr = pushPrefs();
+  try {
+    await api("chores_push_sub", { p_code: me.code, p_role: me.role, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_lang: LANG, p_assign: pr.assign, p_thanks: pr.thanks });
+    return true;
+  } catch (err) { if (loud) toast(/Could not find the function/.test(err.message) ? "要先在 Supabase 執行「資料庫更新 9」" : ERR[err.message] || errText(err), 3200); return false; }
+}
+async function pushEnable() {
+  if (pushBusy) return;
+  if (isIOS && !isStandalone()) { $("pushIos").classList.remove("hide"); toast("iPhone 要先加入主畫面，從桌面圖示打開才能開通知", 3200); return; }
+  if (!pushCan()) { pushUi(); return; }
+  pushBusy = true;
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { pushUi(); toast("沒有允許通知，之後想開再按一次就好", 3000); return; }
+    const reg = await navigator.serviceWorker.register("sw.js", { scope: "./" });
+    await navigator.serviceWorker.ready;
+    pushSub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u8(VAPID_PUB) }));
+    if (await pushSync(true)) toast("通知開好了 🔔");
+    else { try { await pushSub.unsubscribe(); } catch (e) {} pushSub = null; }
+  } catch (err) { toast("通知沒開成功，請稍後再試", 3000); pushSub = null; }
+  finally { pushBusy = false; pushUi(); }
+}
+async function pushDisable() {
+  if (!pushSub || pushBusy) return;
+  pushBusy = true;
+  const ep = pushSub.endpoint;
+  try { await pushSub.unsubscribe(); } catch (e) {}
+  pushSub = null;
+  try { await api("chores_push_unsub", { p_code: me.code, p_endpoint: ep }); } catch (e) {}
+  pushBusy = false; pushUi(); toast("這支手機的通知關掉了");
+}
+function pushLeave(code) {
+  if (!pushSub) return;
+  const ep = pushSub.endpoint, s = pushSub; pushSub = null; pushInited = false;
+  try { s.unsubscribe(); } catch (e) {}
+  api("chores_push_unsub", { p_code: code, p_endpoint: ep }).catch(() => {});
+}
+$("pushOn").addEventListener("click", pushEnable);
+$("pushOff").addEventListener("click", pushDisable);
+$("pushIosGo").addEventListener("click", () => $("sPin").click());
+["pushAssign", "pushThanks"].forEach((id) => $(id).addEventListener("change", async () => {
+  store.set("chores.push.prefs", { assign: $("pushAssign").checked, thanks: $("pushThanks").checked });
+  if (await pushSync(true)) toast(id === "pushAssign" ? ($("pushAssign").checked ? "指派通知開了" : "指派通知關了") : ($("pushThanks").checked ? "留言通知開了" : "留言通知關了"));
+}));
 /* 功能說明：這支手機第一次看到任務板時自動跳一次，之後從設定再看 */
 function openGuide() { $("guide").classList.remove("hide"); }
 function closeGuide() { $("guide").classList.add("hide"); store.set("chores.guideSeen", true); if (me) store.set("chores.tplNote." + me.code, true); }
