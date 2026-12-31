@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="site-version" content="20261230-2330">
+<meta name="site-version" content="20261231-1140">
 <script>
 /* 版本檢查：手機或 App 內瀏覽器吃到舊快取時，自動換成最新版（每次更新網站都會改版本號） */
 (function () {
-  var V = "20261230-2330";
+  var V = "20261231-1140";
   try { if (sessionStorage.getItem("sv-ok") === V) return; } catch (e) {}
   if (!window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,20 +26,20 @@
 <meta property="og:title" content="家事合作任務板">
 <meta property="og:description" content="家事不是為了追求公平，而是互相 cover。爸媽一起看、一起認領、互相感謝的家事任務板。">
 <meta property="og:url" content="https://ciaociao-tizu.github.io/chores/">
-<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2330">
+<meta property="og:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-1140">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="家事合作版圖示：媽媽和爸爸的麻糬頭像">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261230-2330">
+<meta name="twitter:image" content="https://ciaociao-tizu.github.io/chores/chores-icon-512.png?v=20261231-1140">
 <meta name="theme-color" content="#8A6A58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="家事合作版">
 <meta name="application-name" content="家事合作版">
-<link rel="manifest" href="manifest.webmanifest?v=20261230-2330">
-<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261230-2330">
-<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261230-2330">
-<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261230-2330">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-1140">
+<link rel="icon" type="image/png" sizes="32x32" href="chores-icon-32.png?v=20261231-1140">
+<link rel="icon" type="image/png" sizes="192x192" href="chores-icon-192.png?v=20261231-1140">
+<link rel="apple-touch-icon" sizes="180x180" href="chores-icon-180.png?v=20261231-1140">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -719,6 +719,16 @@ textarea.input { min-height: 5rem; resize: vertical; }
   </div>
 </div>
 
+<div id="tm" class="hide" role="dialog" aria-modal="true" aria-label="處理家事">
+  <div class="tm-bg" data-tmclose></div>
+  <div class="tm-box">
+    <div class="tm-grip"></div>
+    <div class="tm-head"><div><h3 id="tmTitle"></h3><p id="tmState"></p></div><button class="ph-x" data-tmclose aria-label="關閉">✕</button></div>
+    <div class="tm-main" id="tmMain"></div>
+    <div class="tm-sub" id="tmSub"></div>
+  </div>
+</div>
+
 <div id="rs" class="hide" role="dialog" aria-modal="true" aria-label="推薦補貨組合">
   <div class="ph-bg" data-rsclose></div>
   <div class="ph-box">
@@ -883,7 +893,29 @@ h1, h2, h3 { font-weight: 900; }
 .sprow img { width: 2.6rem; height: 2.6rem; object-fit: cover; border-radius: 0.6rem; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(52, 35, 31, 0.15); background: var(--skin-2); flex: none; }
 .sprow b { color: var(--rose-deep); }
 .spadd { display: inline-block; align-self: flex-start; width: auto; margin: 0.45rem 0 0; border: 1px dashed #D9B9B0; background: transparent; color: var(--mute); border-radius: 999px; padding: 0.2rem 0.65rem; font: inherit; font-size: 0.76rem; cursor: pointer; }
-#ph, #rs, #am { position: fixed; inset: 0; z-index: 60; }
+#ph, #rs, #am, #tm { position: fixed; inset: 0; z-index: 60; }
+.tm-bg { position: absolute; inset: 0; background: rgba(32, 20, 17, 0.45); }
+.tm-box { position: absolute; left: 0; right: 0; bottom: 0; max-height: 85%; overflow: auto; background: var(--cream); border-radius: 1.6rem 1.6rem 0 0; padding: 0.5rem 1rem calc(1rem + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25); animation: tmUp 0.18s ease-out; }
+@keyframes tmUp { from { transform: translateY(30%); opacity: 0.6; } to { transform: none; opacity: 1; } }
+.tm-box { max-width: 34rem; margin: 0 auto; }
+.tm-grip { width: 2.6rem; height: 0.3rem; border-radius: 999px; background: #E2CFC8; margin: 0.2rem auto 0.6rem; }
+.tm-head { display: flex; align-items: flex-start; gap: 0.6rem; }
+.tm-head > div { flex: 1; min-width: 0; }
+.tm-head h3 { margin: 0; font-size: 1.15rem; }
+.tm-head p { margin: 0.2rem 0 0; color: var(--mute); font-size: 0.85rem; }
+.tm-main { display: grid; gap: 0.5rem; margin-top: 0.8rem; }
+.tm-opt { display: flex; align-items: center; gap: 0.7rem; width: 100%; text-align: left; border: 0; background: #fff; border-radius: 1.1rem; padding: 0.85rem 1rem; font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--ink); cursor: pointer; box-shadow: 0 2px 8px rgba(52, 35, 31, 0.06); }
+.tm-opt .ico { font-size: 1.3rem; width: 1.6rem; text-align: center; }
+.tm-opt small { display: block; font-weight: 400; color: var(--mute); font-size: 0.78rem; }
+.tm-opt.pri { background: var(--rose-deep); color: #fff; }
+.tm-opt.pri small { color: rgba(255, 255, 255, 0.8); }
+.tm-main .pk-who { padding: 0.2rem 0.2rem 0.4rem; }
+.tm-sub { display: grid; grid-template-columns: 2fr 1fr; gap: 0.4rem; margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.tm-sub button { border: 1px solid var(--line); background: transparent; border-radius: 0.9rem; padding: 0.55rem 0.2rem; font: inherit; font-size: 0.85rem; color: var(--ink-soft); cursor: pointer; }
+.tm-sub button.del { color: #B23B44; border-color: #EBC3C3; }
+.task .acts-row { display: flex; gap: 0.35rem; }
+.task .acts-row .btn { flex: 1; }
+.task .acts-row .dots { flex: none; width: 2.6rem; padding-left: 0; padding-right: 0; font-weight: 900; }
 .who.hide { display: none !important; }
 .mem-list { display: grid; gap: 0.5rem; }
 .mem-row { display: flex; align-items: center; gap: 0.6rem; background: #fff; border: 1px solid var(--line); border-radius: 1.1rem; padding: 0.5rem 0.6rem; }
@@ -1137,7 +1169,7 @@ img.mochi.big, .duo img.mochi { width: 4.6rem; height: 4.6rem; }
 
 
 
-<script src="config.js?v=20261230-2330"></script>
+<script src="config.js?v=20261231-1140"></script>
 <script>
 {
 const AREAS = ["廚房", "浴室", "臥室", "客廳", "玄關", "後陽臺", "洗衣", "孩子", "採買補貨", "其他"];
@@ -1662,7 +1694,7 @@ async function refresh(quiet) {
     data = got; syncedCode = code;
     if (news) setTimeout(() => toast(news, 3000), $("toast").classList.contains("on") ? 2600 : 0);
     lastSync = Date.now(); $("syncLabel").textContent = REMOTE ? "已同步" : "";
-    render(); renderMe();
+    render(); renderMe(); if (tmId && !$("tm").classList.contains("hide")) tmRender();
     loadPhotos(); loadAvatars();
     if (firstRun) { firstRun = false; if (!data.tasks.length && !store.get("chores.tplApplied." + me.code, false)) applyTemplate(); }
   } catch (err) {
@@ -1713,25 +1745,22 @@ function taskHtml(t) {
   const by = t.assigned_by && t.assigned_by !== t.claimed_by ? t.assigned_by : null;
   let state = "", acts = "";
   if (t.status === "open") {
-    acts = '<button class="btn small" data-claim="' + esc(t.id) + '">🙋 我來認領</button>' +
-      '<div class="acts2">' + (membersReady() ? '<button class="btn small ghost" data-assign1="' + esc(t.id) + '">👉 指派</button>' : "") +
-      '<button class="btn small ghost" data-done1="' + esc(t.id) + '"' + (membersReady() ? "" : ' style="grid-column:1/-1"') + ">✅ 我已完成</button></div>" +
-      (assignOpen === t.id ? '<div class="pk-who">' + whoChips(t.id) + "</div>" : "");
+    acts = '<button class="btn small" data-menu="' + esc(t.id) + '">處理 ⋯</button>';
   } else if (t.status === "claimed" && mine) {
     state = '<div class="state">' + av(me.role) + (by ? esc(mName(by)) + "派給我，做完記得按完成" : "我認領了，做完記得按完成") + "</div>";
-    acts = '<button class="btn small" data-done="' + esc(t.id) + '">我完成了</button><button class="btn small ghost" data-release="' + esc(t.id) + '">放回待認領</button>';
+    acts = '<div class="acts-row"><button class="btn small" data-done="' + esc(t.id) + '">✅ 我完成了</button><button class="btn small ghost dots" data-menu="' + esc(t.id) + '" aria-label="更多操作">⋯</button></div>';
   } else if (t.status === "claimed") {
     state = '<div class="state">' + av(t.claimed_by) + (by ? esc(mName(by)) + "派給" + esc(mName(t.claimed_by)) : esc(mName(t.claimed_by)) + "認領中") + "</div>";
-    acts = '<button class="btn small ghost" data-take="' + esc(t.id) + '">我來接手</button>';
+    acts = '<button class="btn small ghost" data-menu="' + esc(t.id) + '">處理 ⋯</button>';
   } else {
     state = '<div class="state">' + av(t.done_by) + esc(mName(t.done_by)) + "完成・" + esc(when(t.done_at)) + "</div>";
     if (t.done_by !== me.role) acts = '<button class="btn small ghost" data-thank="' + esc(t.title) + '" data-thankwho="' + esc(t.done_by || "") + '">謝謝' + esc(mName(t.done_by)) + "</button>";
   }
   const open = t.status === "open", on = open && picked.has(t.id);
-  const tools = t.status !== "done" ? '<span class="tools"><button class="tb" data-edit="' + esc(t.id) + '">編輯</button><button class="tb del" data-del="' + esc(t.id) + '">刪除</button></span>' : "";
+  const tools = ""; /* 編輯、標準照、刪除都收進「處理」選單，卡片保持乾淨 */
   return '<article class="task st-' + t.status + (t.status === "claimed" && mine ? " mine" : "") + (on ? " sel" : "") + '"' + (open ? ' data-sel="' + esc(t.id) + '"' : "") + ">" +
     (open ? '<div class="t1"><input type="checkbox" class="pk" aria-label="選取 ' + esc(t.title) + '"' + (on ? " checked" : "") + ">" + tools + "</div><h3>" + esc(t.title) + "</h3>"
-      : t.status !== "done" ? '<div class="t1 t1c">' + tools + "</div><h3>" + esc(t.title) + "</h3>"
+      : t.status !== "done" ? "<h3>" + esc(t.title) + "</h3>"
       : '<div class="t1"><h3>' + esc(t.title) + "</h3>" + tools + "</div>") + meta + state +
     (t.status !== "done" ? photoRow(t) : "") +
     (t.note ? '<button type="button" class="tnote" data-tnote aria-label="備註，點一下展開"><span>🧴 備註：' + esc(t.note) + "</span></button>" : "") +
@@ -1862,6 +1891,50 @@ function syncPick() {
   $("pickAssign").classList.toggle("hide", !membersReady());
   document.querySelector(".pk-acts").style.gridTemplateColumns = membersReady() ? "" : "1fr 1fr";
 }
+/* ── 單件「處理」選單：從下方跳出，依狀態列出可以做的事 ── */
+let tmId = null, tmWho = false;
+function openMenu(id) { tmId = id; tmWho = false; tmRender(); $("tm").classList.remove("hide"); }
+function closeMenu() { $("tm").classList.add("hide"); tmId = null; }
+function tmRender() {
+  const t = data.tasks.find((x) => x.id === tmId);
+  if (!t || t.status === "done") { closeMenu(); return; }
+  const mine = t.claimed_by === me.role, by = t.assigned_by && t.assigned_by !== t.claimed_by ? t.assigned_by : null;
+  $("tmTitle").textContent = t.title;
+  $("tmState").textContent = t.area + "・" + (everyText(t) || "只做一次") + "・" + (t.status === "open" ? "還沒人認領" : mine ? (by ? mName(by) + "派給我" : "我認領中") : (by ? mName(by) + "派給" + mName(t.claimed_by) : mName(t.claimed_by) + "認領中"));
+  const opt = (k, ico, label, sub, pri) => '<button class="tm-opt' + (pri ? " pri" : "") + '" data-tm="' + k + '"><span class="ico">' + ico + "</span><span>" + label + (sub ? "<small>" + sub + "</small>" : "") + "</span></button>";
+  const who = membersReady() ? opt("who", "👉", t.status === "open" ? "指派給誰" : "改派給別人", "點了選一位家人") + (tmWho ? '<div class="pk-who">' + activeMembers().filter((m) => m.key !== t.claimed_by).map((m) => '<button type="button" data-tmto="' + esc(m.key) + '">' + avImg(m.key, "") + esc(m.name) + (m.key === me.role ? "（我）" : "") + "</button>").join("") + "</div>" : "") : "";
+  let main = "";
+  if (t.status === "open") main = opt("claim", "🙋", "一鍵認領", "由" + mName(me.role) + "來做", true) + who + opt("done", "✅", "我已完成", "已經做好了，直接記在" + mName(me.role) + "的成果");
+  else if (mine) main = opt("finish", "✅", "我完成了", "", true) + who + opt("release", "↩️", "放回待認領", "讓別人可以認領");
+  else main = opt("take", "🙋", "我來接手", "改由" + mName(me.role) + "來做", true) + opt("donex", "✅", "我已完成", "接手並記在" + mName(me.role) + "的成果") + who + opt("release", "↩️", "放回待認領", "");
+  $("tmMain").innerHTML = main;
+  $("tmSub").innerHTML = '<button data-tm="edit">✏️ 編輯（含標準照）</button><button class="del" data-tm="del">🗑 刪除</button>';
+}
+$("tm").addEventListener("click", async (e) => {
+  if (e.target.closest("[data-tmclose]")) { closeMenu(); return; }
+  const to = e.target.closest("[data-tmto]"), b = e.target.closest("[data-tm]");
+  const t = data.tasks.find((x) => x.id === tmId); if (!t) { closeMenu(); return; }
+  if (to) {
+    const k = to.dataset.tmto; closeMenu();
+    if (t.status === "open") assignMany([t.id], k);
+    else act("chores_edit", { p_id: t.id, p_task: { title: t.title, area: t.area, repeat: t.repeat, repeat_days: t.repeat_days, steps: t.steps || [], assign_to: k, assigned_by: me.role } }, k === me.role ? "改由我來做" : "已改派給" + mName(k));
+    return;
+  }
+  if (!b) return;
+  const k = b.dataset.tm;
+  if (k === "who") { tmWho = !tmWho; tmRender(); return; }
+  closeMenu();
+  if (k === "claim") claimOne(t.id);
+  else if (k === "done") doneMany([t.id]);
+  else if (k === "finish") act("chores_complete", { p_role: me.role, p_id: t.id }, "辛苦了！");
+  else if (k === "release") act("chores_release", { p_id: t.id }, "已放回待認領池");
+  else if (k === "take") act("chores_takeover", { p_role: me.role, p_id: t.id }, "你接手了，謝謝你 cover");
+  else if (k === "donex") { busy = true; try { await api("chores_takeover", { p_code: me.code, p_role: me.role, p_id: t.id }); await api("chores_complete", { p_code: me.code, p_role: me.role, p_id: t.id }); toast("完成了，辛苦了！"); } catch (err) { toast(errText(err)); } busy = false; await refresh(); }
+  else if (k === "edit") openEdit(t.id);
+  else if (k === "del") askDelete(t.id);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("tm").classList.contains("hide")) closeMenu(); });
+
 let claiming = false;
 /* 指派：選一位成員（含自己）；只派還沒人認領的，已被認領的跳過 */
 let assignOpen = null;
@@ -1975,6 +2048,7 @@ $("vBoard").addEventListener("click", (e) => {
   else if (d.view) showSec(d.view);
   else if (d.bigclean !== undefined) { openSheet(false, "B"); }
   else if (d.area) { area = d.area; render(); }
+  else if (d.menu) openMenu(d.menu);
   else if (d.claim) claimOne(d.claim);
   else if (d.assign1) { assignOpen = assignOpen === d.assign1 ? null : d.assign1; render(); }
   else if (d.assignto && d.ids) { const ids = d.ids.split(",").filter(Boolean); if (el.closest("#pickWho")) return; assignMany(ids, d.assignto); }
@@ -2022,7 +2096,7 @@ const NEED_DB3 = "要先在 Supabase 執行「資料庫更新 3」才能用標�
 const photosOf = (t) => (t && t.photo_key ? photoMeta.filter((p) => p.photo_key === t.photo_key).sort((a, b) => a.pos - b.pos) : []);
 function photoRow(t) {
   const list = photosOf(t);
-  if (!list.length) return '<button type="button" class="spadd" data-photos="' + esc(t.id) + '" aria-label="加標準照片：放一張收好的樣子">＋ 標準照</button>';
+  if (!list.length) return ""; /* 卡片上不放新增入口：標準照片在「編輯」裡加 */
   const c = thumbCache[list[0].id];
   return '<button type="button" class="sprow" data-photos="' + esc(t.id) + '" aria-label="看標準照片 ' + list.length + ' 張">' +
     (c ? '<img src="' + c.src + '" alt="">' : '<img alt="">') + "<span>標準照 <b>" + list.length + "</b> 張</span></button>";
@@ -2089,7 +2163,9 @@ async function compressPhoto(file) {
 /* 放大看＋管理 */
 let phTask = null, phIdx = 0;
 function phTaskNow() { return data.tasks.find((t) => t.id === phTask) || null; }
-function openPhotos(id) {
+let phManage = false; /* 只有從「編輯」打開時可以新增、更換、刪除；卡片上點縮圖只能看 */
+function openPhotos(id, manage) {
+  phManage = !!manage;
   const t = data.tasks.find((x) => x.id === id);
   if (!t) return;
   if (photoState === "missing" || !t.photo_key) { toast(NEED_DB3, 3200); return; }
@@ -2102,8 +2178,8 @@ function phRender() {
   const t = phTaskNow(); if (!t) { closePhotos(); return; }
   const list = photosOf(t);
   $("phTitle").textContent = t.title;
-  $("phEmpty").classList.toggle("hide", list.length > 0);
-  $("phCtl").classList.toggle("hide", !list.length);
+  $("phEmpty").classList.toggle("hide", list.length > 0 || !phManage);
+  $("phCtl").classList.toggle("hide", !list.length || !phManage);
   $("phStrip").classList.toggle("hide", !list.length);
   $("phDots").classList.toggle("hide", list.length < 2);
   if (phIdx >= list.length) phIdx = Math.max(0, list.length - 1);
@@ -2373,7 +2449,7 @@ $("cfm").addEventListener("click", (e) => {
   cfmId = null;
 });
 $("esheet").addEventListener("click", (e) => { if (e.target.closest("[data-eclose]")) $("esheet").classList.add("hide"); });
-$("ePhotos").addEventListener("click", () => openPhotos(editId));
+$("ePhotos").addEventListener("click", () => openPhotos(editId, true));
 $("eSave").addEventListener("click", async () => {
   const t = data.tasks.find((x) => x.id === editId); if (!t) return;
   const title = $("eTitle").value.trim();
