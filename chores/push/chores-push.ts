@@ -1,14 +1,15 @@
 // 家事合作任務板｜推播通知 Edge Function（名稱：chores-push）
 // 由資料庫觸發（pg_net）呼叫：有人被指派家事、感謝留言板有新留言時，送 Web Push 到已開啟通知的手機。
 // 需要的 Secrets（在 Supabase → Edge Functions → Secrets 設定，不要寫進程式碼）：
-//   VAPID_PUBLIC_KEY、VAPID_PRIVATE_KEY、PUSH_SECRET（和資料庫 push_config 的 secret 相同）
+//   VAPID_PRIVATE_KEY、PUSH_SECRET（和資料庫 push_config 的 secret 相同）；VAPID_PUBLIC_KEY 可留著（公鑰已內建，只用來檢查）
 // 這支 function 不用 service_role，也不碰資料表；送完把結果回報給 chores_push_result（用 PUSH_SECRET 驗證）。
 // 「Verify JWT / Enforce JWT verification」請關閉（呼叫端用 x-push-secret 驗證）。
 
 const SB_URL = (globalThis.Deno && Deno.env.get("SUPABASE_URL")) || "https://ysfvsqssgwcbdttglldr.supabase.co";
 const SB_KEY = "sb_publishable_-FU2pZZVBPZlrT8gwsp1tw_qbZM1cLE"; // 公開金鑰，只用來呼叫 chores_push_result
 const SUBJECT = "https://ciaociao-tizu.github.io/chores/";
-const env = (k) => (globalThis.Deno ? Deno.env.get(k) : globalThis.process && process.env[k]) || "";
+const VAPID_PUB = "BL2Z4d1vzAFIrS-G-xXlAPtdRzJNiEvv8pXn8i9zKsCfXyFegQP_EKQbfK7myPBYkCq98KyJtZADS1iltS0aFiA"; // 公鑰（公開的，和網頁訂閱用的同一把）
+const env = (k) => String((globalThis.Deno ? Deno.env.get(k) : globalThis.process && process.env[k]) || "").trim();
 
 const te = new TextEncoder();
 const b64e = (b) => { let s = ""; const u = new Uint8Array(b); for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
@@ -135,11 +136,24 @@ export async function sendOne(s, msg, pub, priv) {
   return r.status;
 }
 
+/* 自我檢查：GET 並帶 x-push-secret，回報金鑰是否對得起來（不會回傳金鑰本身） */
+export async function selfCheck() {
+  const priv = env("VAPID_PRIVATE_KEY"); let ok = false, error = "";
+  try {
+    const t = (await vapidAuth("https://fcm.googleapis.com/check", VAPID_PUB, priv)).match(/t=([^,]+)/)[1].split(".");
+    const pk = await crypto.subtle.importKey("raw", b64d(VAPID_PUB), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pk, b64d(t[2]), te.encode(t[0] + "." + t[1]));
+  } catch (e) { error = String((e && e.message) || e).slice(0, 120); }
+  return { version: 2, public_secret_matches: env("VAPID_PUBLIC_KEY") === VAPID_PUB, public_secret_len: env("VAPID_PUBLIC_KEY").length,
+           private_len: priv.length, private_matches_public: ok, error };
+}
+
 export async function handler(req) {
+  const secret = env("PUSH_SECRET"), pub = VAPID_PUB, priv = env("VAPID_PRIVATE_KEY");
+  if (req.method === "GET" && secret && req.headers.get("x-push-secret") === secret) return new Response(JSON.stringify(await selfCheck()), { headers: { "Content-Type": "application/json" } });
   if (req.method !== "POST") return new Response("ok");
-  const secret = env("PUSH_SECRET"), pub = env("VAPID_PUBLIC_KEY"), priv = env("VAPID_PRIVATE_KEY");
   if (!secret || req.headers.get("x-push-secret") !== secret) return new Response("forbidden", { status: 403 });
-  if (!pub || !priv) return new Response("missing vapid keys", { status: 500 });
+  if (!priv) return new Response("missing vapid private key", { status: 500 });
   let p; try { p = await req.json(); } catch (e) { return new Response("bad json", { status: 400 }); }
   const to = Array.isArray(p.to) ? p.to.slice(0, 50) : [];
   const results = await Promise.all(to.map(async (s) => {
